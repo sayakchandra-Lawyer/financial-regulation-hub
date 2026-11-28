@@ -1208,6 +1208,12 @@
    "href": "entity/"
   },
   {
+   "id": "guides",
+   "short": "Task guides",
+   "name": "Task guides: step charts for common transactions",
+   "href": "guides/"
+  },
+  {
    "id": "dashboard",
    "short": "My dashboard",
    "name": "My dashboard: changes for your saved entities",

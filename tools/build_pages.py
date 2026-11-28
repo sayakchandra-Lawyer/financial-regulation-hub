@@ -10,7 +10,7 @@ and refreshes the Open Graph block in every section's index.html and the home pa
 Each page carries the summary as plain HTML (so it can be indexed), a canonical URL and preview tags,
 plus a link into the interactive view. Run after any data change:  python3 -I tools/build_pages.py
 """
-import html, json, os, re, shutil, sys
+import glob, html, json, os, re, shutil, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import law_names  # noqa: E402
@@ -242,6 +242,8 @@ def main():
                 urls.append((url, j.get("date"))); n += 1
     for t in hub.get("tools", []):
         urls.append((base + t["href"], None))
+    for g in sorted(glob.glob(os.path.join(ROOT, "guides", "*", "index.html"))):
+        urls.append((base + "guides/" + os.path.basename(os.path.dirname(g)) + "/", None))
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u, lm in urls:
         lm = lm if re.match(r"\d{4}-\d{2}-\d{2}$", str(lm or "")) else None
