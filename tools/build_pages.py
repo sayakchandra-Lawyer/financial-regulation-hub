@@ -168,9 +168,9 @@ def judgment_body(j):
             ("Statutes", "; ".join(j.get("statutes") or [])), ("Status", j.get("status_note") or "")]
     dl = "".join(f"<dt>{E(k)}</dt><dd>{E(v)}</dd>" for k, v in rows if str(v or "").strip())
     src = f'<a class="btn g" href="{E(j["url"])}" target="_blank" rel="noopener">{"Published award summaries" if j.get("forum") == "ombudsman" else "Judgment text"} ↗</a>' if j.get("url") else ""
-    parts = ['<div class="crumbs"><a href="../../../">Home</a> / <a href="../../">Key judgments</a></div>',
+    parts = ['<div class="crumbs"><a href="../../../">Home</a> / <a href="../../">Financial Law Reporter</a></div>',
              f"<h1>{E(j.get('title'))}</h1>", f'<p class="full">{E(j.get("topic"))}</p>',
-             f'<div class="acts"><a class="btn p" href="../../#j/{E(j["id"])}">Open in Key judgments</a>{src}</div>',
+             f'<div class="acts"><a class="btn p" href="../../#j/{E(j["id"])}">Open in the Financial Law Reporter</a>{src}</div>',
              f"<h2>Case details</h2><dl>{dl}</dl>"]
     if j.get("facts"):
         parts.append(f"<h2>The facts</h2><p>{E(j['facts'])}</p>")
@@ -238,7 +238,7 @@ def main():
                 url = f"{base}{sdir}/j/{j['id']}/"
                 desc = short(f"{j.get('court')}, {fmt_date(j.get('date'))}: {j.get('topic')}. {j.get('issue') or ''}")
                 write(os.path.join(out, j["id"], "index.html"), page(j.get("title"), desc, url, base, 3, sec["id"],
-                      '<a href="../../../">Home</a> / <a href="../../">Key judgments</a>', judgment_body(j), "Key judgments"))
+                      '<a href="../../../">Home</a> / <a href="../../">Financial Law Reporter</a>', judgment_body(j), "Financial Law Reporter"))
                 urls.append((url, j.get("date"))); n += 1
     for t in hub.get("tools", []):
         urls.append((base + t["href"], None))

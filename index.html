@@ -101,33 +101,97 @@
 @media (prefers-reduced-motion:reduce),(max-width:700px){.nb .vp{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.nb .vp::-webkit-scrollbar{display:none}.nb .it{scroll-snap-align:start}}
 @media(max-width:700px){.nb{flex-wrap:wrap}.nb .nbl{width:100%;border-right:0;border-bottom:1px solid var(--line);padding:10px 14px}.nb .vp{flex-basis:100%}.nb .it{width:calc(100vw - 34px);white-space:normal;flex-wrap:wrap;align-items:baseline;gap:4px 8px;padding:12px 14px}.nb .it b{flex-basis:100%;max-width:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.nb .ctl{display:none}.nb .nbl .more{margin-left:auto;font-weight:400}.nb .empty{white-space:normal}}
 .nb .nbl .more{display:none}@media(max-width:700px){.nb .nbl .more{display:inline}}
+
+/* hero: left-aligned, one search box with three modes */
+.hero .in{max-width:1320px;text-align:left;padding:52px max(16px,min(40px,4vw)) 40px}
+.brief .nb .it .w:not(.dt){display:none}
+.hero .kick{font:600 12px var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+.hero h1{margin:10px 0 14px;max-width:820px}
+.hero .lede{margin:0 0 24px;max-width:760px}
+.ubox{background:var(--surface);border:1px solid var(--line);border-radius:10px;max-width:900px;box-shadow:0 2px 10px rgba(25,46,42,.06)}
+.ubox:focus-within{border-color:color-mix(in srgb,var(--accent) 60%,var(--line))}
+.ubox .modes{display:flex;gap:2px;padding:6px 8px 0;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.ubox .modes button{padding:9px 14px;font:500 14px var(--f-b);color:var(--muted);background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.ubox .modes button[aria-selected=true]{color:var(--ink);border-color:var(--accent)}
+.ubox .modes button:hover{color:var(--ink)}
+@media (max-width:480px){.ubox .modes button{padding:9px 7px;font-size:13px}.ubox .modes .lg{display:none}}
+@media (max-width:700px){.brief .nb.st .it{width:auto;flex-wrap:nowrap}.brief .nb .it .w{white-space:nowrap}.brief .nb.st .it b{display:block;-webkit-line-clamp:unset;overflow:visible;flex:1 1 220px}}
+.ubox .search{display:flex;align-items:center;gap:10px;border:0;box-shadow:none;border-radius:0 0 10px 10px;background:none;padding:10px 12px 10px 16px;margin:0;max-width:none}
+.ubox .search[hidden]{display:none}
+.ubox .search>svg{width:20px;height:20px;color:var(--accent);flex:none}
+.ubox .search input{flex:1;min-width:0;border:0;background:none;font:17px var(--f-b);color:var(--ink);outline:none;padding:8px 0}
+.ubox .lens{display:flex;align-items:center;gap:6px;margin:0;flex:none}
+.ubox .lens label{font-size:13px;color:var(--muted)}
+.ubox .lsel{max-width:210px;border:1px solid var(--line);border-radius:8px;padding:7px 8px;font:14px var(--f-b);background:var(--surface);color:var(--ink-2)}
+.ubox .go{background:var(--accent);color:var(--accent-ink);border:0;border-radius:8px;padding:10px 18px;font:600 14.5px var(--f-b);cursor:pointer;flex:none}
+.ubox .go:hover{filter:brightness(.94)}
+.ubox .cav{width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none}.ubox .cav svg{width:28px;height:28px}
+.hero .qtry{margin:14px 0 0;max-width:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tchip{border:1px solid var(--line);background:var(--surface);border-radius:99px;padding:4px 12px;font:13.5px var(--f-b);color:var(--ink-2);cursor:pointer}
+.tchip:hover{border-color:var(--accent);color:var(--ink)}
+.hero .qrec{display:block}
+.hero .ctx{justify-content:flex-start}
+.hero #results,.hero .dres{max-width:900px;margin-top:12px;text-align:left}
+.trust{display:flex;gap:8px 22px;flex-wrap:wrap;margin-top:20px;font-size:13.5px;color:var(--ink-2)}
+.trust span::before{content:"✓\00a0";color:var(--ok);font-weight:700}
+/* briefing row */
+#briefd{font-family:var(--f-b)}
+.brief{display:grid;grid-template-columns:1.35fr 1fr .9fr;gap:18px;align-items:stretch}
+.brief .nb.st{flex-direction:column;margin:0;align-items:stretch}
+.brief .nb .nbl{border-right:0;border-bottom:1px solid var(--line);padding:16px 18px 12px;font-size:15px}
+.brief .nb.st .it{padding:10px 18px}
+.brief .nb.st .ctl{flex-direction:row;border-left:0;border-top:1px solid var(--line);justify-content:space-between;padding:10px 18px;margin-top:auto}
+.brief .nb .empty{white-space:normal}
+.pan{padding:16px 18px;display:flex;flex-direction:column}
+.panh{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
+.panh h3{font-size:15px;margin:0}
+.crow2{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.crow2:first-child{border-top:0}
+.crow2 .dd{font:500 13px var(--f-m);color:var(--accent-text);padding-top:1px}
+.crow2 a{color:var(--ink)}.crow2 a:hover{color:var(--accent-text);text-decoration:underline}
+.crow2 small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.pmore{margin-top:auto;padding-top:10px;font-size:13.5px}
+.uni{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);gap:8px}
+.uni:hover{border-color:var(--accent)}
+.uni .kick{font:600 12px var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:#E8A487}
+.uni b{font:500 22px/1.2 var(--f-d);color:var(--brand-ink)}
+.uni .us{color:var(--brand-mute);font-size:14px}
+.uni ol{margin:4px 0 8px;padding-left:18px;color:var(--brand-mute);font-size:13.5px;line-height:1.8}
+.uni .btn{align-self:flex-start;margin-top:auto}
+/* library */
+.tgl{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface)}
+.tgl button{padding:6px 12px;font:13.5px var(--f-b);color:var(--muted);background:none;border:0;cursor:pointer}
+.tgl button[aria-selected=true]{background:var(--surface-2);color:var(--ink);font-weight:600}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.lib[hidden]{display:none}
+.lt{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;padding:13px 14px 12px;display:flex;flex-direction:column;gap:2px;color:var(--ink);transition:border-color .18s}
+.lt:hover{border-color:color-mix(in srgb,var(--c) 55%,var(--line));border-top-color:var(--c)}
+.lt b{font-size:15.5px;font-weight:600}
+.lt span{font-size:12.5px;color:var(--muted);line-height:1.4}
+.lt i{font-style:normal;font-size:12.5px;color:var(--ink-2);margin-top:auto;padding-top:8px}
+.lt i .dt{font-size:12px}
+@media (max-width:1000px){.brief{grid-template-columns:1fr 1fr}.brief .uni{grid-column:1/-1}}
+@media (max-width:700px){.hero .in{padding:30px 16px 28px}.ubox .search{flex-wrap:wrap;padding:10px 12px}.ubox .search input{flex-basis:calc(100% - 40px)}.ubox .lens{order:3;flex:1}.ubox .lsel{max-width:none;flex:1}.ubox .go{order:4}
+ .brief{grid-template-columns:1fr}.lib{grid-template-columns:repeat(2,1fr)}.sec-h .tgl{margin-top:4px}}
 </style>
 </head>
 <body>
 <header id="top"></header>
 <main>
   <section class="hero"><div class="in">
+    <div class="kick rise">Indian financial regulation, in one place</div>
     <h1 class="rise" style="animation-delay:.05s">What do you need to know today?</h1>
-    <p class="lede rise" style="animation-delay:.1s">Plain-language summaries of the rules that bind NBFCs, HFCs, listed companies, market intermediaries, insurers and insurance distributors: obligations, deadlines and consequences of breach, each linked to the official text.</p>
-    <form class="search rise" style="animation-delay:.15s" id="qform" role="search">
-      <span id="qicon"></span><label class="sr" for="q">Search</label>
-      <input id="q" type="search" autocomplete="off" placeholder="Search by keyword, e.g. “securitisation”, “ECB”, “Form CHG-4”">
-      <span class="kbd">/</span>
-    </form>
-    <p class="qtry rise" style="animation-delay:.17s" id="qtry">Search works best with keywords, a form or a section number. Try
-      <button type="button" class="lnk" data-q="co-lending">co-lending</button>, <button type="button" class="lnk" data-q="related party transaction">related party transaction</button>, <button type="button" class="lnk" data-q="free look period">free look period</button>, <button type="button" class="lnk" data-q="Form ECB 2">Form ECB 2</button> or <button type="button" class="lnk" data-q="section 186">section 186</button>. For a question in your own words, ask Counsel’s Clerk.</p>
-    <p class="qtry qrec" id="qrec" hidden></p>
-    <div class="hacts rise" style="animation-delay:.19s">
-      <button type="button" class="btn g clerkbtn" id="askclerk" hidden><span class="cav" id="cav"></span>Ask Counsel’s Clerk</button>
-      <form class="dsearch" id="dform" role="search">
-        <span id="dicon"></span><label class="sr" for="dq">Search definitions</label>
-        <input id="dq" type="search" autocomplete="off" placeholder="Look up a defined term across all regulators">
-      </form>
-    </div>
-    <div class="results dres" id="dres" hidden></div>
-    <div class="lens rise" style="animation-delay:.2s">
-      <label for="layer">I am a:</label>
-      <select class="chip" id="layer" aria-label="Who you are">
+    <p class="lede rise" style="animation-delay:.1s">Search the rules that bind NBFCs, HFCs, listed companies, market intermediaries, insurers and their distributors, see what applies to your business, and keep up with what changed. Every summary links to the official text.</p>
+    <div class="ubox rise" style="animation-delay:.15s">
+      <div class="modes" role="tablist" aria-label="What to search">
+        <button type="button" role="tab" id="mt-q" data-mode="q" aria-selected="true" aria-controls="qform">Search rules</button>
+        <button type="button" role="tab" id="mt-c" data-mode="c" aria-selected="false" aria-controls="cform" hidden>Ask Counsel’s Clerk</button>
+        <button type="button" role="tab" id="mt-d" data-mode="d" aria-selected="false" aria-controls="dform">Look up a <span class="lg">defined </span>term</button>
+      </div>
+      <form class="search" id="qform" role="search">
+        <span id="qicon"></span><label class="sr" for="q">Search</label>
+        <input id="q" type="search" autocomplete="off" placeholder="Keyword, form or section, e.g. “securitisation”, “Form ECB 2”, “section 186”">
+        <span class="lens"><label for="layer">I am</label><select class="lsel" id="layer" aria-label="Who you are">
         <optgroup label="RBI"><option value="-1">NBFC, any layer</option><option value="0">NBFC in the Base Layer</option><option value="1">NBFC in the Middle Layer</option><option value="2">NBFC in the Upper Layer</option><option value="3">NBFC in the Top Layer</option></optgroup>
         <optgroup label="Securities"><option value="s-1">Listed entity or intermediary, any role</option><option value="s0">Listed company (equity)</option><option value="s1">Issuer of listed debt</option><option value="s2">Mutual fund / AMC</option><option value="s3">Stock broker</option><option value="s4">AIF and its manager</option></optgroup>
         <optgroup label="FEMA (cross-border lending)"><option value="f-1">Cross-border lending, any role</option><option value="f0">Indian borrower</option><option value="f1">NBFC / HFC</option><option value="f2">Cross-border lender</option><option value="f3">Guarantee party</option><option value="f4">AD bank</option></optgroup>
@@ -139,23 +203,47 @@
         <optgroup label="Housing finance (NHB)"><option value="h-1">Housing lender or customer, any role</option><option value="h0">Housing finance company</option><option value="h1">Lender refinanced by NHB</option><option value="h2">Home loan customer</option><option value="h3">Auditor of an HFC</option></optgroup>
         <optgroup label="Other relevant laws"><option value="o-1">Other relevant laws, any role</option><option value="o0">Lender (bank / NBFC / HFC)</option><option value="o1">Secured creditor enforcing</option><option value="o2">Borrower or guarantor</option><option value="o3">Microfinance / small-loan lender</option><option value="o4">Digital lender / payments</option></optgroup>
         <optgroup label="Insurance"><option value="i-1">Insurer or distributor, any role</option><option value="i0">Life insurer</option><option value="i1">Health insurer</option><option value="i2">Corporate agent</option><option value="i3">Individual agent</option></optgroup>
-      </select>
+      </select></span>
+        <button class="go" type="submit">Search</button>
+      </form>
+      <form class="search" id="cform" hidden>
+        <span class="cav" id="cav"></span><label class="sr" for="cq">Your question</label>
+        <input id="cq" type="text" autocomplete="off" placeholder="Ask in your own words, e.g. “Can an NBFC lend against its own shares?”">
+        <button class="go" type="submit">Ask</button>
+      </form>
+      <form class="search" id="dform" role="search" hidden>
+        <span id="dicon"></span><label class="sr" for="dq">Search definitions</label>
+        <input id="dq" type="search" autocomplete="off" placeholder="A defined term, e.g. “public funds”, “control”, “related party”">
+        <button class="go" type="submit">Look up</button>
+      </form>
     </div>
+    <p class="qtry rise" style="animation-delay:.17s" id="qtry"><span class="tag">Try:</span>
+      <button type="button" class="tchip" data-q="co-lending">Co-lending</button><button type="button" class="tchip" data-q="related party transaction">Related party transaction</button><button type="button" class="tchip" data-q="free look period">Free look period</button><button type="button" class="tchip" data-q="Form ECB 2">Form ECB 2</button><button type="button" class="tchip" data-q="section 186">Section 186</button></p>
+    <p class="qtry qrec" id="qrec" hidden></p>
+    <div class="results dres" id="dres" hidden></div>
     <div class="ctx" id="ctx" aria-live="polite"></div>
     <div class="results" id="results" hidden></div>
+    <div class="trust rise" style="animation-delay:.2s" id="trust"></div>
   </div></section>
 
   <div class="wrap">
-    <section class="card nb" id="nb" aria-label="Latest updates" hidden></section>
+    <div class="sec-h"><h2 id="briefh">Your briefing</h2><span class="tag" id="briefd"></span></div>
+    <div class="brief">
+      <section class="card nb" id="nb" aria-label="Latest updates" hidden></section>
+      <section class="card pan" id="clock" aria-labelledby="clockh"><div class="panh"><h3 id="clockh">Regulatory Clock</h3><span class="tag">Rules taking effect next</span></div><div id="clockl"><p class="tag">Loading…</p></div><a class="lnk pmore" href="calendar/">All dates and comment deadlines&nbsp;→</a></section>
+      <a class="card pan uni" href="entity/#start"><span class="kick">My Regulatory Universe</span><b>See every rule that applies to your business</b><span class="us">Four quick steps. Nothing leaves your browser.</span>
+        <ol><li>Entity type</li><li>Size, layer and listing</li><li>Licences and activities</li><li>Your rules, deadlines and why</li></ol><span class="btn p">Start&nbsp;→</span></a>
+    </div>
 
     <section class="nl-home" id="headl" aria-labelledby="headlh" hidden></section>
 
-    <div class="sec-h"><h2 id="updh">What changed this month</h2><a class="lnk elink" href="calendar/">Coming into force<span class="wk">: dates ahead</span>&nbsp;→</a></div>
+    <div class="sec-h"><h2 id="updh">What changed this month</h2><a class="lnk elink" href="calendar/">Regulatory Clock<span class="wk">: dates ahead</span>&nbsp;→</a></div>
     <div class="ufilt" id="ufilt" role="group" aria-label="Show changes by status"></div>
     <div class="ucol" id="upds"></div>
 
-    <div class="sec-h"><h2>Browse by regulator/<wbr>subject</h2><a class="lnk elink" href="entity/">What applies to my entity?<span class="wk"> Build it across regulators</span>&nbsp;→</a></div>
-    <div class="grid g3" id="regs"></div>
+    <div class="sec-h"><h2 id="libh">Explore the library</h2><span class="tgl" role="tablist" aria-label="Browse by"><button type="button" role="tab" aria-selected="true" data-lib="reg">By regulator or law</button><button type="button" role="tab" aria-selected="false" data-lib="top">By business topic</button></span></div>
+    <div class="lib" id="regs"></div>
+    <div class="lib" id="tops" hidden></div>
 
   </div>
 </main>
@@ -375,18 +463,48 @@
 
   /* regulator cards */
   function renderRegs(){
-    $("#regs").innerHTML = hub.sections.map((s, i) => {
-      const live = s.status === "live", m = MS[s.id];
-      const cnt = !m ? 0 : m.items.filter(x => x.sc !== "old").length;   /* same count as the section's A–Z list: everything in force */
-      const stat = live && m ? `<span class="pill p-live"><span data-count="${cnt}">0</span> in force</span>` : live && s.count ? `<span class="pill p-live"><span data-count="${s.count}">0</span> ${esc(s.countLabel || "")}</span>` : `<span class="pill p-soon">In preparation</span>`;
-      return `<${live?"a":"div"} class="card rc rise ${live?"":"soon"}" id="${s.id}" style="--c:var(--${s.id});animation-delay:${.06*i}s" ${live?`href="${s.href}"`:""}>
-        <div style="display:flex;align-items:center;gap:10px"><span class="ic">${I[s.id] || I.misc}</span><h3 style="font-size:19px">${esc(s.name)}</h3></div>
-        <p style="font-size:13.5px;color:var(--ink-2);margin:8px 0 0" title="${esc(s.full)}">${esc(s.line || s.full)}</p>
-        <div style="margin-top:auto;padding-top:12px;display:flex;align-items:center;gap:8px">${stat}${live?`<span class="go">${I.arrow}</span>`:""}</div></${live?"a":"div"}>`;
+    const LINE = { rbi: "Banking and NBFC lending", sebi: "Securities markets", irdai: "Insurance", fema: "Cross-border lending", dpdp: "Data protection", ibc: "Insolvency",
+      ifsc: "GIFT City finance", exchanges: "NSE and BSE", companies: "Corporate law for lenders", nhb: "Housing finance", laws: "Contract, security, recovery", jud: "Key judgments" };
+    $("#regs").innerHTML = hub.sections.filter(s => s.status === "live").map(s => {
+      const m = MS[s.id], cnt = m ? m.items.filter(x => x.sc !== "old").length : s.count || 0;
+      const what = m ? "in force" : s.countLabel || "rulings";
+      const name = s.id === "jud" ? "Financial Law Reporter" : s.id === "exchanges" ? "NSE / BSE" : s.id === "laws" ? "Other laws" : s.short;
+      return `<a class="lt" href="${s.href}" style="--c:var(--${s.id})" title="${esc(s.full)}"><b>${esc(name)}</b><span>${esc(LINE[s.id] || s.full)}</span>${cnt ? `<i><span class="dt">${cnt}</span> ${esc(what)}</i>` : ""}</a>`;
     }).join("");
-    $$("[data-count]").forEach(el => countUp(el, +el.dataset.count));
+    const live = hub.sections.filter(s => s.status === "live").length;
+    const jc = (hub.sections.find(s => s.id === "jud") || {}).count;
+    $("#trust").innerHTML = `<span>Linked to the official text</span><span>${live - 1} regulators and laws</span>${jc ? `<span>${jc} key judgments</span>` : ""}<span>Updated through the day</span>`;
   }
-
+  /* the same library by business topic: each topic searches every regulator at once */
+  const TOPICS = [["Outsourcing", "outsourcing"], ["KYC and anti-money laundering", "KYC"], ["Digital lending", "digital lending"], ["Related party transactions", "related party transaction"],
+    ["Customer data and privacy", "personal data"], ["Complaints and grievance redress", "grievance redressal"], ["Recovery and collection", "recovery agent"], ["Securitisation", "securitisation"],
+    ["Board and governance", "independent director"], ["Foreign borrowing", "external commercial borrowing"], ["Listing of debt", "non-convertible debentures"], ["Insolvency and resolution", "resolution plan"]];
+  function renderTopics(){
+    const el = $("#tops"); if (el.dataset.done) return; el.dataset.done = 1;
+    el.innerHTML = TOPICS.map(([t, q]) => {
+      const hits = Object.keys(MS).map(k => { const m = MS[k]; try { return [k, rankDocs(m, parseQuery(m, q)).length]; } catch (e) { return [k, 0]; } }).filter(([, n]) => n).sort((a, b) => b[1] - a[1]);
+      const regs = hits.slice(0, 4).map(([k]) => NAME[k]).join(" · ") + (hits.length > 4 ? ` +${hits.length - 4}` : "");
+      return `<a class="lt" href="results/?q=${encodeURIComponent(q)}" style="--c:var(--accent)"><b>${esc(t)}</b><span>${esc(regs || "Search every regulator")}</span><i><span class="dt">${hits.reduce((a, [, n]) => a + n, 0)}</span> rules</i></a>`;
+    }).join("");
+  }
+  $$(".tgl [data-lib]").forEach(b => b.addEventListener("click", () => {
+    const top = b.dataset.lib === "top"; $$(".tgl [data-lib]").forEach(x => x.setAttribute("aria-selected", x === b ? "true" : "false"));
+    $("#regs").hidden = top; $("#tops").hidden = !top; if (top) renderTopics();
+  }));
+  /* Regulatory Clock: the next rules to take effect */
+  function renderClock(){
+    const today = new Date(Date.now() + 330 * 6e4).toISOString().slice(0, 10);
+    $("#briefd").textContent = fmtDate(today);
+    const rows = [];
+    Object.keys(MS).forEach(k => (MS[k].updates || []).forEach(u => {
+      const e = String(u.effective || "");
+      if (/^\d{4}-\d{2}-\d{2}$/.test(e) && e >= today && !/draft|consult|propos|exposure|discussion paper/i.test(u.kind) && !ENF(u)) rows.push({ k, u, e });
+    }));
+    rows.sort((a, b) => a.e.localeCompare(b.e) || (b.u.weight || 1) - (a.u.weight || 1));
+    const lab = e => { const n = Math.round((Date.parse(e) - Date.parse(today)) / 864e5); return n === 0 ? "takes effect today" : n === 1 ? "takes effect tomorrow" : `takes effect in ${n} days`; };
+    $("#clockl").innerHTML = rows.length ? rows.slice(0, 4).map(({ k, u, e }) => `<div class="crow2"><span class="dd">${esc(fmtDate(e, false))}</span><span><a href="${secs[k].href}#changes/${encodeURIComponent(u.id)}">${esc(trunc(u.title, 90))}</a><small>${esc(NAME[k])} · ${lab(e)}${e.slice(0, 4) !== today.slice(0, 4) ? " (" + e.slice(0, 4) + ")" : ""}</small></span></div>`).join("")
+      : `<p class="empty">No dates ahead are recorded yet.</p>`;
+  }
   /* search: both live regulators, the one your lens points to first */
   let tmr = 0;
   function block(k, raw, few){
@@ -451,11 +569,26 @@
   $("#q").addEventListener("focus", () => { if (!$("#q").value.trim()) suggest(); });
   $("#q").addEventListener("blur", () => setTimeout(() => { if (!$("#q").value.trim()) $("#results").hidden = true; }, 150));
   $("#q").addEventListener("keydown", e => { if (e.key === "Escape") { $("#q").value = ""; $("#results").hidden = true; $("#q").blur(); } });
-  if (innerWidth <= 560) { $("#q").placeholder = "Search by keyword, e.g. “ECB”"; $("#dq").placeholder = "Look up a defined term"; }
+  if (innerWidth <= 560) { $("#q").placeholder = "Keyword, e.g. “ECB”"; $("#dq").placeholder = "A defined term"; $("#cq").placeholder = "Your question"; }
   /* example searches under the box */
   $$("#qtry [data-q]").forEach(b => b.addEventListener("click", () => { $("#q").value = b.dataset.q; $("#q").focus(); runSearch(); }));
   /* Ask Counsel's Clerk button: opens the same chat as the round button */
-  if (hub.ai_endpoint) { const cb = $("#askclerk"); $("#cav").innerHTML = JUDGE_SVG; cb.hidden = false; cb.addEventListener("click", () => openJudge($("#q").value.trim())); }
+  /* one box, three modes: search rules, ask Counsel's Clerk, look up a defined term */
+  const MODES = { q: "#qform", c: "#cform", d: "#dform" }, INP = { q: "#q", c: "#cq", d: "#dq" };
+  function setMode(m, focus){
+    Object.entries(MODES).forEach(([k, f]) => { $(f).hidden = k !== m; $("#mt-" + k).setAttribute("aria-selected", k === m ? "true" : "false"); });
+    $("#qtry").hidden = m !== "q"; $("#ctx").style.display = m === "q" ? "" : "none"; if (m !== "q") $("#results").hidden = true; if (m !== "d") $("#dres").hidden = true;
+    const carry = [$("#q"), $("#cq"), $("#dq")].map(x => x.value.trim()).find(Boolean) || "";
+    if (carry && !$(INP[m]).value.trim()) $(INP[m]).value = carry;
+    if (focus) $(INP[m]).focus();
+  }
+  $$(".ubox .modes [data-mode]").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode, true)));
+  if (hub.ai_endpoint) {
+    $("#cav").innerHTML = JUDGE_SVG; $("#mt-c").hidden = false;
+    $("#cform").addEventListener("submit", e => { e.preventDefault(); const v = $("#cq").value.trim(); openJudge(v); if (v) setTimeout(() => { const s = $("#jsend"); if (s) s.click(); }, 60); });
+  }
+  if (location.hash === "#defs") setMode("d", true);
+  if (location.hash === "#clerk" && hub.ai_endpoint) setTimeout(() => openJudge(), 300);
   /* definitions: every defined term from every regulator and subject */
   $("#dicon").outerHTML = I.search;
   /* defined terms load after the page is drawn; the boxes refresh when they arrive */
@@ -492,6 +625,7 @@
   $("#dq").addEventListener("input", () => { clearTimeout(dt); dt = setTimeout(runDefs, 140); });
   $("#dq").addEventListener("keydown", e => { if (e.key === "Escape") { $("#dq").value = ""; $("#dres").hidden = true; } });
   $("#dform").addEventListener("submit", e => { e.preventDefault(); runDefs(); });
+  addEventListener("hashchange", () => { if (location.hash === "#defs") setMode("d", true); if (location.hash === "#clerk" && hub.ai_endpoint) openJudge(); });
   function drawRecent(){
     const el = $("#qrec"), h = Recent.html("lnk");
     el.hidden = !h; el.innerHTML = h ? `Your recent searches: ${h}` : "";
@@ -533,7 +667,7 @@
       el.hidden = false; return;
     }
     /* a still list: the newest three, the rest one click away (no moving text) */
-    const N = 3;
+    const N = 4;
     /* the three shown first: newest item from each regulator, so one busy regulator cannot fill the band */
     const lead = [], seenK = new Set();
     win.forEach(x => { if (lead.length < N && !seenK.has(x.k)) { seenK.add(x.k); lead.push(x); } });
@@ -548,7 +682,7 @@
   }
   const I_PAUSE = `<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg>`;
   const I_PLAY = `<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M4 2.5v9l7-4.5z"/></svg>`;
-  renderUpdates(); renderRegs(); lensNote(); judge(); renderBand();
+  renderUpdates(); renderRegs(); renderClock(); lensNote(); judge(); renderBand();
   /* headline changes: a rolling top six. Medium- and high-impact updates issued after the latest newsletter's
      period come first (most important, then newest); the newsletter's own top items fill the rest. */
   LATEST.then(L => {

@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Key judgments · Financial Regulation Hub</title>
+<title>Financial Law Reporter · Financial Regulation Hub</title>
 <meta name="description" content="Supreme Court, High Court and NCLAT judgments with significant impact on lending, housing finance, mutual funds, stock broking, health insurance and life insurance: what each held, what it means in practice, and the rules it touches.">
 <!-- og:start -->
 <link rel="canonical" href="https://sayakchandra-lawyer.github.io/financial-regulation-hub/judgments/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Financial Regulation Hub">
-<meta property="og:title" content="Key judgments">
+<meta property="og:title" content="Financial Law Reporter">
 <meta property="og:description" content="Supreme Court, High Court and NCLAT judgments with significant impact on lending, housing finance, mutual funds, stock broking, health insurance and life insurance: what each held, what it means in practice, and the rules it touches.">
 <meta property="og:url" content="https://sayakchandra-lawyer.github.io/financial-regulation-hub/judgments/">
 <meta property="og:image" content="https://sayakchandra-lawyer.github.io/financial-regulation-hub/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Key judgments">
+<meta name="twitter:title" content="Financial Law Reporter">
 <meta name="twitter:description" content="Supreme Court, High Court and NCLAT judgments with significant impact on lending, housing finance, mutual funds, stock broking, health insurance and life insurance: what each held, what it means in practice, and the rules it touches.">
 <!-- og:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -69,7 +69,7 @@
 (async function(){
   const hub = await getJSON("../hub.json");
   const sec = hub.sections.find(s => s.id === "jud");
-  renderChrome(hub, { root: "../", active: "jud", sub: "Key judgments · courts on financial services", crumb: `<a href="../">Home</a> / <b>Key judgments</b>` });
+  renderChrome(hub, { root: "../", active: "jud", sub: "Financial Law Reporter · courts on financial services", crumb: `<a href="../">Home</a> / <b>Financial Law Reporter</b>` });
   const D = await getJSON("../" + sec.data.judgments);
   $("#asof").textContent = `Judgments listed as on ${fmtDate(D.meta.as_of)}`;
   const SECT = D.meta.sectors, ALL = D.judgments, byId = new Map(ALL.map(j => [j.id, j]));
@@ -80,7 +80,7 @@
   const courtLine = (() => { const p = FORUMS.map(k => [k, fCount(k)]); const nm = { sc: "the Supreme Court", hc: "High Courts", nclat: "the NCLAT", ncdrc: "the NCDRC", scdrc: "State consumer commissions", ombudsman: "Insurance Ombudsmen", sat: "the SAT", drat: "DRATs" };
     const t = p.map(([k, n]) => `${n} from ${nm[k] || FN[k]}`); return t.length > 1 ? t.slice(0, -1).join(", ") + " and " + t[t.length - 1] : t.join(""); })();
   const TABS = [["", "Overview"], ["all", "All judgments"], ...SECT.map(s => ["s/" + s.key, s.name.replace(/ \(.*\)/, "")])];
-  $("#head").innerHTML = `<div class="shead"><div style="flex:1;min-width:280px"><div class="eyebrow">${esc(sec.full)}</div><h1>Key judgments for financial services</h1>
+  $("#head").innerHTML = `<div class="shead"><div style="flex:1;min-width:280px"><div class="eyebrow">${esc(sec.full)}</div><h1>Financial Law Reporter</h1><p style="margin:-4px 0 8px;font:500 18px var(--f-d);color:var(--ink-2)">Key judgments for financial services</p>
     <p style="color:var(--ink-2);margin:10px 0 0;max-width:740px">${ALL.length} rulings (${courtLine}) that shape how lenders, housing finance companies, mutual funds, brokers and insurers work. Each one sets out the facts, the question, what was held, what it means in practice and the rules it touches.</p></div></div>
     <form class="search" id="qform" role="search" style="margin-top:22px">${I.search}<label class="sr" for="q">Search judgments</label><input id="q" type="search" autocomplete="off" placeholder="Search judgments, e.g. “wilful defaulter”, “corporate guarantor”, “pre-existing disease”"><span class="kbd">/</span></form>
     <nav class="tabs" id="tabs" aria-label="Judgment sections">${TABS.map(([h, t]) => `<a href="#${h}" data-tab="${h}">${esc(t)}</a>`).join("")}</nav>`;
@@ -178,8 +178,8 @@
     $$("#tabs a").forEach(x => x.classList.toggle("on", x.dataset.tab === tab && a !== "j"));
     if (a === "j") {
       $$(".toc a").forEach(x => x.addEventListener("click", e => { e.preventDefault(); const t = document.getElementById(x.dataset.sec); if (t) t.scrollIntoView({ behavior: "smooth" }); }));
-      document.title = `${byId.has(rest) ? byId.get(rest).title + " · " : ""}Key judgments · Financial Regulation Hub`;
-    } else document.title = "Key judgments · Financial Regulation Hub";
+      document.title = `${byId.has(rest) ? byId.get(rest).title + " · " : ""}Financial Law Reporter · Financial Regulation Hub`;
+    } else document.title = "Financial Law Reporter · Financial Regulation Hub";
     if (a !== "search") scrollTo(0, 0);
   }
   addEventListener("hashchange", route); route();

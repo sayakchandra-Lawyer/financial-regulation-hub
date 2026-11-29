@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Coming into force · Financial Regulation Hub</title>
+<title>Regulatory Clock · Financial Regulation Hub</title>
 <meta name="description" content="Dates on which new and amended financial regulations take effect, and the last dates for comments on drafts, across RBI, SEBI, IRDAI, FEMA, DPDP, IBC, IFSC, NHB, the stock exchanges and the Companies Act. Add any date to Outlook or Google Calendar.">
 <link rel="canonical" href="https://sayakchandra-lawyer.github.io/financial-regulation-hub/calendar/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,7 +34,7 @@
 <main class="wrap">
   <div class="pg" style="max-width:920px;margin:0 auto;padding:30px 0 60px">
     <div class="eyebrow">Calendar</div>
-    <h1 style="font-size:clamp(28px,4vw,40px);margin-top:8px" id="main">Coming into force</h1>
+    <h1 style="font-size:clamp(28px,4vw,40px);margin-top:8px" id="main">Regulatory Clock</h1>
     <p style="color:var(--ink-2);max-width:740px">The dates on which new and amended rules take effect, and the last dates for comments on drafts, across every regulator on this site. Add one date, or everything shown, to Outlook or Google Calendar. Recurring filing deadlines are on each regulator's Compliance calendar tab.</p>
     <div class="cbar" id="ckind" role="group" aria-label="Show"></div>
     <div class="cbar" id="creg" role="group" aria-label="Regulator"></div>
@@ -47,7 +47,7 @@
 <script>
 (async function(){
   const hub = await getJSON("../hub.json");
-  renderChrome(hub, { root: "../", active: "calendar", sub: "Coming into force", crumb: `<a href="../">Home</a> / <b>Coming into force</b>` });
+  renderChrome(hub, { root: "../", active: "calendar", sub: "Effective dates and comment deadlines", crumb: `<a href="../">Home</a> / <b>Regulatory Clock</b>` });
   const secs = hub.sections.filter(s => s.status === "live" && s.data && s.data.updates);
   const NAME = Object.fromEntries(hub.sections.map(s => [s.id, s.short || s.name]));
   const HREF = Object.fromEntries(hub.sections.map(s => [s.id, s.href]));

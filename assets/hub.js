@@ -81,22 +81,69 @@ if (SYS_DARK && SYS_DARK.addEventListener) SYS_DARK.addEventListener("change", (
 /* entrance animations only when the page is actually on screen, so content never stays hidden at opacity 0 */
 if (document.visibilityState === "visible" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("anim");
 
+/* research rail: on regulator and judgment pages, a left column with every regulator and your workspace */
+function hubRail(hub, opts) {
+  const live = hub.sections.filter(s => s.status === "live");
+  if (!live.some(s => s.id === opts.active) || $("#hrail")) return;
+  const root = opts.root || "", h = document.documentElement;
+  const n = f => { try { return f(); } catch (e) { return 0; } };
+  const name = s => s.id === "jud" ? "Financial Law Reporter" : s.id === "exchanges" ? "Stock exchanges" : s.id === "laws" ? "Other laws" : s.short;
+  const a = (href, t, on, c) => `<a href="${href}"${on ? ' class="on" aria-current="page"' : ""}>${esc(t)}${c ? `<i>${c}</i>` : ""}</a>`;
+  const el = document.createElement("aside"); el.id = "hrail"; el.className = "hrail"; el.setAttribute("aria-label", "Research");
+  el.innerHTML = `<div class="rin"><b>Regulators and laws</b>${live.filter(s => s.id !== "jud").map(s => a(root + s.href, name(s), s.id === opts.active)).join("")}
+    <b>Research</b>${a(root + "results/", "Search everything")}${a(root + "judgments/", "Financial Law Reporter", opts.active === "jud")}${a(root + "calendar/", "Regulatory Clock")}${a(root + "diff/", "Regulatory Diff")}
+    <b>Your workspace</b>${a(root + "watchlist/", "Watchlist", false, n(() => Object.keys(Watch.all()).length))}${a(root + "collections/", "Collections", false, n(() => Coll.all().length))}${a(root + "entity/", "Saved entities", false, n(() => Profiles.all().length))}
+    <button type="button" class="rtog" id="rtog" aria-expanded="true" aria-controls="hrail">« Hide sidebar</button></div>
+    <button type="button" class="ropen" id="ropen" aria-label="Show sidebar" title="Show sidebar">»</button>`;
+  document.body.appendChild(el);
+  h.classList.add("hasrail");
+  const set = off => { h.classList.toggle("railoff", off); store.set("rail", off ? "off" : "on"); $("#rtog").setAttribute("aria-expanded", off ? "false" : "true"); };
+  if (store.get("rail", "on") === "off") h.classList.add("railoff");
+  $("#rtog").addEventListener("click", () => set(true));
+  $("#ropen").addEventListener("click", () => set(false));
+  const fit = () => { const t = $("#top"); if (t) h.style.setProperty("--toph", t.offsetHeight + "px"); };
+  fit(); addEventListener("resize", fit);
+}
+
 function renderChrome(hub, opts) {
   const root = opts.root || "";
-  /* key links shown on the bar itself on desktop; the menu keeps every section and tool */
-  const all = [...hub.sections.filter(s => s.status === "live"), ...(hub.tools || [])], byId = Object.fromEntries(all.map(x => [x.id, x]));
-  const quick = (hub.quicknav || ["jud", "entity", "newsletter"]).map(id => byId[id]).filter(Boolean).map(x => `<a href="${root + x.href}" class="${x.id === opts.active ? "on" : ""}">${esc(x.quick || x.short)}</a>`).join("");
-  const nav = hub.sections.filter(s => s.status === "live").map(s => `<a href="${s.status === "live" ? root + s.href : root + "#" + s.id}" class="${s.id === opts.active ? "on" : ""} ${s.status === "live" ? "" : "soon"}">${esc(s.short)}</a>`).join("") + (hub.tools || []).filter(t => !t.soon).map(t => `<a href="${root + t.href}" class="${t.id === opts.active ? "on" : ""}" title="${esc(t.name || t.short)}">${esc(t.short)}</a>`).join("");
-  const crumb = opts.crumb ? `<span class="crumb">${opts.crumb}</span>` : "";
-  $("#top").innerHTML = `<a class="brand" href="${root || "./"}"><span class="logo">${I.logo}</span><span><b>${esc(hub.title)}</b><small>${esc(opts.sub || hub.tagline)}</small></span></a>${crumb}
-    <nav class="nav" aria-label="Site"><div class="navq">${quick}</div><div class="navl" id="navl">${nav}</div><button class="iconbtn" id="themebtn" type="button"></button><button class="iconbtn" id="menubtn" type="button" aria-label="All sections" aria-expanded="false" aria-controls="navl">${I.menu}<span class="mlab">Sections</span></button></nav>`;
+  /* five destinations; every section and tool has a home in one of them */
+  const live = hub.sections.filter(s => s.status === "live"), byId = Object.fromEntries([...live, ...(hub.tools || [])].map(x => [x.id, x]));
+  const L = (id, label) => byId[id] ? [root + byId[id].href, label || byId[id].short, id] : null;
+  const MENU = [
+    ["research", "Research", [["By regulator or law", live.filter(s => s.id !== "jud").map(s => L(s.id, s.id === "exchanges" ? "Stock exchanges" : s.id === "laws" ? "Other relevant laws" : s.short))],
+      ["Research tools", [[root + "results/", "Search everything", "results"], [root + "#defs", "Defined terms across regulators", "defs"], L("jud", "Financial Law Reporter"), L("guides", "Task guides")]]]],
+    ["entity", "My Entity", [["Your business", [L("entity", "My Regulatory Universe"), L("dashboard", "My dashboard")]], ["Your workspace", [[root + "watchlist/", "Watchlist", "watchlist"], L("collections", "Collections")]]]],
+    ["monitor", "Monitor", [["What is changing", [[root + "#nb", "Latest changes", "latest"], [root + "#updh", "What changed this month", "month"], L("calendar", "Regulatory Clock"), [root + "diff/", "Regulatory Diff", "diff"]]], ["Stay informed", [[root + "follow/", "Follow updates (RSS)", "follow"]]]]],
+    ["intel", "Intelligence", [["Analysis", [hub.ai_endpoint ? [root + "#clerk", "Counsel’s Clerk", "clerk"] : null, L("newsletter", "Monthly newsletter"), L("faq", "Common questions")]]]]
+  ];
+  const grpOf = id => !id ? "overview" : (MENU.find(([, , gs]) => gs.some(([, items]) => items.some(x => x && x[2] === id))) || [""])[0];
+  const act = grpOf(opts.active);
+  const link = x => `<a href="${x[0]}"${x[2] === opts.active ? ' aria-current="page" class="on"' : ""}${x[2] === "clerk" ? " data-clerk" : ""}>${esc(x[1])}</a>`;
+  const panel = gs => gs.map(([h, items]) => `<div class="mgrp"><b>${esc(h)}</b>${items.filter(Boolean).map(link).join("")}</div>`).join("");
+  const top5 = `<a class="mi${act === "overview" ? " on" : ""}" href="${root || "./"}">Overview</a>` + MENU.map(([id, t, gs]) =>
+    `<div class="mwrap"><button type="button" class="mi${act === id ? " on" : ""}" aria-expanded="false" aria-controls="mdd-${id}">${t}<svg class="car" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mdd" id="mdd-${id}" hidden>${panel(gs)}</div></div>`).join("");
+  const srch = `<form class="hsrch" action="${root}results/" role="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="hq">Search everything</label><input id="hq" name="q" type="search" placeholder="Search everything" autocomplete="off"><kbd>/</kbd></form>`;
+  const drawer = `<a href="${root || "./"}" class="dhome">Overview</a>${MENU.map(([, t, gs]) => `<div class="dgrp"><div class="dh">${t}</div>${panel(gs)}</div>`).join("")}`;
+  $("#top").innerHTML = `<a class="brand" href="${root || "./"}"><span class="logo">${I.logo}</span><span><b>${esc(hub.title)}</b><small>${esc(opts.sub || hub.tagline)}</small></span></a>
+    <nav class="mnav" aria-label="Site">${top5}</nav>
+    <div class="nav">${srch}<div class="navl" id="navl">${drawer}</div><button class="iconbtn" id="themebtn" type="button"></button><button class="iconbtn" id="menubtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navl">${I.menu}<span class="mlab">Menu</span></button></div>`;
   $("#top").className = "top";
+  hubRail(hub, opts);
   const mb = $("#menubtn"), nl = $("#navl");
-  const setMenu = on => { nl.classList.toggle("open", on); mb.setAttribute("aria-expanded", on ? "true" : "false"); mb.innerHTML = (on ? I.close : I.menu) + '<span class="mlab">Sections</span>'; };
+  const setMenu = on => { nl.classList.toggle("open", on); mb.setAttribute("aria-expanded", on ? "true" : "false"); mb.innerHTML = (on ? I.close : I.menu) + '<span class="mlab">Menu</span>'; };
   mb.addEventListener("click", e => { e.stopPropagation(); setMenu(!nl.classList.contains("open")); });
   document.addEventListener("click", e => { if (!e.target.closest("#navl")) setMenu(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
   nl.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  const mws = $$(".mwrap", $("#top"));
+  const shut = keep => mws.forEach(w => { if (w === keep) return; $(".mdd", w).hidden = true; $(".mi", w).setAttribute("aria-expanded", "false"); });
+  mws.forEach(w => { const b = $(".mi", w), d = $(".mdd", w);
+    b.addEventListener("click", e => { e.stopPropagation(); const open = d.hidden; shut(w); d.hidden = !open; b.setAttribute("aria-expanded", open ? "true" : "false"); });
+    w.addEventListener("keydown", e => { if (e.key === "Escape") { shut(); b.focus(); } }); });
+  document.addEventListener("click", e => { if (!e.target.closest(".mwrap")) shut(); });
+  /* Counsel's Clerk from the menu: open it here when the page has it, else on the home page */
+  $$("[data-clerk]", $("#top")).forEach(a => a.addEventListener("click", e => { if ($("#judge")) { e.preventDefault(); shut(); setMenu(false); openJudge(); } }));
   fitNav(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
   applyTheme(store.get("theme", ""));
   $("#themebtn").addEventListener("click", () => { const t = isDark() ? "light" : "dark"; store.set("theme", t); applyTheme(t); });
@@ -110,7 +157,7 @@ function renderChrome(hub, opts) {
     if (fb && opts.active !== "feedback") fb.addEventListener("click", () => { fb.href = `${root}feedback/?from=${encodeURIComponent(location.pathname + location.hash)}`; });
   }
   document.addEventListener("keydown", e => {
-    if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { const q = $(".search input"); if (q) { e.preventDefault(); q.focus(); } }
+    if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { const q = $("main .search input") || $("#hq"); if (q) { e.preventDefault(); q.focus(); } }
   });
 }
 
@@ -744,17 +791,13 @@ function countUp(el, to, ms = 900) {
 /* section pages: compact header on inner tabs; fade + scroll for tab strips that do not fit */
 /* header: when every link no longer fits beside the site name, use the menu button at any width */
 function fitNav() {
-  const h = document.documentElement, top = $("#top"), nl = $("#navl");
-  if (!top || !nl) return;
-  h.classList.remove("navfold", "nocrumb");
+  const h = document.documentElement, top = $("#top");
+  if (!top || !$("#navl")) return;
+  h.classList.remove("navfold", "nosrch");
   if (innerWidth <= 860) return;
-  const b = top.querySelector(".brand b"), s = top.querySelector(".brand small"), c = top.querySelector(".crumb");
-  const over = el => el && el.scrollWidth > el.clientWidth + 1;
-  const first = top.querySelector(".navq a") || top.querySelector("#themebtn");
-  const crowd = () => over(s) || over(top) || (b && b.offsetHeight > 30) || (c && c.offsetWidth && first && c.getBoundingClientRect().right > first.getBoundingClientRect().left - 8);
-  /* first drop the breadcrumb (the menu already marks the current section), then fold the links into the menu */
-  if (crowd() && c) h.classList.add("nocrumb");
-
+  const over = () => top.scrollWidth > top.clientWidth + 1 || [...top.children].some(c => c.offsetTop > 30);
+  if (over()) h.classList.add("nosrch");
+  if (over()) h.classList.add("navfold");
 }
 addEventListener("resize", fitNav);
 
@@ -973,9 +1016,46 @@ async function hubTimeline(o, el) {
     <p class="tag" style="margin:6px 0 14px">Dates as recorded on this site, each linked to its source. Single provisions can commence on other dates, and transitional provisions can keep earlier rules alive: check the official text for the position on a given day.</p>`;
 }
 
+/* instrument page as tabs: the "On this page" list becomes a tab strip under the tools, with short names */
+const TAB_NAMES = { glance: "Overview", who: "Applies to", obligations: "Obligations", deadlines: "Deadlines", breach: "Penalties", definitions: "Definitions", related: "Related laws", rulings: "Judicial interpretation", history: "Amendments", text: "Official text" };
+function hubTabs(o) {
+  const { sec, it, id } = o, dos = $(".dossier"), tools = $("#hubtools"); if (!dos || !tools) return;
+  const old = $$(".toc a[data-sec]"); if (!old.length) return;
+  const cnt = { obligations: (it.obl || []).length, deadlines: (it.time || []).length };
+  const tab = (a, label) => `<a href="#d/${id}/${a}" data-sec="${a}">${esc(label)}${cnt[a] ? `<i>${cnt[a]}</i>` : ""}</a>`;
+  $$(".tocm, .itabs").forEach(x => x.parentNode.removeChild(x));
+  const nav = document.createElement("nav"); nav.className = "itabs"; nav.setAttribute("aria-label", "Sections of this page");
+  nav.innerHTML = old.map(a => tab(a.dataset.sec, TAB_NAMES[a.dataset.sec] || a.textContent)).join("");
+  tools.after(nav);
+  const ft = $("#s-text"); if (ft) ft.textContent = "Official text";
+  /* rulings that interpret this instrument */
+  const hist = $("#s-history");
+  if (hist && !$("#s-rulings")) {
+    const h = document.createElement("h2"); h.id = "s-rulings"; h.textContent = "Judicial interpretation"; h.hidden = true;
+    const box = document.createElement("div"); box.id = "hubrul"; box.hidden = true;
+    hist.before(h, box);
+    if (!HX.juds) HX.juds = getJSON(HUB_ROOT + "judgments/data/judgments.json").then(d => d.judgments || []).catch(() => []);
+    HX.juds.then(J => {
+      const hits = J.filter(j => (j.links || []).some(l => l.section === sec.id && l.id === id)).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      if (!hits.length || !document.body.contains(box)) return;
+      box.innerHTML = hits.slice(0, 12).map(j => `<div class="ob"><span class="pill p-grey">${esc(j.court || "")}</span><span><a class="lnk" href="${HUB_ROOT}judgments/#j/${encodeURIComponent(j.id)}">${esc(j.title)}</a> <span class="tag">${fmtDate(j.date)}</span><br><span style="font-size:14px">${esc(j.topic || "")}</span></span></div>`).join("") + (hits.length > 12 ? `<p class="tag">${hits.length - 12} more in the <a class="lnk" href="${HUB_ROOT}judgments/">Financial Law Reporter</a>.</p>` : "");
+      h.hidden = box.hidden = false;
+      /* the new section sits above Amendments and Official text, so re-land on the section the link asked for */
+      const tgt = o.anchor === "rulings" ? h : (o.anchor === "history" || o.anchor === "text") && scrollY > 50 ? $("#s-" + o.anchor) : null;
+      if (tgt) tgt.scrollIntoView();
+      const at = nav.querySelector('[data-sec="history"]'); if (at && !nav.querySelector('[data-sec="rulings"]')) at.insertAdjacentHTML("beforebegin", `<a href="#d/${id}/rulings" data-sec="rulings">${TAB_NAMES.rulings}<i>${hits.length}</i></a>`);
+    });
+  }
+  /* keep the current tab marked while reading */
+  const spy = () => { const hs = $$(".dossier h2[id]").filter(x => !x.hidden); if (!hs.length || !document.body.contains(nav)) return; const lim = (parseInt(getComputedStyle(document.documentElement).getPropertyValue("--toph")) || 66) + 150; let cur = hs[0].id; hs.forEach(x => { if (x.getBoundingClientRect().top < lim) cur = x.id; });
+    $$("a", nav).forEach(a => { const on = "s-" + a.dataset.sec === cur; a.classList.toggle("on", on); if (on && nav.scrollWidth > nav.clientWidth + 4) nav.scrollLeft = Math.max(0, a.offsetLeft - 40); }); };
+  addEventListener("scroll", spy, { passive: true }); spy();
+}
+
 /* Called by each section page after it draws an instrument page. o: { sec, it, id, anchor } */
 async function hubDocMount(o) {
   const { sec, it, id } = o; if (!it) return;
+  hubTabs(o);
   const key = sec.id + "/" + id, unit = unitFor(id, it.type);
   const title = it.title || it.label, upd = it.updated ? `, as updated on ${fmtDate(it.updated)}` : "";
   const official = it.url || it.pdf || "";
@@ -1030,7 +1110,7 @@ async function hubDocMount(o) {
     if (!HX.versions) HX.versions = getJSON(HUB_ROOT + "versions/index.json").catch(() => ({}));
     const list = (await HX.versions)[key] || [];
     vb.innerHTML = list.length
-      ? `<div class="vbox"><div class="hk">Earlier versions of the text</div>${list.map(v => `<div class="ob"><span class="pill p-grey">As on ${fmtDate(v.date)}</span><span><button type="button" class="lnk" data-cmp="${esc(v.file)}" data-date="${esc(v.date)}">${I.diff} Compare with the current text</button></span></div>`).join("")}<div id="hubdiff"></div></div>`
+      ? `<div class="vbox"><div class="hk">Regulatory Diff: earlier versions of the text</div>${list.map(v => `<div class="ob"><span class="pill p-grey">As on ${fmtDate(v.date)}</span><span><button type="button" class="lnk" data-cmp="${esc(v.file)}" data-date="${esc(v.date)}">${I.diff} Compare with the current text</button></span></div>`).join("")}<div id="hubdiff"></div></div>`
       : `<p class="tag" style="margin:6px 0 10px">${I.diff} When this text is amended, the earlier version is kept here with a redline of every change.</p>`;
     vb.onclick = async e => {
       const b = e.target.closest("[data-cmp]"); if (!b) return;

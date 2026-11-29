@@ -305,3 +305,76 @@ h1{color:var(--brand)}
 .top #watchbtn{color:var(--brand-ink);border-radius:50%;padding:0}
 .top #watchbtn.has{color:var(--accent-soft)}
 .top #watchbtn .wdot{border-color:var(--brand)}
+/* five-item header: Overview, Research, My Entity, Monitor, Intelligence */
+.mnav{display:flex;align-items:center;gap:2px;margin-left:10px;min-width:0}
+.mnav .mi{display:inline-flex;align-items:center;gap:5px;padding:8px 11px;border-radius:8px;font:500 14.5px var(--f-b);color:var(--brand-mute);background:none;border:0;cursor:pointer;white-space:nowrap}
+.mnav .mi:hover,.mnav .mi[aria-expanded=true]{background:rgba(255,255,255,.08);color:var(--brand-ink)}
+.mnav .mi.on{color:var(--brand-ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.mnav .car{opacity:.7}
+.mwrap{position:relative}
+.mdd{position:absolute;top:calc(100% + 12px);left:0;display:flex;gap:32px;padding:18px 22px;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);z-index:80;color:var(--ink)}
+.mdd[hidden]{display:none}
+.mgrp{display:flex;flex-direction:column;gap:1px;min-width:190px}
+.mgrp b{font:600 11.5px var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.mgrp a{padding:6px 8px;margin:0 -8px;border-radius:6px;font-size:14.5px;color:var(--ink);white-space:nowrap}
+.mgrp a:hover{background:var(--surface-2)}
+.mgrp a.on{font-weight:600;box-shadow:inset 2px 0 0 var(--accent)}
+.top .nav{margin-left:auto;gap:8px}
+.hsrch{display:flex;align-items:center;gap:8px;width:220px;padding:0 10px;height:36px;border:1px solid var(--brand-line);border-radius:8px;color:var(--brand-mute)}
+.hsrch:focus-within{border-color:var(--brand-ink)}
+.hsrch input{flex:1;min-width:0;border:0;background:none;font:14px var(--f-b);color:var(--brand-ink);outline:none;padding:0}
+.hsrch input::placeholder{color:var(--brand-mute)}
+.hsrch kbd{font:12px var(--f-m);border:1px solid var(--brand-line);border-radius:4px;padding:0 5px;line-height:18px}
+#menubtn{display:none}
+.navl{top:calc(100% + 8px);min-width:280px;padding:10px 14px}
+.navl .dh{font:600 12px var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:var(--accent-text);margin:14px 0 4px}
+.navl .mgrp{min-width:0;margin:4px 0 6px}
+.navl .mgrp b{margin:6px 0 2px;font-size:11px}
+.navl a{padding:7px 8px;margin:0 -8px;font-size:15px}
+.navl .dhome{font-weight:600}
+html.nosrch .hsrch{display:none}
+html.navfold .mnav{display:none}
+html.navfold #menubtn{display:flex}
+@media (max-width:1180px){.hsrch{width:170px}.top .brand small{display:none}}
+@media (max-width:860px){.mnav,.hsrch{display:none}#menubtn{display:flex}#menubtn .mlab{display:none}#menubtn{width:36px;padding:0;justify-content:center}}
+
+/* research rail (regulator and judgment pages, wide screens) */
+.hrail{display:none}
+@media (min-width:1280px){
+ .hrail{display:block;position:fixed;left:0;top:var(--toph,66px);bottom:0;width:224px;z-index:30;background:var(--surface);border-right:1px solid var(--line);overflow-y:auto;scrollbar-width:thin}
+ .hrail .rin{padding:16px 12px 24px}
+ .hrail b{display:block;font:600 11px var(--f-b);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:16px 8px 6px}
+ .hrail b:first-child{margin-top:0}
+ .hrail a{display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:6px;font-size:14px;color:var(--ink-2)}
+ .hrail a:hover{background:var(--surface-2);color:var(--ink)}
+ .hrail a.on{background:var(--surface-2);color:var(--ink);font-weight:600;box-shadow:inset 2px 0 0 var(--accent)}
+ .hrail a i{font:normal 12px var(--f-m);color:var(--muted)}
+ .hrail .rtog{margin:18px 8px 0;background:none;border:0;padding:0;font:13px var(--f-b);color:var(--muted);cursor:pointer}
+ .hrail .rtog:hover{color:var(--ink)}
+ .hrail .ropen{display:none}
+ html.hasrail main,html.hasrail #foot{margin-left:224px}
+ html.hasrail.railoff .hrail{width:30px;overflow:hidden}
+ html.hasrail.railoff .hrail .rin{display:none}
+ html.hasrail.railoff .hrail .ropen{display:block;width:30px;height:44px;margin-top:12px;background:none;border:0;color:var(--muted);font-size:16px;cursor:pointer}
+ html.hasrail.railoff main,html.hasrail.railoff #foot{margin-left:30px}
+}
+@media print{.hrail{display:none!important}html.hasrail main,html.hasrail #foot{margin-left:0!important}}
+/* instrument page: tabs replace the side contents list */
+.dpage>.toc{display:none!important}
+.dossier .tocm{display:none!important}
+@media (min-width:1101px){.dpage{grid-template-columns:minmax(0,1fr) 300px!important}}
+.itabs{position:sticky;top:var(--toph,66px);z-index:6;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:var(--bg);border-bottom:1px solid var(--line);margin:18px 0 4px}
+.itabs::-webkit-scrollbar{display:none}
+.itabs a{flex:none;padding:11px 13px 10px;font-size:14.5px;font-weight:500;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.itabs a:hover{color:var(--ink)}
+.itabs a.on{color:var(--ink);border-color:var(--accent)}
+.itabs a i{font:normal 11.5px var(--f-m);color:var(--muted);margin-left:5px}
+.dossier h2[id]{scroll-margin-top:calc(var(--toph,66px) + 56px)}
+/* official text set apart from the summary */
+#hubtext{border-left:3px solid var(--brand);background:color-mix(in srgb,var(--surface-2) 60%,var(--bg));border-radius:0 10px 10px 0;padding:10px 6px 10px 14px}
+:root[data-theme=dark] #hubtext{border-left-color:var(--ink-2)}
+#hubtext .ftp{font-family:var(--f-d);font-size:15.5px;line-height:1.65}
+#s-text::after{content:"Verbatim from the regulator";display:inline-block;margin-left:10px;vertical-align:middle;font:600 11px var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:var(--brand);background:var(--surface-2);border-radius:99px;padding:3px 9px}
+:root[data-theme=dark] #s-text::after{color:var(--ink-2)}
+@media print{.itabs{display:none!important}}
+.itabs{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 32px),transparent)}
