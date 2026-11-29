@@ -13,8 +13,8 @@
 <style>
 /* Layout: one-screen app. Sticky header + filter rail, then a full-bleed view (radial mind map / timeline / applicability grid) with a slide-in instrument dossier on the right. */
 :root{
-  --bg:#FAF9F5; --surface:#FFFFFF; --surface-2:#F0EEE6; --ink:#141413; --ink-2:#5E5D59; --muted:#87867F; --line:#E8E6DC;
-  --accent:#C15F3C; --accent-ink:#FFFFFF; --accent-soft:#F5E4DB;
+  --bg:#F7F5EF; --surface:#FFFFFF; --surface-2:#EEF1E9; --ink:#202622; --ink-2:#49564D; --muted:#87867F; --line:#DDE2D8;
+  --accent:#B86240; --accent-ink:#FFFFFF; --accent-soft:#F2E5DB;
   --warn:#9A5E0A; --warn-bg:#FBF0DA; --warn-line:#E6C27A;
   --danger:#B0392B; --danger-bg:#FAE6E1;
   --st-inforce:#5E7D3A; --st-amended:#3F6FA8; --st-superseded:#A07868;
@@ -28,8 +28,8 @@
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#1F1E1D; --surface:#262624; --surface-2:#30302E; --ink:#FAF9F5; --ink-2:#C2C0B6; --muted:#8C8A82; --line:#3B3A37;
-  --accent:#D97757; --accent-ink:#1F1E1D; --accent-soft:#41291F;
+  --bg:#121C19; --surface:#1D2B25; --surface-2:#25352D; --ink:#EAEDE5; --ink-2:#C3CEC3; --muted:#8C8A82; --line:#34463C;
+  --accent:#D88C68; --accent-ink:#121C19; --accent-soft:#443026;
   --warn:#E5B25C; --warn-bg:#3A2D16; --warn-line:#6E5424;
   --danger:#F0907F; --danger-bg:#3E211C;
   --st-inforce:#A6C27F; --st-amended:#8FB4E3; --st-superseded:#C9A598;
@@ -38,8 +38,8 @@
   --shadow:0 14px 34px -12px rgba(0,0,0,.6);
   color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#1F1E1D; --surface:#262624; --surface-2:#30302E; --ink:#FAF9F5; --ink-2:#C2C0B6; --muted:#8C8A82; --line:#3B3A37;
-  --accent:#D97757; --accent-ink:#1F1E1D; --accent-soft:#41291F;
+  --bg:#121C19; --surface:#1D2B25; --surface-2:#25352D; --ink:#EAEDE5; --ink-2:#C3CEC3; --muted:#8C8A82; --line:#34463C;
+  --accent:#D88C68; --accent-ink:#121C19; --accent-soft:#443026;
   --warn:#E5B25C; --warn-bg:#3A2D16; --warn-line:#6E5424;
   --danger:#F0907F; --danger-bg:#3E211C;
   --st-inforce:#A6C27F; --st-amended:#8FB4E3; --st-superseded:#C9A598;
@@ -491,7 +491,7 @@ body[data-view="updates"] .rail{display:none}
 </style>
 </head>
 <body>
-<div style="font:13px Inter,system-ui,sans-serif;padding:6px 16px;background:#F0EEE6;border-bottom:1px solid #E8E6DC"><a href="../" style="color:#C15F3C;font-weight:600;text-decoration:none">← Back to FEMA lending rules</a></div>
+<div style="font:13px Inter,system-ui,sans-serif;padding:6px 16px;background:#192E2A;border-bottom:1px solid #192E2A"><a href="../" style="color:#F2F0E8;font-weight:600;text-decoration:none">← Back to FEMA lending rules</a></div>
 <div id="app">
   <header class="top">
     <div class="hrow">

@@ -20,7 +20,7 @@
 <!-- og:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="assets/hub.css?v=20261129h">
+<link rel="stylesheet" href="assets/hub.css?v=20261130a">
 <link rel="stylesheet" href="assets/newsletter.css?v=20261128b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -160,7 +160,7 @@
   </div>
 </main>
 <footer id="foot"></footer>
-<script src="assets/hub.js?v=20261129h"></script>
+<script src="assets/hub.js?v=20261130a"></script>
 <script>
 (async function(){
   const hub = await getJSON("hub.json");
@@ -524,7 +524,7 @@
     const yday = new Date(Date.parse(today) - 864e5).toISOString().slice(0, 10);
     const rel = s => s === today ? "Today" : s === yday ? "Yesterday" : fmtDate(s, false);
     const ext = `<svg class="x" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5"/></svg>`;
-    const item = (x, dup) => `<a class="it" style="--c:var(--${x.k})" href="${esc(x.href)}"${x.ext ? ` target="_blank" rel="noopener" title="Opens on the ${esc(NAME[x.k])} website"` : ""}${dup ? ` tabindex="-1" aria-hidden="true"` : ""}><span class="d"></span><span class="r">${esc(NAME[x.k])}</span><span class="w">${esc(trunc(x.kind, 40))}</span><b>${esc(x.title)}</b><span class="w">${rel(x.date)}</span>${x.ext ? ext : ""}</a>`;
+    const item = (x, dup) => `<a class="it" style="--c:var(--${x.k})" href="${esc(x.href)}"${x.ext ? ` target="_blank" rel="noopener" title="Opens on the ${esc(NAME[x.k])} website"` : ""}${dup ? ` tabindex="-1" aria-hidden="true"` : ""}><span class="d"></span><span class="r">${esc(NAME[x.k])}</span><span class="w">${esc(trunc(x.kind, 40))}</span><b>${esc(x.title)}</b><span class="w dt">${rel(x.date)}</span>${x.ext ? ext : ""}</a>`;
     const lbl = c => `<div class="nbl"><span class="live" aria-hidden="true"></span>Latest <span class="tag">· last 2 working days</span></div>`;
     el.classList.remove("mv", "paused");
     if (!win.length) {
