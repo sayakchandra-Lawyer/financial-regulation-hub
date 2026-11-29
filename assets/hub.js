@@ -8,6 +8,13 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem("hub." + k); return v === null ? d : v; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem("hub." + k, v); } catch (e) {} }
 };
+/* the visitor's own recent searches, kept only in this browser */
+const Recent = {
+  all() { try { const a = JSON.parse(store.get("recent", "[]")); return Array.isArray(a) ? a.filter(x => typeof x === "string") : []; } catch (e) { return []; } },
+  add(q) { q = String(q || "").replace(/\s+/g, " ").trim().slice(0, 80); if (q.length < 2) return; const a = [q, ...this.all().filter(x => x.toLowerCase() !== q.toLowerCase())].slice(0, 6); store.set("recent", JSON.stringify(a)); },
+  clear() { store.set("recent", "[]"); },
+  html(cls) { const a = this.all(); return a.length ? `${a.map(t => `<button type="button" class="${cls || "chip"}" data-q="${esc(t)}">${esc(t)}</button>`).join("")}<button type="button" class="lnk rclr" data-rclear>Clear</button>` : ""; }
+};
 const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
 function fmtDate(iso, withYear = true) {
   const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return iso || "";
@@ -590,6 +597,17 @@ function openJudge(prefill) {
   const t = $("#jq"); if (prefill) t.value = prefill; setTimeout(() => t.focus(), 30);
 }
 function closeJudge() { const w = $("#judge"); if (!w) return; w.hidden = true; $("#jfab").setAttribute("aria-expanded", "false"); $("#jfab").classList.remove("open"); }
+/* every rule or ruling the answer cites, in order, once each, with its full name */
+function aiUsed(t) {
+  const M = Judge.M, out = [], seen = new Set();
+  String(t).replace(/\[([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\]/g, (m, id) => {
+    if (seen.has(id)) return m; seen.add(id);
+    if (M && M.byId.has(id)) { const it = M.byId.get(id); out.push({ id, href: Judge.link(id), label: it.title || it.label }); }
+    else if (/^JUD-/.test(id) && Judge.judLink && JUD.byId && JUD.byId.has(id.slice(4))) { const x = JUD.byId.get(id.slice(4)); out.push({ id, href: Judge.judLink(id.slice(4)), label: x.title || x.short }); }
+    return m;
+  });
+  return out.slice(0, 8);
+}
 function aiFormat(t) {
   const M = Judge.M;
   return esc(t).split(/\n{2,}/).map(par => `<p>${par.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>").replace(/\[([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\]/g, (m, id) => M && M.byId.has(id) ? `<a class="lnk" href="${Judge.link(id)}" title="${id}">${esc(trunc(M.byId.get(id).label, 48))}</a>` : /^JUD-/.test(id) && Judge.judLink && JUD.byId && JUD.byId.has(id.slice(4)) ? `<a class="lnk" href="${Judge.judLink(id.slice(4))}">${esc(JUD.byId.get(id.slice(4)).short)}</a>` : m)}</p>`).join("");
@@ -660,8 +678,10 @@ async function askJudge() {
     if (r.status === 413) { const small = []; let room = 14000; for (const x of ext) { const y = x.slice(0, 1800); if (y.length > room) break; small.push(y); room -= y.length; } r = await post(small.slice(0, 8)); }
     const j = await r.json().catch(() => ({}));
     wait.classList.remove("thinking");
-    const more = docs.slice(0, 3).map(d => `<a class="lnk" href="${Judge.link(d.it.id)}">${esc(trunc(d.it.label, 40))}</a>`).join(" · ");
-    wait.innerHTML = j.answer ? aiFormat(j.answer) + (more ? `<p class="jsrc">Read further: ${more}</p>` : "") : `<p>${esc(j.error || "Counsel’s Clerk is not available right now. Please try again later, or use the search box.")}</p>`;
+    const used = j.answer ? aiUsed(j.answer) : [], usedIds = new Set(used.map(u => u.id));
+    const more = docs.filter(d => !usedIds.has(d.it.id)).slice(0, 3).map(d => `<a class="lnk" href="${Judge.link(d.it.id)}">${esc(trunc(d.it.label, 40))}</a>`).join(" · ");
+    const usedHtml = used.length ? `<div class="jused"><p class="jsrc"><b>Rules used in this answer</b></p><ul>${used.map(u => `<li><a class="lnk" href="${u.href}">${esc(u.label)}</a></li>`).join("")}</ul></div>` : "";
+    wait.innerHTML = j.answer ? aiFormat(j.answer) + usedHtml + (more ? `<p class="jsrc">Read further: ${more}</p>` : "") : `<p>${esc(j.error || "Counsel’s Clerk is not available right now. Please try again later, or use the search box.")}</p>`;
   } catch (e) {
     wait.classList.remove("thinking");
     wait.innerHTML = `<p>Counsel’s Clerk could not be reached. Please check your connection, or use the search box.</p>`;

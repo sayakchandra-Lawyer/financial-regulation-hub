@@ -20,7 +20,7 @@
 <!-- og:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="assets/hub.css?v=20261128y">
+<link rel="stylesheet" href="assets/hub.css?v=20261129g">
 <link rel="stylesheet" href="assets/newsletter.css?v=20261128b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -105,6 +105,7 @@
     </form>
     <p class="qtry rise" style="animation-delay:.17s" id="qtry">Search works best with keywords, a form or a section number. Try
       <button type="button" class="lnk" data-q="co-lending">co-lending</button>, <button type="button" class="lnk" data-q="related party transaction">related party transaction</button>, <button type="button" class="lnk" data-q="free look period">free look period</button>, <button type="button" class="lnk" data-q="Form ECB 2">Form ECB 2</button> or <button type="button" class="lnk" data-q="section 186">section 186</button>. For a question in your own words, ask Counsel’s Clerk.</p>
+    <p class="qtry qrec" id="qrec" hidden></p>
     <div class="hacts rise" style="animation-delay:.19s">
       <button type="button" class="btn g clerkbtn" id="askclerk" hidden><span class="cav" id="cav"></span>Ask Counsel’s Clerk</button>
       <form class="dsearch" id="dform" role="search">
@@ -139,6 +140,7 @@
     <section class="nl-home" id="headl" aria-labelledby="headlh" hidden></section>
 
     <div class="sec-h"><h2 id="updh">What changed this month</h2></div>
+    <div class="ufilt" id="ufilt" role="group" aria-label="Show changes by status"></div>
     <div class="ucol" id="upds"></div>
 
     <div class="sec-h"><h2>Browse by regulator/<wbr>subject</h2><a class="lnk elink" href="entity/">What applies to my entity?<span class="wk"> Build it across regulators</span>&nbsp;→</a></div>
@@ -147,7 +149,7 @@
   </div>
 </main>
 <footer id="foot"></footer>
-<script src="assets/hub.js?v=20261128y"></script>
+<script src="assets/hub.js?v=20261129g"></script>
 <script>
 (async function(){
   const hub = await getJSON("hub.json");
@@ -276,29 +278,45 @@
 
   /* updates: one group per live regulator; this calendar month, or the last two updates if nothing yet this month */
   const isProp = u => /draft|consult|propos|exposure|discussion paper/i.test(u.kind);
+  const iso = d => d.toISOString().slice(0, 10);
+  /* one status per update, so the month can be scanned: consultation, enforcement, amendment, guidance or new rule */
+  const ENF = u => /enforce|penalt/i.test(u.kind) || (/^order$/i.test(u.kind) && /order against|penalt|debar/i.test(u.title));
+  function updStatus(u){
+    if (isProp(u) || /\bbill\b|committee report/i.test(u.kind)) return ["Consultation", "st-con"];
+    if (ENF(u)) return ["Enforcement", "st-enf"];
+    if (/amend|corrigend/i.test(u.kind) || /\bamend|\brevis|\bextend|\bwithdrawn\b|\breplac|\bchange[sd]?\b|\bupdates? to\b|merged into|moved to|cut to|\breview of\b|\bsimplif|\brationalis|more working days|\bmoves? to\b|\bwidened\b|\bunchanged\b|stays valid/i.test(u.title)) return ["Amendment", "st-amd"];
+    if (/advisory|faq|press|meeting|cabinet|notice|committee|policy|^order$|refinance|report/i.test(u.kind) || /\breminder\b/i.test(u.title)) return ["Guidance or notice", "st-gui"];
+    return ["New rule", "st-new"];
+  }
+  const SOON_TO = iso(new Date(Date.now() + 30 * 864e5));
   function updTags(m, k, u){
-    const it = m.byId.get(u.instrument), t = [];
-    if (isProp(u)) t.push(`<span class="pill p-new">Proposal, not in force</span>`);
-    else if (/enforce|penalt/i.test(u.kind)) t.push(`<span class="pill p-grey">Enforcement, rule unchanged</span>`);
-    if (u.effective && !isProp(u) && !/enforce|penalt/i.test(u.kind)) t.push(`<span class="pill p-grey">Effective ${fmtDate(u.effective, false)}</span>`);
+    const it = m.byId.get(u.instrument), t = [], [st, sc] = updStatus(u);
+    t.push(`<span class="pill st ${sc}">${st}</span>`);
+    if (isProp(u)) t.push(`<span class="pill p-grey">Not in force</span>`);
+    else if (ENF(u)) t.push(`<span class="pill p-grey">Rule unchanged</span>`);
+    if (u.effective && !isProp(u) && !ENF(u)) {
+      if (u.effective > iso(TODAY) && u.effective <= SOON_TO) t.push(`<span class="pill st-due">Takes effect ${fmtDate(u.effective, false)}</span>`);
+      else t.push(`<span class="pill p-grey">${u.effective > iso(TODAY) ? "Takes effect" : "Effective"} ${fmtDate(u.effective, false)}</span>`);
+    }
     const lensKeys = u.impact && m.sec.lenses ? Object.keys(u.impact).map(key => m.lenses.find(x => x[2] === key)).filter(Boolean) : [];
     if (lensKeys.length) lensKeys.forEach(l => t.push(`<span class="pill p-grey">${esc(l[1])}</span>`));
     else if (it) t.push(`<span class="pill p-grey">${esc(layerNote(m, it))}</span>`);
-    else if (!isProp(u) && !/enforce|penalt|direction|regulation|rules|circular|notification|amend/i.test(u.kind)) t.push(`<span class="pill p-grey">No rule change</span>`);
     return t.join("");
   }
+  let FST = store.get("ufilt", "");
+  const stOk = u => !FST || (FST === "due" ? (u.effective && !isProp(u) && !ENF(u) && u.effective > iso(TODAY) && u.effective <= SOON_TO) : updStatus(u)[1] === FST);
   function updFits(m, k, u){
+    if (!stOk(u)) return false;
     if (K() !== k || L() < 0) return true;
     if (m.sec.lenses && u.impact && Object.keys(u.impact).some(key => m.lenses.some(x => x[2] === key))) return m.lenses[L()][2] in u.impact;
     const it = m.byId.get(u.instrument); return !it || appliesAt(m, it, L());
   }
-  const iso = d => d.toISOString().slice(0, 10);
   const TODAY = new Date(), WEEK_FROM = iso(TODAY).slice(0, 8) + "01";
   function updGroup(k){
     const m = MS[k], h = secs[k].href; if (!m || !m.updates.length) return "";
     const all = [...m.updates].sort((x, y) => String(y.date).localeCompare(String(x.date)));
     const week = all.filter(u => String(u.date) >= WEEK_FROM).sort((x, y) => (y.weight || 1) - (x.weight || 1)), recent = week.length > 0;
-    const base = recent ? week : all.slice(0, 2), shown = base.filter(u => updFits(m, k, u)).slice(0, 7), hidden = base.length - base.filter(u => updFits(m, k, u)).length;
+    const base = (recent ? week : all.slice(0, 2)).filter(stOk), shown = base.filter(u => updFits(m, k, u)).slice(0, 7), hidden = base.length - base.filter(u => updFits(m, k, u)).length;
     const sub = recent ? `${fmtDate(WEEK_FROM, false)} – ${fmtDate(iso(TODAY), false)}` : "Nothing yet this month. Last two updates:";
     const cards = shown.map(u => {
       const it = m.byId.get(u.instrument);
@@ -312,7 +330,7 @@
     return `<details class="card ureg" style="--c:var(--${k})" data-k="${k}"${OPEN.has(k)?" open":""}>
       <summary><span class="ic">${I[k] || I.misc}</span><span class="un"><b>${esc(NAME[k])}</b><span class="tag">${esc(sec.line || "")}</span></span>${cnt}<span class="chev" aria-hidden="true"></span></summary>
       <div class="ubody"><div class="ubar"><span class="tag">${esc(sub)}</span><a class="lnk" href="${h}#changes">See all ${esc(NAME[k])} changes</a></div>
-      <div class="ulist">${cards || `<p class="tag">Nothing here for your ${unit()}.</p>`}</div>
+      <div class="ulist">${cards || `<p class="tag">${FST && !base.length ? "No changes of this type." : `Nothing here for your ${unit()}.`}</p>`}</div>
       ${base.length - hidden > shown.length ? `<p class="hid"><a class="lnk" href="${h}#changes">+ ${base.length - hidden - shown.length} more this month</a></p>` : ""}
       ${hidden > 0 ? `<p class="hid">${hidden} more not shown for your ${unit()}. <button class="lnk" type="button" data-reset="${k}">Show everything</button></p>` : ""}</div></details>`;
   }
@@ -333,7 +351,10 @@
       <div class="ulist">${cards}</div>
       ${base.length > shown.length ? `<p class="hid"><a class="lnk" href="${JS.href}">+ ${base.length - shown.length} more this month</a></p>` : ""}</div></details>`;
   }
+  const FILTS = [["", "All"], ["st-new", "New rules"], ["st-amd", "Amendments"], ["st-con", "Consultations"], ["st-enf", "Enforcement"], ["due", "Taking effect in 30 days"]];
   function renderUpdates(){
+    $("#ufilt").innerHTML = FILTS.map(([v, t]) => `<button type="button" class="chip${FST === v ? " on" : ""}" data-f="${v}" aria-pressed="${FST === v}">${t}</button>`).join("");
+    $$("#ufilt [data-f]").forEach(b => b.addEventListener("click", () => { FST = b.dataset.f; store.set("ufilt", FST); renderUpdates(); }));
     const order = [K(), ...Object.keys(secs).filter(k => k !== K())];
     $("#upds").innerHTML = (order.map(updGroup).join("") + judGroup()) || `<p class="tag">No updates recorded yet.</p>`;
     $$("[data-reset]").forEach(b => b.addEventListener("click", () => resetTo(b.dataset.reset)));
@@ -384,7 +405,8 @@
   };
   function suggest(){
     const box = $("#results"), k = K();
-    box.innerHTML = `<div class="sugg"><span class="tag">Common searches for ${NAME[k]}</span>${COMMON[k].map(t => `<button type="button" class="chip" data-q="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
+    const rec = Recent.all();
+    box.innerHTML = (rec.length ? `<div class="sugg"><span class="tag">Your recent searches</span>${rec.map(t => `<button type="button" class="chip" data-q="${esc(t)}">${esc(t)}</button>`).join("")}</div>` : "") + `<div class="sugg"><span class="tag">Common searches for ${NAME[k]}</span>${COMMON[k].map(t => `<button type="button" class="chip" data-q="${esc(t)}">${esc(t)}</button>`).join("")}</div>`;
     box.hidden = false;
     $$("#results [data-q]").forEach(b => b.addEventListener("mousedown", e => { e.preventDefault(); $("#q").value = b.dataset.q; runSearch(); }));
   }
@@ -455,7 +477,15 @@
   $("#dq").addEventListener("input", () => { clearTimeout(dt); dt = setTimeout(runDefs, 140); });
   $("#dq").addEventListener("keydown", e => { if (e.key === "Escape") { $("#dq").value = ""; $("#dres").hidden = true; } });
   $("#dform").addEventListener("submit", e => { e.preventDefault(); runDefs(); });
-  $("#qform").addEventListener("submit", e => { e.preventDefault(); const raw = $("#q").value.trim(); if (raw) location.href = `results/?q=` + encodeURIComponent(raw); });
+  function drawRecent(){
+    const el = $("#qrec"), h = Recent.html("lnk");
+    el.hidden = !h; el.innerHTML = h ? `Your recent searches: ${h}` : "";
+    $$("#qrec [data-q]").forEach(b => b.addEventListener("click", () => { $("#q").value = b.dataset.q; $("#q").focus(); runSearch(); }));
+    const c = $("#qrec [data-rclear]"); if (c) c.addEventListener("click", () => { Recent.clear(); drawRecent(); });
+  }
+  drawRecent();
+  $("#results").addEventListener("mousedown", e => { if (e.target.closest("a")) Recent.add($("#q").value); });
+  $("#qform").addEventListener("submit", e => { e.preventDefault(); const raw = $("#q").value.trim(); if (raw) Recent.add(raw); if (raw) location.href = `results/?q=` + encodeURIComponent(raw); });
 
 
   /* latest band: site updates plus official headlines, last 2 working days */
