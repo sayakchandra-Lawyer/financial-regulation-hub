@@ -142,6 +142,10 @@
 .brief .nb.st .it{padding:10px 18px}
 .brief .nb.st .ctl{flex-direction:row;border-left:0;border-top:1px solid var(--line);justify-content:space-between;padding:10px 18px;margin-top:auto}
 .brief .nb .empty{white-space:normal}
+.brief .nb .lstw{flex:1;position:relative;min-height:260px}
+.brief .nb .lst{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.brief .nb .lst:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+@media (max-width:700px){.brief .nb .lstw{position:static;min-height:0}.brief .nb .lst{position:static;max-height:460px}}
 .pan{padding:16px 18px;display:flex;flex-direction:column}
 .panh{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
 .panh h3{font-size:15px;margin:0}
@@ -666,19 +670,11 @@
       el.innerHTML = lbl(0) + `<div class="empty">Nothing new in the last 2 working days. Most recent: <a class="lnk" href="${esc(L.href)}"${L.ext ? ` target="_blank" rel="noopener"` : ""}>${esc(NAME[L.k])} · ${esc(trunc(L.title, 90))}</a> (${fmtDate(L.date, false)})</div>`;
       el.hidden = false; return;
     }
-    /* a still list: the newest three, the rest one click away (no moving text) */
-    const N = 4;
-    /* the three shown first: newest item from each regulator, so one busy regulator cannot fill the band */
-    const lead = [], seenK = new Set();
-    win.forEach(x => { if (lead.length < N && !seenK.has(x.k)) { seenK.add(x.k); lead.push(x); } });
-    win.forEach(x => { if (lead.length < N && !lead.includes(x)) lead.push(x); });
-    const rows = [...lead, ...win.filter(x => !lead.includes(x))].map(x => item(x)).join("");
+    /* every update in the window, newest first, scrolling inside the box */
     el.classList.add("st");
-    el.innerHTML = lbl(0) + `<div class="lst${win.length > N ? " cut" : ""}" style="--n:${N}">${rows}</div>
-      <div class="ctl">${win.length > N ? `<button class="lnk nbmore" type="button" aria-expanded="false">All ${win.length}</button>` : ""}<a class="lnk" href="#updh">This month</a></div>`;
+    el.innerHTML = lbl(0) + `<div class="lstw"><div class="lst" tabindex="0" role="region" aria-label="Updates in the last 2 working days, newest first">${win.map(x => item(x)).join("")}</div></div>
+      <div class="ctl"><span class="tag">${win.length} ${win.length === 1 ? "update" : "updates"}, newest first</span><a class="lnk" href="#updh">This month</a></div>`;
     el.hidden = false;
-    const mb = $(".nbmore", el);
-    if (mb) mb.addEventListener("click", () => { const l = $(".lst", el), open = l.classList.toggle("cut"); mb.setAttribute("aria-expanded", !open); mb.textContent = open ? `All ${win.length}` : "Fewer"; });
   }
   const I_PAUSE = `<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg>`;
   const I_PLAY = `<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M4 2.5v9l7-4.5z"/></svg>`;
