@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Raising an ECB as an NBFC · Financial Regulation Hub</title>
+<meta name="description" content="Step chart for an NBFC raising an external commercial borrowing under the 2026 ECB framework: eligibility, structuring, end-use limits, Form ECB 1 and the LRN, drawdown, monthly ECB 2 returns, and repayment, refinancing or conversion, each step linked to the governing paragraph.">
+<link rel="canonical" href="https://sayakchandra-lawyer.github.io/financial-regulation-hub/guides/ecb/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/hub.css?v=20261128y">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+.gd{--s1:var(--rbi);--s2:var(--sebi);--s3:var(--accent);--s4:var(--irdai);--s5:var(--fema);padding-bottom:24px}
+.gd h1,.gd h2,.gd h3{font-family:var(--f-d);font-weight:600;letter-spacing:-.015em;margin:0;line-height:1.1}
+.gd p,.gd li{max-width:none}
+.gd .band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.gd .in{max-width:1240px;margin:0 auto}
+.gd .head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.gd h1{font-size:clamp(32px,4.4vw,50px)}
+.gd .lede{color:var(--ink-2);margin:14px 0 0;max-width:62ch}
+.gd .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gd .fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gd .fact b{display:block;font:600 28px/1 var(--f-d);color:var(--accent-text)}
+.gd .fact span{font-size:13px;color:var(--ink-2)}
+.gd .asof{font-size:13px;color:var(--muted);margin-top:18px}
+.gd .track{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px}
+.gd .track h2{font-size:22px}
+.gd .track p.k{font-size:14px;color:var(--ink-2);margin:6px 0 18px}
+.gd .rail{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));position:relative}
+.gd .rail::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--s1),var(--s2) 18%,var(--s3) 45%,var(--s4) 62%,var(--s5) 80%)}
+.gd .tick{position:relative;padding:0 6px;text-align:center}
+.gd .day{display:inline-grid;place-items:center;min-width:46px;height:30px;padding:0 8px;border-radius:15px;background:var(--surface);border:2px solid var(--ink);font:700 14px/1 var(--f-b);position:relative;z-index:1;margin-top:14px;white-space:nowrap}
+.gd .tick.t0 .day{background:var(--accent);border-color:var(--accent);color:var(--on-c)}
+.gd .tick.gap .day{border-style:dashed;border-color:var(--muted);color:var(--ink-2);font-weight:600}
+.gd .ev{margin-top:12px;font-size:13.5px;line-height:1.35}
+.gd .ev b{display:block;font-weight:600}
+.gd .ev span{color:var(--ink-2)}
+.gd .ev em{font-style:normal;color:var(--accent-text);font-weight:600}
+.gd .route{position:relative;margin-top:8px}
+.gd .stage{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 18px;position:relative}
+.gd .spine{position:relative;display:flex;justify-content:center}
+.gd .spine::before{content:"";position:absolute;top:0;bottom:0;width:8px;border-radius:4px;background:var(--c)}
+.gd .stage:first-child .spine::before{top:28px}
+.gd .stage:last-child .spine::before{bottom:auto;height:60px}
+.gd .badge{position:relative;z-index:1;margin-top:6px;width:52px;height:52px;border-radius:50%;background:var(--c);color:var(--on-c);display:grid;place-items:center;font:600 24px/1 var(--f-d);box-shadow:0 0 0 6px var(--bg)}
+.gd .sbody{padding:10px 0 34px}
+.gd .stitle{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.gd .stitle h2{font-size:clamp(24px,2.6vw,30px)}
+.gd .stitle span{font-size:14px;color:var(--ink-2)}
+.gd .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.gd .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:4px 12px;align-content:start}
+.gd .num{grid-row:1/span 4;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--c);color:var(--c);display:grid;place-items:center;font:700 14px/1 var(--f-b)}
+.gd .card h3{font:600 16.5px/1.3 var(--f-b);letter-spacing:0}
+.gd .card p{margin:2px 0 0;font-size:14.5px;color:var(--ink-2)}
+.gd .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gd .when{display:inline-block;background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:3px 9px;font-size:13.5px;font-weight:600}
+.gd .who{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:13px;color:var(--ink-2)}
+.gd .sec{display:inline-block;background:var(--surface-2);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:600}
+.gd .src{margin-top:8px;font-size:13px;color:var(--muted)}
+.gd .src a{color:var(--accent-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.gd .after{background:var(--surface-2)}
+.gd .after h2.big{font-size:clamp(26px,3vw,34px)}
+.gd .after .lede{margin-top:8px}
+.gd .cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.gd .col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.gd .col h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.gd .col h3 i{width:12px;height:12px;border-radius:50%;background:var(--c);display:inline-block}
+.gd .duty{border-top:1px solid var(--line);padding:10px 0 2px;margin-top:10px}
+.gd .duty b{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.gd .duty .when{margin-top:6px}
+.gd .duty a{font-size:13px;color:var(--accent-text)}
+.gd .thr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.gd .th{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}
+.gd .th b{grid-row:1/span 2;font:600 clamp(26px,3vw,34px)/1 var(--f-d);color:var(--accent-text);white-space:nowrap}
+.gd .th span{font-size:14.5px}
+.gd .th a{font-size:13px;color:var(--accent-text)}
+.gd .out{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gd .out span{border:1px dashed var(--muted);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--ink-2)}
+.gd .foot{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.gd .head{grid-template-columns:minmax(0,1fr)}
+.gd .cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.gd .rail{grid-template-columns:minmax(0,1fr)}
+.gd .rail::before{left:30px;right:auto;top:0;bottom:0;width:4px;height:auto;background:linear-gradient(180deg,var(--s1),var(--s2) 18%,var(--s3) 45%,var(--s4) 62%,var(--s5) 80%)}
+.gd .tick{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;text-align:left;padding:6px 0;align-items:start}
+.gd .day{margin-top:0;justify-self:center}
+.gd .ev{margin-top:4px}
+.gd .grid,.gd .thr{grid-template-columns:minmax(0,1fr)}
+.gd .stage{grid-template-columns:44px minmax(0,1fr);gap:0 12px}
+.gd .badge{width:40px;height:40px;font-size:19px}
+.gd .spine::before{width:6px}
+.gd .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gd .fact b{font-size:22px}}
+@media(max-width:560px){.gd .cal{grid-template-columns:minmax(0,1fr)}
+.gd .card{grid-template-columns:32px minmax(0,1fr);padding:12px}
+.gd .num{width:30px;height:30px}}
+.gd .band{padding:clamp(20px,3vw,40px) 0}
+.gd .after{border-radius:18px;padding-inline:clamp(16px,3vw,32px)}
+.gd .badge{box-shadow:0 0 0 6px var(--bg)}
+
+.gd .thr.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.gd .thr.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap gd">
+<section class="band"><div class="in">
+  <div class="head">
+    <div>
+      <h1 id="main">Raising an ECB as an NBFC</h1>
+      <p class="lede">An external commercial borrowing under the 2026 framework, from the eligibility check to the last repayment, in five stages. Each station shows what to do, who does it, the deadline, and the paragraph it comes from. The linked text governs.</p>
+      <p class="asof">Content as on 29 November 2026 · ECBs with an LRN from 16 February 2026 · Loans and bonds from overseas lenders</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>3 years</b><span>minimum average maturity</span></div>
+      <div class="fact"><b>LRN</b><span>before any money is drawn</span></div>
+      <div class="fact"><b>7 days</b><span>after month-end for the ECB 2 return</span></div>
+    </div>
+  </div>
+
+  <div class="track">
+    <h2>From term sheet to repayment</h2>
+    <p class="k">There is no RBI approval for a borrowing that fits the framework: the designated AD bank handles it. M is the month in which money moves.</p>
+    <div class="rail" id="rail"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="in route" id="route"></div></section>
+
+<section class="band after"><div class="in">
+  <h2 class="big">Numbers to know</h2>
+  <p class="lede">The framework's general limits, and where NBFCs stand on them.</p>
+  <div class="thr three">
+    <div class="th"><b>USD 1 bn</b><span>The general limit (or 300% of net worth, if higher) does not apply to entities regulated by a financial sector regulator, such as NBFCs.</span><a href="../../fema/#d/REG-BL-AMD-2026/para-5-2">ECB Framework, para 5(3)</a></div>
+    <div class="th"><b>1 year</b><span>Longest tenor for parking unused proceeds in a fixed deposit pending use.</span><a href="../../fema/#d/REG-BL-AMD-2026/para-8">ECB Framework, para 10</a></div>
+    <div class="th"><b>4 quarters</b><span>Of missed returns after a scheduled drawdown or repayment, and the AD bank can treat you as untraceable and inform RBI and the Enforcement Directorate.</span><a href="../../fema/#d/REG-BL-AMD-2026/para-16-2">ECB Framework, para 16(6), (7)</a></div>
+  </div>
+  <h3 style="font-size:20px;margin-top:28px">Not covered by this guide</h3>
+  <div class="out"><span>Trade credit</span><span>Rupee bonds sold to foreign portfolio investors</span><span>FCCBs and FCEBs</span><span>Hedging products and limits</span><span>Withholding tax</span><span>ECBs registered before 16 February 2026 (except reporting)</span><span>Lending abroad by an NBFC</span><span>IFSC finance companies</span></div>
+  <p class="foot" style="margin-top:22px">Not legal advice.</p>
+</div></section>
+</main>
+<footer id="foot"></footer>
+<script src="../../assets/hub.js?v=20261128y"></script>
+<script>
+(async function(){
+  const hub = await getJSON("../../hub.json");
+  renderChrome(hub, { root: "../../", active: "guides", sub: "Task guides", crumb: `<a href="../../">Home</a> / <a href="../">Task guides</a> / <b>ECB as an NBFC</b>` });
+})();
+</script>
+<script>
+{
+const B = "../../";
+const L = (t, p) => `<a href="${B}${p}">${t}</a>`;
+const F = "fema/#d/REG-BL-AMD-2026/para-";
+const ev = [
+  ["Before", "Eligibility", "Your own RBI rules, borrowing powers, the lender", ""],
+  ["Sign", "Loan agreement", "Maturity, cost, end-use and security fixed", "s2"],
+  ["ECB 1", "Form ECB 1", "Through your designated AD bank", "s3"],
+  ["LRN", "Loan Registration Number", "No drawdown before it", "t0"],
+  ["M", "Drawdown", "Money arrives", "s4"],
+  ["M+1", "Into your rupee account", "By the end of the next month", "s4"],
+  ["7th", "ECB 2 return", "By the 7th of the next month, every month money moves", "s4"],
+  ["Changes", "Revised ECB 1", "By the 7th of the month after a change", "s5"],
+  ["3 yrs+", "Repayment", "Average maturity at least 3 years", "gap"]
+];
+document.getElementById("rail").innerHTML = ev.map(([d, h, s, c]) =>
+  `<div class="tick ${c === "t0" ? "t0" : c === "gap" ? "gap" : ""}"><span class="day">${d}</span><div class="ev"><b>${h}</b><span>${s}</span></div></div>`).join("");
+
+const stages = [
+  { c: "--s1", t: "Can you borrow, and from whom?", s: "Before the term sheet", steps: [
+    ["Eligible borrower", "Any resident entity, other than an individual, set up under a Central or State Act and allowed to borrow under that Act. An NBFC company qualifies.", "Treasury, legal", "Before the term sheet", L("ECB Framework, para 1(1)", F + "5")],
+    ["Under restructuring or insolvency", "Only if the restructuring or resolution plan specifically allows the ECB.", "Legal", "Before the term sheet", L("para 1(2)", F + "5")],
+    ["Pending FEMA case", "A pending investigation, adjudication or appeal does not bar the ECB, but you must disclose it in Form ECB 1.", "Compliance", "In Form ECB 1", L("para 1(3)", F + "5")],
+    ["Recognised lender", "Any person resident outside India, a foreign branch of an RBI-regulated lender, or a financial institution in an IFSC.", "Treasury", "Before signing", L("para 2", F + "2-2")],
+    ["Your own RBI rules", "Mortgage guarantee companies and primary dealers cannot raise ECBs. An IDF-NBFC needs a minimum tenor of five years and cannot borrow from foreign branches of Indian banks.", "Compliance", "Before signing", L("MGC Directions, para 22", "rbi/#d/MD-MGC/para-21") + ", " + L("SPD, para 112", "rbi/#d/MD-SPD/para-111") + ", " + L("IDF, para 60", "rbi/#d/MD-MISC/para-60")],
+    ["Board borrowing powers", "Check the ECB fits within the board's borrowing powers and the shareholders' limit under the Companies Act.", "Board, company secretary", "Before signing", L("Companies Act, ss. 179, 180", "companies/#d/CA-BOARD")]
+  ]},
+  { c: "--s2", t: "Structure the borrowing", s: "Term sheet to signing", steps: [
+    ["Currency and form", "Foreign currency or rupees, as loans or bonds. Preference shares or debentures from non-residents that are not fully and mandatorily convertible count as ECB.", "Treasury", "In the agreement", L("paras 3, 4", F + "4-2")],
+    ["Maturity", "Minimum average maturity of three years. No call or put option can be exercised before that.", "Treasury", "In the agreement", L("para 6", F + "6")],
+    ["Cost and related parties", "Cost in line with market conditions; borrowings from a related party at arm's length.", "Treasury", "In the agreement", L("paras 7 to 9", F + "7")],
+    ["End-use limits", "Not for real estate business, trading in securities, chit funds, Nidhis, farmhouses or TDRs, or to repay a rupee loan that is an NPA. An NBFC cannot on-lend for any of these purposes either.", "Credit, compliance", "For the life of the loan", L("Borrowing and Lending Regs., reg. 3A", F + "3")],
+    ["Security", "A charge on your assets in favour of the lender or security trustee, if the agreement requires it, with NOCs from existing Indian lenders. RBI-regulated entities may not issue guarantees.", "Legal, treasury", "Before drawdown", L("para 11", F + "11")],
+    ["Currency risk", "A board that takes on foreign currency liabilities must recognise the risk and be prepared to manage it.", "Board, ALCO", "Before drawdown", L("RBI ALM Directions, para 44", "rbi/#d/MD-ALM/para-intro-17")]
+  ]},
+  { c: "--s3", t: "Register and draw down", s: "Signing to month M+1", steps: [
+    ["Designate an AD bank", "Choose one AD Category I bank to handle the ECB's reporting and monitoring.", "Treasury", "Before Form ECB 1", L("reg. 2(1)(h)", F + "2")],
+    ["Form ECB 1 for the LRN", "Submit ECB details through the AD bank, which certifies it and sends it to RBI for a Loan Registration Number.", "Treasury, AD bank", "After signing", L("para 16(1)(a), (3)", F + "15")],
+    ["No money before the LRN", "Draw down only after the LRN is allotted.", "Treasury", "Before drawdown", L("para 10(1)", F + "8")],
+    ["Rupee spending", "Credit proceeds meant for rupee spending to a rupee account with the AD bank by the end of the month after receipt. Until used, keep them in an unencumbered fixed deposit with that bank for up to a year.", "Treasury", "End of month M+1", L("para 10(2)", F + "8")],
+    ["Foreign currency spending", "Keep them in a foreign currency account in India with the AD bank or abroad, or invest abroad for up to a year until used.", "Treasury", "Until used", L("para 10(3)", F + "8")]
+  ]},
+  { c: "--s4", t: "Report while it is outstanding", s: "Every month money moves", steps: [
+    ["Form ECB 2", "Report each receipt of proceeds and each payment of interest or principal, and anything else that changes the amount outstanding under the LRN.", "Treasury, AD bank", "7 days after month-end", L("para 16(1)(c)", F + "15")],
+    ["Revised Form ECB 1", "Report any change to the terms reported in Form ECB 1.", "Treasury, AD bank", "7 days after month-end", L("para 16(1)(b)", F + "15")],
+    ["Changing terms", "Needs the lender's consent and must stay within the framework. If you extend the tenor and also borrow from RBI-regulated lenders, prudential rules on restructuring apply. Changing the AD bank needs an NOC from the existing one.", "Treasury, legal", "Before the change", L("para 14", F + "14")],
+    ["Late reporting", "Complete the return, then pay the late submission fee.", "Treasury", "On delay", L("para 16(2)", F + "15")],
+    ["Public listing", "RBI publishes each borrower's name, amount, purpose and maturity on its website every month.", "RBI", "Monthly", L("ECB Master Direction, para 11", "fema/#d/MD-ECB/para-11")]
+  ]},
+  { c: "--s5", t: "Repay, refinance or convert", s: "To the last payment", steps: [
+    ["Debt service", "Interest, principal and charges on a compliant ECB may be remitted.", "Treasury, AD bank", "Per schedule", L("para 15", F + "15")],
+    ["Early repayment", "Allowed before the minimum average maturity only for conversion to equity, repayment from fresh equity received after drawdown, refinancing, waiver, or a merger, acquisition, resolution or similar corporate action.", "Treasury, legal", "Before 3 years", L("para 6(4)", F + "6")],
+    ["Refinance", "A new ECB can refinance an old one if the original minimum average maturity is still met.", "Treasury", "At refinancing", L("para 12", F + "12")],
+    ["Convert to equity", "With the lender's consent, at no extra cost to you, informing other lenders, and within the non-debt instrument rules.", "Board, legal", "At conversion", L("para 13", F + "12")],
+    ["Cancel an unused LRN", "If nothing was drawn, the AD bank can ask RBI to cancel the LRN.", "Treasury, AD bank", "Any time before drawdown", L("para 16(5)", F + "16-2")]
+  ]}
+];
+let n = 0;
+document.getElementById("route").innerHTML = stages.map((st, i) => `
+  <div class="stage" style="--c:var(${st.c})">
+    <div class="spine"><span class="badge">${i + 1}</span></div>
+    <div class="sbody">
+      <div class="stitle"><h2>${st.t}</h2><span>${st.s}</span></div>
+      <div class="grid">${st.steps.map(([h, p, who, when, src]) => `
+        <div class="card"><span class="num">${++n}</span><h3>${h}</h3><p>${p}</p>
+          <div class="meta"><span class="when">${when}</span>${who.split(", ").map(w => `<span class="who">${w}</span>`).join("")}</div>
+          <div class="src">${src}</div></div>`).join("")}</div>
+    </div>
+  </div>`).join("");
+}
+</script>
+</body>
+</html>
