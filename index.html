@@ -20,7 +20,7 @@
 <!-- og:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="assets/hub.css?v=20261129g">
+<link rel="stylesheet" href="assets/hub.css?v=20261129h">
 <link rel="stylesheet" href="assets/newsletter.css?v=20261128b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
@@ -84,6 +84,17 @@
 .nb .ctl{display:flex;align-items:center;gap:6px;padding:0 10px;border-left:1px solid var(--line);flex:none}
 .nb .ctl .iconbtn{width:32px;height:32px}
 .nb .ctl a{font-size:13px;padding:0 6px;white-space:nowrap}
+.nb.st{align-items:flex-start}
+.nb.st .live{animation:none}
+.nb.st .lst{flex:1;min-width:0;display:flex;flex-direction:column}
+.nb.st .lst.cut .it:nth-child(n+4){display:none}
+.nb.st .it{display:flex;white-space:normal;border-right:0;border-top:1px solid var(--line);padding:10px 16px;align-items:baseline}
+.nb.st .it:first-child{border-top:0}
+.nb.st .it b{max-width:none;flex:1;min-width:0;overflow:visible}
+.nb.st .it .d{align-self:flex-start;margin-top:8px}
+.nb.st .ctl{align-self:stretch;flex-direction:column;justify-content:center;gap:4px;padding:8px 14px}
+@media (max-width:700px){.nb.st{flex-direction:column}.nb.st .nbl{border-right:0;border-bottom:1px solid var(--line);width:100%}.nb.st .ctl{flex-direction:row;border-left:0;border-top:1px solid var(--line);width:100%;justify-content:flex-start;padding:8px 16px}.nb.st .it{flex-wrap:wrap;gap:4px 8px}}
+
 .nb .empty{padding:12px 18px;font-size:14px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nb .dup{display:none}.nb.mv .dup{display:flex}.nb .pp{display:none}.nb.mv .pp{display:grid}
 @media (prefers-reduced-motion:reduce){.nb.mv .trk{animation:none}.nb .live{animation:none}}
@@ -139,7 +150,7 @@
 
     <section class="nl-home" id="headl" aria-labelledby="headlh" hidden></section>
 
-    <div class="sec-h"><h2 id="updh">What changed this month</h2></div>
+    <div class="sec-h"><h2 id="updh">What changed this month</h2><a class="lnk elink" href="calendar/">Coming into force<span class="wk">: dates ahead</span>&nbsp;→</a></div>
     <div class="ufilt" id="ufilt" role="group" aria-label="Show changes by status"></div>
     <div class="ucol" id="upds"></div>
 
@@ -149,7 +160,7 @@
   </div>
 </main>
 <footer id="foot"></footer>
-<script src="assets/hub.js?v=20261129g"></script>
+<script src="assets/hub.js?v=20261129h"></script>
 <script>
 (async function(){
   const hub = await getJSON("hub.json");
@@ -158,7 +169,7 @@
   $("#qicon").outerHTML = I.search;
   const secs = Object.fromEntries(hub.sections.filter(s => s.status === "live" && s.data && s.data.register).map(s => [s.id, s]));   // every live regulator with data
   const MS = {};
-  await Promise.all(Object.entries(secs).map(async ([k, s]) => { if (!s) return; try { MS[k] = await loadSection(s, ""); } catch (e) { console.warn(e); } }));
+  await Promise.all(Object.entries(secs).map(async ([k, s]) => { if (!s) return; try { MS[k] = await loadSection(s, "", { lazyDefs: true }); } catch (e) { console.warn(e); } }));
   const NAME = Object.fromEntries(hub.sections.map(s => [s.id, s.short || s.name]));
   const lay = $("#layer");
   /* saved entities from the entity builder, offered first; picking one sets the closest lens */
@@ -447,10 +458,14 @@
   if (hub.ai_endpoint) { const cb = $("#askclerk"); $("#cav").innerHTML = JUDGE_SVG; cb.hidden = false; cb.addEventListener("click", () => openJudge($("#q").value.trim())); }
   /* definitions: every defined term from every regulator and subject */
   $("#dicon").outerHTML = I.search;
-  const DEFS = Object.keys(MS).flatMap(k => (MS[k] ? MS[k].defs : []).map(d => ({ k, d, t: d.term.toLowerCase(), it: MS[k].byId.get(d.id) })));
+  /* defined terms load after the page is drawn; the boxes refresh when they arrive */
+  let DEFS = [];
+  const mkDefs = () => { DEFS = Object.keys(MS).flatMap(k => (MS[k] ? MS[k].defs : []).map(d => ({ k, d, t: d.term.toLowerCase(), it: MS[k].byId.get(d.id) }))); };
+  const defsAll = Promise.all(Object.values(MS).filter(Boolean).map(loadDefs)).then(() => { mkDefs(); if ($("#dq").value.trim()) runDefs(); if ($("#q").value.trim()) runSearch(); });
   function runDefs(){
     const raw = $("#dq").value.trim(), box = $("#dres"), q = raw.toLowerCase().replace(/[“”"']/g, "");
     if (q.length < 2) { box.hidden = true; return; }
+    if (!DEFS.length) { box.innerHTML = `<p class="tag" style="padding:12px 16px;margin:0">Loading defined terms…</p>`; box.hidden = false; return; }
     const ws = tok(q).filter(w => !STOP.has(w));
     const hits = [];
     DEFS.forEach(x => {
@@ -510,24 +525,21 @@
     const rel = s => s === today ? "Today" : s === yday ? "Yesterday" : fmtDate(s, false);
     const ext = `<svg class="x" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5"/></svg>`;
     const item = (x, dup) => `<a class="it" style="--c:var(--${x.k})" href="${esc(x.href)}"${x.ext ? ` target="_blank" rel="noopener" title="Opens on the ${esc(NAME[x.k])} website"` : ""}${dup ? ` tabindex="-1" aria-hidden="true"` : ""}><span class="d"></span><span class="r">${esc(NAME[x.k])}</span><span class="w">${esc(trunc(x.kind, 40))}</span><b>${esc(x.title)}</b><span class="w">${rel(x.date)}</span>${x.ext ? ext : ""}</a>`;
-    const lbl = c => `<div class="nbl"><span class="live" aria-hidden="true"></span>Latest <span class="tag">· last 2 working days</span>${c > 1 ? `<span class="tag more">${c} items, swipe</span>` : ""}</div>`;
+    const lbl = c => `<div class="nbl"><span class="live" aria-hidden="true"></span>Latest <span class="tag">· last 2 working days</span></div>`;
     el.classList.remove("mv", "paused");
     if (!win.length) {
       const L = all[0]; if (!L) { el.hidden = true; return; }
       el.innerHTML = lbl(0) + `<div class="empty">Nothing new in the last 2 working days. Most recent: <a class="lnk" href="${esc(L.href)}"${L.ext ? ` target="_blank" rel="noopener"` : ""}>${esc(NAME[L.k])} · ${esc(trunc(L.title, 90))}</a> (${fmtDate(L.date, false)})</div>`;
       el.hidden = false; return;
     }
-    const once = win.map(x => item(x)).join("");
-    el.innerHTML = lbl(win.length) + `<div class="vp"><div class="trk" style="--dur:${Math.max(30, win.length * 11)}s"><div class="run">${once}</div><div class="run dup">${win.map(x => item(x, 1)).join("")}</div></div></div>
-      <div class="ctl"><button class="iconbtn pp" type="button" aria-label="Pause scrolling" aria-pressed="false">${I_PAUSE}</button><a class="lnk" href="#updh">All changes</a></div>`;
+    /* a still list: the newest three, the rest one click away (no moving text) */
+    const N = 3, rows = win.map(x => item(x)).join("");
+    el.classList.add("st");
+    el.innerHTML = lbl(0) + `<div class="lst${win.length > N ? " cut" : ""}" style="--n:${N}">${rows}</div>
+      <div class="ctl">${win.length > N ? `<button class="lnk nbmore" type="button" aria-expanded="false">All ${win.length}</button>` : ""}<a class="lnk" href="#updh">This month</a></div>`;
     el.hidden = false;
-    const vp = $(".vp", el), run = $(".run", el);
-    const fits = () => run.scrollWidth <= vp.clientWidth;
-    const still = matchMedia("(prefers-reduced-motion: reduce), (max-width: 700px)");
-    const set = () => el.classList.toggle("mv", !still.matches && !fits());
-    set(); still.addEventListener("change", set); addEventListener("resize", set);
-    const b = $(".pp", el);
-    b.addEventListener("click", () => { const p = el.classList.toggle("paused"); b.setAttribute("aria-pressed", p); b.setAttribute("aria-label", p ? "Resume scrolling" : "Pause scrolling"); b.innerHTML = p ? I_PLAY : I_PAUSE; });
+    const mb = $(".nbmore", el);
+    if (mb) mb.addEventListener("click", () => { const l = $(".lst", el), open = l.classList.toggle("cut"); mb.setAttribute("aria-expanded", !open); mb.textContent = open ? `All ${win.length}` : "Fewer"; });
   }
   const I_PAUSE = `<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg>`;
   const I_PLAY = `<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M4 2.5v9l7-4.5z"/></svg>`;
