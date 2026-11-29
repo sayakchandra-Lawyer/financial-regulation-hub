@@ -77,6 +77,14 @@ function applyTheme(t) {
 const SYS_DARK = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
 function isDark() { const t = document.documentElement.dataset.theme; return t ? t === "dark" : !!(SYS_DARK && SYS_DARK.matches); }
 applyTheme(store.get("theme", ""));
+/* colour scheme: green (default) or navy and gold */
+function applyPalette(p) {
+  const navy = p === "navy"; if (navy) document.documentElement.dataset.palette = "navy"; else delete document.documentElement.dataset.palette;
+  const b = $("#palbtn"); if (!b) return;
+  b.setAttribute("aria-label", navy ? "Switch to green colours" : "Switch to navy and gold colours"); b.title = navy ? "Colours: navy and gold (switch to green)" : "Colours: green (switch to navy and gold)";
+  b.innerHTML = `<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="${navy ? "#13263D" : "#192E2A"}" stroke="currentColor" stroke-width="1.2"/><path d="M10 2a8 8 0 0 1 0 16z" fill="${navy ? "#B58B51" : "#B86240"}"/></svg>`;
+}
+applyPalette(store.get("palette", ""));
 if (SYS_DARK && SYS_DARK.addEventListener) SYS_DARK.addEventListener("change", () => applyTheme(store.get("theme", "")));
 /* entrance animations only when the page is actually on screen, so content never stays hidden at opacity 0 */
 if (document.visibilityState === "visible" && !(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) document.documentElement.classList.add("anim");
@@ -127,7 +135,7 @@ function renderChrome(hub, opts) {
   const drawer = `<a href="${root || "./"}" class="dhome">Overview</a>${MENU.map(([, t, gs]) => `<div class="dgrp"><div class="dh">${t}</div>${panel(gs)}</div>`).join("")}`;
   $("#top").innerHTML = `<a class="brand" href="${root || "./"}"><span class="logo">${I.logo}</span><span><b>${esc(hub.title)}</b><small>${esc(opts.sub || hub.tagline)}</small></span></a>
     <nav class="mnav" aria-label="Site">${top5}</nav>
-    <div class="nav">${srch}<div class="navl" id="navl">${drawer}</div><button class="iconbtn" id="themebtn" type="button"></button><button class="iconbtn" id="menubtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navl">${I.menu}<span class="mlab">Menu</span></button></div>`;
+    <div class="nav">${srch}<div class="navl" id="navl">${drawer}</div><button class="iconbtn" id="palbtn" type="button"></button><button class="iconbtn" id="themebtn" type="button"></button><button class="iconbtn" id="menubtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navl">${I.menu}<span class="mlab">Menu</span></button></div>`;
   $("#top").className = "top";
   hubRail(hub, opts);
   const mb = $("#menubtn"), nl = $("#navl");
@@ -146,6 +154,8 @@ function renderChrome(hub, opts) {
   $$("[data-clerk]", $("#top")).forEach(a => a.addEventListener("click", e => { if ($("#judge")) { e.preventDefault(); shut(); setMenu(false); openJudge(); } }));
   fitNav(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitNav);
   applyTheme(store.get("theme", ""));
+  applyPalette(store.get("palette", ""));
+  $("#palbtn").addEventListener("click", () => { const p = document.documentElement.dataset.palette === "navy" ? "green" : "navy"; store.set("palette", p); applyPalette(p); });
   $("#themebtn").addEventListener("click", () => { const t = isDark() ? "light" : "dark"; store.set("theme", t); applyTheme(t); });
   const f = $("#foot");
   if (f) {
