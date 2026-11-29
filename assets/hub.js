@@ -177,12 +177,13 @@ function lawsCitedHtml(it, sec) {
   const L = lawsCited(it, sec);
   return L.length ? `<dt>Laws referred to</dt><dd>${L.map(l => l.url ? `<a class="lnk" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.name)}</a>` : esc(l.name)).join("<br>")}</dd>` : "";
 }
-async function loadSection(sec, base) {
+async function loadSection(sec, base, opts) {
+  const lazyDefs = !!(opts && opts.lazyDefs);
   await hubLaws(base);
   const p = x => base + x;
   const [reg, graph, defs, gloss, upd] = await Promise.all([
     getJSON(p(sec.data.register)), getJSON(p(sec.data.graph)).catch(() => null),
-    sec.data.definitions ? getJSON(p(sec.data.definitions)).catch(() => null) : null,
+    sec.data.definitions && !lazyDefs ? getJSON(p(sec.data.definitions)).catch(() => null) : null,
     sec.data.glossary ? getJSON(p(sec.data.glossary)).catch(() => null) : null,
     sec.data.updates ? getJSON(p(sec.data.updates)).catch(() => null) : null]);
   const M = { sec, base, meta: reg.meta || {}, items: [], byId: new Map(), themes: [], defs: [], gloss: [], updates: [], updMeta: {}, layerMin: new Map(), lensOf: new Map(), links: new Map(), applyBasis: new Map() };
@@ -230,10 +231,18 @@ async function loadSection(sec, base) {
     });
   }
   if (defs) Object.entries(defs.instruments || {}).forEach(([id, arr]) => arr.forEach(d => M.defs.push({ id, ...d })));
+  M.defsReady = !lazyDefs || !sec.data.definitions;
   if (gloss) M.gloss = gloss.terms || [];
   if (upd) { M.updates = (upd.updates || []).slice().sort((a, b) => String(b.date).localeCompare(String(a.date))); M.updMeta = upd.meta || {}; }
   buildIndex(M);
   return M;
+}
+/* defined terms fetched after first paint (home page): fills M.defs once */
+function loadDefs(M) {
+  if (M.defsReady) return Promise.resolve(M);
+  return M._defsP || (M._defsP = getJSON(M.base + M.sec.data.definitions).then(defs => {
+    Object.entries(defs.instruments || {}).forEach(([id, arr]) => arr.forEach(d => M.defs.push({ id, ...d }))); M.defsReady = true; return M;
+  }).catch(() => { M.defsReady = true; return M; }));
 }
 /* applies to a layer: tagged to that layer or a lower one (SBR layers are cumulative), or not layer-specific */
 function appliesAt(M, it, L) {
@@ -610,7 +619,11 @@ function aiUsed(t) {
 }
 function aiFormat(t) {
   const M = Judge.M;
-  return esc(t).split(/\n{2,}/).map(par => `<p>${par.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>").replace(/\[([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\]/g, (m, id) => M && M.byId.has(id) ? `<a class="lnk" href="${Judge.link(id)}" title="${id}">${esc(trunc(M.byId.get(id).label, 48))}</a>` : /^JUD-/.test(id) && Judge.judLink && JUD.byId && JUD.byId.has(id.slice(4)) ? `<a class="lnk" href="${Judge.judLink(id.slice(4))}">${esc(JUD.byId.get(id.slice(4)).short)}</a>` : m)}</p>`).join("");
+  /* lines starting "- " become a list; the rest of the paragraph keeps its line breaks */
+  const lists = h => { const parts = h.split("<br>"); if (!parts.some(x => /^- /.test(x))) return h;
+    const head = [], items = []; parts.forEach(x => /^- /.test(x) ? items.push(x.slice(2)) : items.length ? items[items.length - 1] += " " + x : head.push(x));
+    return head.join("<br>") + `</p><ul class="jul">${items.map(i => `<li>${i}</li>`).join("")}</ul><p>`; };
+  return esc(t).split(/\n{2,}/).map(par => `<p>${lists(par.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")).replace(/\[([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\]/g, (m, id) => M && M.byId.has(id) ? `<a class="lnk" href="${Judge.link(id)}" title="${id}">${esc(trunc(M.byId.get(id).label, 48))}</a>` : /^JUD-/.test(id) && Judge.judLink && JUD.byId && JUD.byId.has(id.slice(4)) ? `<a class="lnk" href="${Judge.judLink(id.slice(4))}">${esc(JUD.byId.get(id.slice(4)).short)}</a>` : m)}</p>`).join("");
 }
 /* key judgments: the rulings that best match a question go to the assistant with any regulator's texts */
 const JUD = { p: null, list: [], byId: null, df: new Map() };
@@ -918,7 +931,7 @@ function hubToolbar(el, o) {
       <button type="button" class="btn g sm${on ? " on" : ""}" data-t="watch" aria-pressed="${on}">${on ? I.starOn : I.star} ${on ? "Watching" : "Watch"}</button>
       <button type="button" class="btn g sm" data-t="link">${I.link} Copy link</button>
       <button type="button" class="btn g sm" data-t="cite">${I.quote} Copy citation</button>
-      <button type="button" class="btn g sm" data-t="print">${I.print} Print or save PDF</button>${o.collItem ? `<button type="button" class="btn g sm" data-t="coll">${I.bookmark} Add to collection</button>` : ""}</div>
+      <button type="button" class="btn g sm" data-t="print">${I.print} Print or save PDF</button>${o.collItem ? `<button type="button" class="btn g sm" data-t="coll">${I.bookmark} Add to collection</button>` : ""}<a class="lnk rerr" href="${HUB_ROOT}feedback/?type=error&amp;from=${encodeURIComponent(location.pathname + location.hash)}">Report an error on this page</a></div>
       <div class="printonly">${esc(o.printLine || "")}</div>`;
   };
   draw();
