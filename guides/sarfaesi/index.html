@@ -154,6 +154,7 @@
 {
 const B = "../../";
 const L = (t, p) => `<a href="${B}${p}">${t}</a>`;
+const AM7 = "other-laws/#d/AMD-SIE-2007/para-", AM16 = "other-laws/#d/AMD-SIE-2016/para-", NBF = "other-laws/#d/NOTIF-SARF-NBFC/para-";
 const ACT = "other-laws/#d/ACT-SARFAESI/para-", RUL = "other-laws/#d/RULES-SIE/para-", JUD = "judgments/#j/";
 const ev = [
   ["Before D", "Check and classify", "Eligibility, CERSAI filing, NPA, limitation", ""],
@@ -163,7 +164,7 @@ const ev = [
   ["P", "Possession", "Possession notice delivered and affixed", "s3"],
   ["P+7", "Publish possession", "Two newspapers, one in the local language", "s3"],
   ["S", "Sale notice", "To the borrower and in the papers. Redemption right ends", "s4"],
-  ["S+30", "Auction", "Not earlier. 25% from the winning bidder at once", "s4"],
+  ["S+30", "Auction", "Not earlier. 25% from the winning bidder the same or next working day", "s4"],
   ["Then", "Balance and certificate", "Balance by day 15 of confirmation, then sale certificate", "gap"]
 ];
 document.getElementById("rail").innerHTML = ev.map(([d, h, s, c]) =>
@@ -171,7 +172,7 @@ document.getElementById("rail").innerHTML = ev.map(([d, h, s, c]) =>
 
 const stages = [
   { c: "--s1", t: "Can you use SARFAESI on this account?", s: "Check before any notice goes out", steps: [
-    ["Your status as a secured creditor", "An NBFC can use the Act only once the Central Government notifies it as a financial institution. The current notification covers NBFCs with assets of ₹100 crore or more, for loans of ₹20 lakh or more.", "Legal", "Before the first notice", L("SARFAESI, s. 2(1)(m)(iv)", ACT + "6-2")],
+    ["Your status as a secured creditor", "An NBFC can use the Act only once the Central Government notifies it as a financial institution. The current notification covers NBFCs with assets of ₹100 crore or more, for secured debts of ₹20 lakh or more.", "Legal", "Before the first notice", L("SARFAESI, s. 2(1)(m)(iv)", ACT + "6-2") + ", " + L("Notification of 2020, as amended in 2021", NBF + "intro")],
     ["Security interest filed with CERSAI", "No enforcement right under Chapter III unless the security interest is registered with the Central Registry. File every charge as it is created.", "Operations", "Before enforcing", L("SARFAESI, s. 26D", ACT + "26d-2") + ", " + L("RBI Credit Risk, para 28", "rbi/#d/MD-CRM/para-28")],
     ["Not an excluded security", "The Act does not reach a pledge of movables, a lien, agricultural land, or property exempt from attachment, and does not apply to the small cases shown below.", "Legal", "Before enforcing", L("SARFAESI, s. 31", ACT + "31-2")],
     ["Account classified as NPA", "The demand notice needs default and NPA classification in your books: overdue for more than 90 days, for every layer since 31 March 2026.", "Credit, finance", "Before the notice", L("SARFAESI, s. 13(2)", ACT + "13-2") + ", " + L("IRACP, paras 44, 51", "rbi/#d/MD-IRACP/para-44")],
@@ -180,13 +181,13 @@ const stages = [
   ]},
   { c: "--s2", t: "Demand notice and objections", s: "D to D+60", steps: [
     ["Issue the demand notice", "Call on the borrower to pay in full within 60 days. State the amount payable and the secured assets you intend to enforce against.", "Authorised officer", "On D", L("SARFAESI, s. 13(2), (3)", ACT + "13-2")],
-    ["Serve it properly", "Registered post with acknowledgement, speed post, courier, fax or email, on every borrower; a company at its registered office or a branch. If service is evaded, affix it at the premises and publish it in two newspapers, one in the local language.", "Authorised officer", "On D", L("SIE Rules, r. 3", RUL + "3")],
-    ["Consider any objection", "If the borrower objects and you reject it, send reasons within 15 days of receiving it. This reply does not itself open a DRT challenge.", "Authorised officer", "15 days from receipt", L("SARFAESI, s. 13(3A)", ACT + "13-2") + ", " + L("SIE Rules, r. 3A", RUL + "3-2")],
+    ["Serve it properly", "By hand, registered post with acknowledgement, speed post, courier, fax or email, on every borrower, and also electronically if you wish; a company at its registered office or a branch. If service is evaded, affix it at the premises and publish it in two newspapers, one in the local language.", "Authorised officer", "On D", L("SIE Rules, r. 3", RUL + "3") + ", " + L("2016 amendment", AM16 + "2")],
+    ["Consider any objection", "If the borrower objects and you reject it, send reasons within 15 days of receiving it. This reply does not itself open a DRT challenge.", "Authorised officer", "15 days from receipt", L("SARFAESI, s. 13(3A)", ACT + "13-2") + ", " + L("SIE Rules, r. 3A", RUL + "3-2") + ", " + L("as amended in 2016", AM16 + "3")],
     ["Borrower may not sell the assets", "After the notice, the borrower cannot transfer the secured assets outside the ordinary course of business without your written consent.", "Borrower", "From receipt of notice", L("SARFAESI, s. 13(13)", ACT + "13-2")],
     ["Guarantors and pledges in parallel", "You can proceed against guarantors or sell pledged assets without first taking the s. 13(4) measures. A DRT recovery case can also run alongside.", "Legal", "Any time", L("SARFAESI, s. 13(11)", ACT + "13-2") + ", " + L("Transcore", JUD + "TRANSCORE")]
   ]},
   { c: "--s3", t: "Taking possession", s: "After D+60", steps: [
-    ["Symbolic possession of property", "Deliver a possession notice to the borrower, affix it on the property, and publish it in two newspapers, one in the local language, within seven days. Symbolic possession is valid.", "Authorised officer", "Publish within 7 days", L("SIE Rules, r. 8(1), (2)", RUL + "7") + ", " + L("Transcore", JUD + "TRANSCORE")],
+    ["Symbolic possession of property", "Deliver a possession notice to the borrower, affix it on the property, and publish it in two newspapers, one in the local language, within seven days. Symbolic possession is valid.", "Authorised officer", "Publish within 7 days", L("SIE Rules, r. 8(1), (2)", RUL + "7") + ", " + L("2007 amendment", AM7 + "2") + ", " + L("Transcore", JUD + "TRANSCORE")],
     ["Physical possession through the magistrate", "Apply to the Chief Metropolitan Magistrate, District Magistrate or, outside metro areas, the Chief Judicial Magistrate, with the nine-point affidavit. The order is due within 30 days, extendable to 60 for recorded reasons.", "Authorised officer, legal", "Order in 30 to 60 days", L("SARFAESI, s. 14", ACT + "14-2") + ", " + L("Visalakshi", JUD + "VISALAKSHI")],
     ["Occupants claiming tenancy", "An unregistered tenancy must be proved by evidence from before the demand notice, and lasts at most a year from it.", "Legal", "When possession is resisted", L("PNB Housing Finance v. Manoj Saha", JUD + "PNBHF")],
     ["Movables and receivables", "Take movables before two witnesses with a panchnama and give the borrower an inventory. For book debts and shares, serve notice on the debtor or company to pay or transfer to you.", "Authorised officer", "On taking possession", L("SIE Rules, r. 4", RUL + "4")],
@@ -194,11 +195,11 @@ const stages = [
     ["List it on your website", "Show each asset possessed under s. 13(4), symbolic or physical, and update the list monthly. Remove it once sold or settled.", "Compliance", "Monthly", L("RBI Credit Information, para 21", "rbi/#d/MD-CIR/para-21")]
   ]},
   { c: "--s4", t: "Valuation and sale", s: "S to S+30 and after", steps: [
-    ["Valuation and reserve price", "Get a valuation from an approved valuer and fix the reserve price with the secured creditor. Sell by quotations, public tender, public auction or private treaty.", "Authorised officer, valuer", "Before the sale notice", L("SIE Rules, r. 8(5)", RUL + "7")],
+    ["Valuation and reserve price", "Get a valuation from an approved valuer and fix the reserve price with the secured creditor. Sell by quotations, public tender, public auction (including e-auction) or private treaty.", "Authorised officer, valuer", "Before the sale notice", L("SIE Rules, r. 8(5)", RUL + "7") + ", " + L("2016 amendment", AM16 + "6")],
     ["Sale notice", "Serve 30 days' notice of sale on the borrower. For a tender or auction, publish the terms in two newspapers: property and known encumbrances, the debt, reserve price, time and place, earnest money. Affix it on the property and post it on your website.", "Authorised officer", "On S", L("SIE Rules, r. 8(6), (7)", RUL + "7")],
     ["Redemption closes on publication", "The borrower can stop the sale by paying all dues and costs before the auction notice is published. After that, complete the sale and do not settle privately.", "Borrower, authorised officer", "Until S", L("SARFAESI, s. 13(8)", ACT + "13-2") + ", " + L("Celir v. Bafna Motors", JUD + "CELIR")],
-    ["Hold the auction", "Not before 30 days from the notice. Sell to the highest bid at or above the reserve, subject to your confirmation. Below the reserve only with the borrower's consent.", "Authorised officer", "S+30 or later", L("SIE Rules, r. 9(1), (2)", RUL + "9")],
-    ["Collect the price", "The buyer pays 25% at once and the balance by the 15th day after confirmation, or a longer period agreed in writing. Default forfeits the deposit and the property is resold.", "Buyer, authorised officer", "Deposit at once; balance in 15 days", L("SIE Rules, r. 9(3) to (5)", RUL + "9")],
+    ["Hold the auction", "Not before 30 days from the notice. Sell to the highest bid at or above the reserve, subject to your confirmation. Below the reserve only with the borrower's consent. If a sale fails and is held again, the new sale notice must be at least 15 days.", "Authorised officer", "S+30 or later; re-sale 15 days", L("SIE Rules, r. 9(1), (2)", RUL + "9") + ", " + L("2016 amendment", AM16 + "7")],
+    ["Collect the price", "The buyer pays 25%, including any earnest money, the same day or by the next working day, and the balance by the 15th day after confirmation or a longer period agreed in writing with you, never more than three months. Default forfeits the deposit to you and the property is resold.", "Buyer, authorised officer", "Deposit by next working day; balance in 15 days, 3 months at most", L("SIE Rules, r. 9(3) to (5)", RUL + "9") + ", " + L("2016 amendment", AM16 + "7")],
     ["No bid at the reserve", "At a later sale, your own authorised officer may bid. A property you buy is held as a non-financial asset and must be sold within your policy period, at most seven years, by public auction where possible.", "Authorised officer, finance", "Within 7 years", L("SARFAESI, s. 13(5A)", ACT + "13-2") + ", " + L("RBI Stressed Assets, paras 138J, 138K", "rbi/#d/MD-STRESS/para-138j")]
   ]},
   { c: "--s5", t: "Close-out", s: "After the sale", steps: [

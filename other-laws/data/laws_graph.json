@@ -81,8 +81,8 @@
    }
   ],
   "as_of": "2026-11-26",
-  "count": 55,
-  "in_force": 50,
+  "count": 58,
+  "in_force": 53,
   "lenses": [
    {
     "id": "ENT-LNDR",
@@ -600,6 +600,39 @@
    "status": "In force (as amended)",
    "url": "https://indiacode.gov.in/handle/123456789/509770",
    "issue_date": "2002-09-20",
+   "updated_as_on": "not stated"
+  },
+  {
+   "id": "AMD-SIE-2007",
+   "label": "Security Interest (Enforcement) Amendment Rules 2007 (S.O. 1837(E))",
+   "title": "Security Interest (Enforcement) Amendment Rules, 2007 (S.O. 1837(E)): seven days to publish the possession notice, approved valuer, refund of surplus to the purchaser",
+   "group": "Enforcement and recovery",
+   "type": "Amendment rules",
+   "status": "In force",
+   "url": "https://egazette.gov.in/WriteReadData/2007/E_1317_2011_003.pdf",
+   "issue_date": "2007-10-26",
+   "updated_as_on": "not stated"
+  },
+  {
+   "id": "AMD-SIE-2016",
+   "label": "Security Interest (Enforcement) Amendment Rules 2016",
+   "title": "Security Interest (Enforcement) Amendment Rules, 2016 (G.S.R. 1046(E)): e-service and e-auction, fifteen-day re-sale notice, deposit and balance timelines, lessee applications to the DRT",
+   "group": "Enforcement and recovery",
+   "type": "Amendment rules",
+   "status": "In force",
+   "url": "https://egazette.gov.in/WriteReadData/2016/172511.pdf",
+   "issue_date": "2016-11-03",
+   "updated_as_on": "not stated"
+  },
+  {
+   "id": "NOTIF-SARF-NBFC",
+   "label": "NBFCs as financial institutions under SARFAESI (Rs 100 crore assets, Rs 20 lakh debts)",
+   "title": "Notification S.O. 856(E) of 24-02-2020, as amended by S.O. 652(E) of 12-02-2021: NBFCs with assets of Rs 100 crore and above are financial institutions under SARFAESI for secured debts of Rs 20 lakh and above",
+   "group": "Enforcement and recovery",
+   "type": "Notification",
+   "status": "In force (as amended)",
+   "url": "https://egazette.gov.in/WriteReadData/2020/216392.pdf",
+   "issue_date": "2020-02-24",
    "updated_as_on": "not stated"
   },
   {
@@ -2116,6 +2149,126 @@
   {
    "source": "RULES-SIE",
    "target": "RULES-CERSAI",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "RULES-SIE",
+   "target": "AMD-SIE-2007",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "RULES-SIE",
+   "target": "AMD-SIE-2016",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "AMD-SIE-2007",
+   "target": "ENT-LNDR",
+   "relation": "applies_to",
+   "basis": "Secured creditors and their authorised officers enforcing security under SARFAESI s. 13"
+  },
+  {
+   "source": "AMD-SIE-2007",
+   "target": "ENT-SEC",
+   "relation": "applies_to",
+   "basis": "Secured creditors and their authorised officers enforcing security under SARFAESI s. 13"
+  },
+  {
+   "source": "AMD-SIE-2007",
+   "target": "ENT-BORR",
+   "relation": "applies_to",
+   "basis": "Secured creditors and their authorised officers enforcing security under SARFAESI s. 13"
+  },
+  {
+   "source": "AMD-SIE-2007",
+   "target": "ACT-SARFAESI",
+   "relation": "issued_under",
+   "basis": "Made under the parent Act"
+  },
+  {
+   "source": "AMD-SIE-2007",
+   "target": "RULES-SIE",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "AMD-SIE-2007",
+   "target": "ACT-SARFAESI",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "AMD-SIE-2016",
+   "target": "ENT-LNDR",
+   "relation": "applies_to",
+   "basis": "Secured creditors and their authorised officers enforcing security under SARFAESI s. 13; Borrowers, and lessees or tenants of secured assets"
+  },
+  {
+   "source": "AMD-SIE-2016",
+   "target": "ENT-SEC",
+   "relation": "applies_to",
+   "basis": "Secured creditors and their authorised officers enforcing security under SARFAESI s. 13; Borrowers, and lessees or tenants of secured assets"
+  },
+  {
+   "source": "AMD-SIE-2016",
+   "target": "ENT-BORR",
+   "relation": "applies_to",
+   "basis": "Secured creditors and their authorised officers enforcing security under SARFAESI s. 13; Borrowers, and lessees or tenants of secured assets"
+  },
+  {
+   "source": "AMD-SIE-2016",
+   "target": "ACT-SARFAESI",
+   "relation": "issued_under",
+   "basis": "Made under the parent Act"
+  },
+  {
+   "source": "AMD-SIE-2016",
+   "target": "RULES-SIE",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "AMD-SIE-2016",
+   "target": "ACT-SARFAESI",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "NOTIF-SARF-NBFC",
+   "target": "ENT-LNDR",
+   "relation": "applies_to",
+   "basis": "NBFCs as defined in s. 45-I(f) of the RBI Act, 1934, with assets of Rs 100 crore and above; Their borrowers and guarantors"
+  },
+  {
+   "source": "NOTIF-SARF-NBFC",
+   "target": "ENT-SEC",
+   "relation": "applies_to",
+   "basis": "NBFCs as defined in s. 45-I(f) of the RBI Act, 1934, with assets of Rs 100 crore and above; Their borrowers and guarantors"
+  },
+  {
+   "source": "NOTIF-SARF-NBFC",
+   "target": "ENT-BORR",
+   "relation": "applies_to",
+   "basis": "NBFCs as defined in s. 45-I(f) of the RBI Act, 1934, with assets of Rs 100 crore and above; Their borrowers and guarantors"
+  },
+  {
+   "source": "NOTIF-SARF-NBFC",
+   "target": "ACT-SARFAESI",
+   "relation": "issued_under",
+   "basis": "Made under the parent Act"
+  },
+  {
+   "source": "NOTIF-SARF-NBFC",
+   "target": "ACT-SARFAESI",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "NOTIF-SARF-NBFC",
+   "target": "RULES-SIE",
    "relation": "cross_references",
    "basis": "Named in the instrument"
   },
