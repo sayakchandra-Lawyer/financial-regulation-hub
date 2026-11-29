@@ -480,11 +480,33 @@ concepts: The authorised officer is an officer of the secured creditor designate
 concepts: Movable assets: possession, valuation and fixing of a reserve price, and sale by quotations, public tender, public auction or private treaty (rules 4 to 6)
 concepts: Immovable assets: possession notice, valuation by an approved valuer and fixing of a reserve price before sale (rule 8)
 duties: Rules 6(2) and 8(6): serve the borrower a notice of thirty days for sale of the secured asset; for sale by public tender or auction, publish a public notice in two leading newspapers, one in the vernacular, setting out the terms of sale including the reserve price
-duties: Rule 9(1): no sale of immovable property before thirty days from the public notice of sale or service of the sale notice on the borrower; the rule was amended in 2016 to provide a shorter notice for a re-sale after a failed first sale
-duties: Rule 9(3)-(4): the purchaser pays a 25% deposit on the sale and the balance within the period the rule allows, which may be extended only within the limits the rule sets (these sub-rules were amended in 2016); a sale certificate issues on confirmation and payment (rule 9(6))
+duties: Rule 9(1), as substituted in 2016: no first sale of immovable property before thirty days from the public notice of sale or service of the sale notice on the borrower; if a sale fails and is held again, serve, affix and publish a sale notice of at least fifteen days (rule 6(2) has the same fifteen-day rule for movables)
+duties: Rule 9(3)-(4), as amended in 2016: the purchaser pays a 25% deposit, including any earnest money, on the same day or by the next working day, and the balance by the fifteenth day of confirmation or a longer period agreed in writing with the secured creditor, never more than three months; a sale certificate issues on confirmation and payment (rule 9(6))
+duties: Notices may also be served by hand delivery and by electronic mode (rules 3(1), 4(2B) and 8(2A), inserted in 2016); public auction includes e-auction (rules 6(1)(c) and 8(5)(c))
 breach: Rule 9(5): if the purchaser defaults on the balance, the deposit is forfeited and the property is resold
-refs: ACT-SARFAESI; RULES-CERSAI
+refs: ACT-SARFAESI; RULES-CERSAI; AMD-SIE-2016
 defined terms (wording is in the full text): authorised officer (rule 2); Ordinance (rule 2); Act (rule 2)
+
+[AMD-SIE-2016] Security Interest (Enforcement) Amendment Rules 2016 | Security Interest (Enforcement) Amendment Rules, 2016 (G.S.R. 1046(E)): e-service and e-auction, fifteen-day re-sale notice, deposit and balance timelines, lessee applications to the DRT | G.S.R. 1046(E) dated 03-11-2016 | Amendment rules | In force | issued 2016-11-03 | subject: Enforcement and recovery
+applies: Secured creditors and their authorised officers enforcing security under SARFAESI s. 13; Borrowers, and lessees or tenants of secured assets
+concepts: Amends the Security Interest (Enforcement) Rules, 2002; the Gazette prints its short title as the Security Interest (Enforcement) (Amendment) Rules, 2002
+concepts: The demand notice and the possession notice may point the borrower to the right to redeem under s. 13(8) (rules 3(5), Appendix IV)
+duties: Rule 3A: a revised demand notice after a borrower's objection, or the reasons for rejecting it, within fifteen days of receiving the objection (earlier seven days and one week)
+duties: Rules 6(2) and 9(1): first sale not before thirty days from the sale notice; a sale held again after a failed sale needs a notice of at least fifteen days
+duties: Rule 9(3): 25% deposit, including earnest money, on the same day or by the next working day; rule 9(4): balance within the period agreed with the secured creditor, never more than three months
+duties: Rules 3(1), 4(2B) and 8(2A): notices may be served by hand delivery and by electronic mode; rules 6(1)(c) and 8(5)(c): public auction includes e-auction
+duties: Rule 13A and Appendix X: a lessee or tenant may apply to the DRT under s. 17(1) in the prescribed form and fee
+breach: Rule 9(5): on default in paying the balance, the deposit is forfeited to the secured creditor and the property is resold
+refs: RULES-SIE; ACT-SARFAESI
+
+[NOTIF-SARF-NBFC] NBFCs as financial institutions under SARFAESI (Rs 100 crore assets, Rs 20 lakh debts) | Notification S.O. 856(E) of 24-02-2020, as amended by S.O. 652(E) of 12-02-2021: NBFCs with assets of Rs 100 crore and above are financial institutions under SARFAESI for secured debts of Rs 20 lakh and above | S.O. 856(E) dated 24-02-2020, amended by S.O. 652(E) dated 12-02-2021 | Notification | In force (as amended) | issued 2020-02-24 | subject: Enforcement and recovery
+applies: NBFCs as defined in s. 45-I(f) of the RBI Act, 1934, with assets of Rs 100 crore and above; Their borrowers and guarantors
+concepts: Issued under SARFAESI s. 2(1)(m)(iv), which lets the Central Government specify other institutions as financial institutions
+concepts: Supersedes S.O. 2641(E) of 5-8-2016, S.O. 4176(E) of 27-8-2018 and S.O. 5391(E) of 24-10-2018, except for things already done
+concepts: S.O. 652(E) of 12-2-2021 lowered the debt threshold from Rs 50 lakh to Rs 20 lakh
+duties: An NBFC with assets of Rs 100 crore and above may enforce security interest under SARFAESI only for secured debts of Rs 20 lakh and above
+duties: An NBFC below Rs 100 crore of assets is not a financial institution for SARFAESI and cannot use the Act
+refs: ACT-SARFAESI; RULES-SIE
 
 [RULES-CERSAI] CERSAI (Central Registry) Rules 2011 | SARFAESI (Central Registry) Rules, 2011, as amended in 2013 and 2016: filing security interests and assignments with CERSAI | G.S.R. 276(E) | Rules | In force (as amended) | issued 2011-03-31 | subject: Mortgages, property and goods as security
 applies: Secured creditors registering the creation, modification and satisfaction of security interests; Factors and assignees filing assignments of receivables
