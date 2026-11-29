@@ -145,6 +145,13 @@
 .brief .nb .lstw{flex:1;position:relative;min-height:260px}
 .brief .nb .lst{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .brief .nb .lst:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.brief .nb .lst.auto{overflow:hidden;-webkit-mask:linear-gradient(180deg,transparent,#000 14px,#000 calc(100% - 22px),transparent);mask:linear-gradient(180deg,transparent,#000 14px,#000 calc(100% - 22px),transparent)}
+.brief .nb .lst.auto .roll{animation:nbroll var(--rdur,40s) linear infinite}
+.brief .nb .lst.auto:hover .roll,.brief .nb .lst.auto:focus-within .roll,.brief .nb.paused .lst.auto .roll{animation-play-state:paused}
+@keyframes nbroll{from{transform:translateY(0)}to{transform:translateY(calc(-1 * var(--rh)))}}
+.brief .nb .ctl .cr{display:flex;align-items:center;gap:10px}
+.brief .nb .ctl .nbp{width:28px;height:28px}
+@media (max-width:700px){.brief .nb.st .ctl{display:flex}}
 @media (max-width:700px){.brief .nb .lstw{position:static;min-height:0}.brief .nb .lst{position:static;max-height:460px}}
 .pan{padding:16px 18px;display:flex;flex-direction:column}
 .panh{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}
@@ -670,11 +677,22 @@
       el.innerHTML = lbl(0) + `<div class="empty">Nothing new in the last 2 working days. Most recent: <a class="lnk" href="${esc(L.href)}"${L.ext ? ` target="_blank" rel="noopener"` : ""}>${esc(NAME[L.k])} · ${esc(trunc(L.title, 90))}</a> (${fmtDate(L.date, false)})</div>`;
       el.hidden = false; return;
     }
-    /* every update in the window, newest first, scrolling inside the box */
+    /* every update in the window, newest first, rolling upward on its own; hover, focus or the pause button stops it */
     el.classList.add("st");
-    el.innerHTML = lbl(0) + `<div class="lstw"><div class="lst" tabindex="0" role="region" aria-label="Updates in the last 2 working days, newest first">${win.map(x => item(x)).join("")}</div></div>
-      <div class="ctl"><span class="tag">${win.length} ${win.length === 1 ? "update" : "updates"}, newest first</span><a class="lnk" href="#updh">This month</a></div>`;
+    const rows = win.map(x => item(x)).join("");
+    el.innerHTML = lbl(0) + `<div class="lstw"><div class="lst" role="region" aria-label="Updates in the last 2 working days, newest first"><div class="roll">${rows}</div></div></div>
+      <div class="ctl"><span class="tag">${win.length} ${win.length === 1 ? "update" : "updates"}, newest first</span><span class="cr"><button class="iconbtn nbp" type="button" aria-label="Pause scrolling" hidden></button><a class="lnk" href="#updh">This month</a></span></div>`;
     el.hidden = false;
+    const lst = $(".lst", el), roll = $(".roll", el), pb = $(".nbp", el);
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    requestAnimationFrame(() => {
+      if (still || roll.scrollHeight <= lst.clientHeight + 4) return;      // fits, or the reader asked for no motion: leave it still and scrollable
+      const h = roll.scrollHeight;
+      roll.insertAdjacentHTML("beforeend", win.map(x => item(x, true)).join(""));   // second copy for a seamless loop
+      roll.style.setProperty("--rh", h + "px"); roll.style.setProperty("--rdur", Math.max(20, Math.round(h / 22)) + "s");
+      lst.classList.add("auto"); pb.hidden = false; pb.innerHTML = I_PAUSE;
+      pb.addEventListener("click", () => { const p = el.classList.toggle("paused"); pb.innerHTML = p ? I_PLAY : I_PAUSE; pb.setAttribute("aria-label", p ? "Resume scrolling" : "Pause scrolling"); });
+    });
   }
   const I_PAUSE = `<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1"/><rect x="8" y="2" width="3" height="10" rx="1"/></svg>`;
   const I_PLAY = `<svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M4 2.5v9l7-4.5z"/></svg>`;
