@@ -20,7 +20,7 @@
 <!-- og:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="../assets/hub.css?v=20261130a">
+<link rel="stylesheet" href="../assets/hub.css?v=20261130b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 .hero{padding:36px 0 6px}.hero h1{font-size:clamp(30px,4.4vw,42px);margin-top:8px}.hero p{color:var(--ink-2);margin:10px 0 0;max-width:720px}
@@ -31,6 +31,7 @@
 .bld h3{font:600 12.5px/1.35 var(--f-b);color:var(--ink-2);margin:0 0 8px}.bld h3 i{font-style:normal;color:var(--muted);font-weight:500;margin-left:6px}
 .grp{padding:0 0 13px;margin-bottom:13px;border-bottom:1px solid var(--line)}.grp:last-of-type{border:0}
 .grp .chips{display:flex;flex-wrap:wrap;gap:6px}
+.grp .fam{margin:0 0 10px}.grp .fam b{display:block;font:600 11.5px var(--f-b);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}
 .grp .chip{font-size:12.5px;padding:4px 10px;cursor:pointer}
 .grp .chip.on::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
 .grp .chip.role{border-style:dashed}
@@ -97,6 +98,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
 .wq{font:500 22px var(--f-d);margin:0 0 4px}
 .wqs{color:var(--muted);font-size:14px;margin:0 0 14px}
 .wq+.wqs{margin-top:0}
+.wfam{font:600 12px var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:4px 0 8px}
 .wopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:24px}
 .wopt{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink)}
 .wopt b{display:block;font-size:15px;font-weight:600}.wopt span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
@@ -132,8 +134,8 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   </div>
 </main>
 <footer id="foot"></footer>
-<script src="../assets/entity-engine.js?v=20261130a"></script>
-<script src="../assets/hub.js?v=20261130a"></script>
+<script src="../assets/entity-engine.js?v=20261130b"></script>
+<script src="../assets/hub.js?v=20261130b"></script>
 <script>
 (async function(){
   const hub = await getJSON("../hub.json");
@@ -165,7 +167,11 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     if (!t || !t.layers.length) { if (lay) sel.delete(lay); }
     else if (lay && !t.layers.includes(lay)) sel.delete(lay);
     if (t && t.layers.length && ![...sel].some(x => A.get(x).group === "layer")) sel.add(t.layers[0]);
+    if (t) [...sel].forEach(x => { if (!fits(A.get(x), t)) sel.delete(x); });
   }
+  /* a choice shows only for the families it can apply to (no type picked: show everything) */
+  function fits(a, t){ return a.group === "type" || !a.fams || !t || a.fams.includes(t.fam); }
+  const FAM = D.families || [];
 
   /* ---------- the engine: selection -> instruments, each with its reasons ---------- */
   const computeFor = entityEngine(D);
@@ -179,7 +185,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
       + `<div><span class="tag">Start from an example:</span>` + D.presets.map((p, i) => `<button type="button" class="chip ${p.sel.join() === cur ? "on" : ""}" data-preset="${i}">${esc(p.label)}</button>`).join("") + `</div>`;
   }
   renderPresets();
-  const TIPDEF = { type: "Not sure? Most lending NBFCs, including large diversified lenders, are NBFC (Investment and Credit). Point at a type to see what it covers.",
+  const TIPDEF = { type: "Lenders, insurers, insurance intermediaries, securities market entities and IFSC units. Not sure which NBFC type? Most lending NBFCs, including large diversified lenders, are NBFC (Investment and Credit). Point at a type to see what it covers.",
     layer: "Point at a layer to see who falls in it." };
   function tipFor(g, hover){ const a = hover ? A.get(hover) : D.attrs.find(x => x.group === g && sel.has(x.id)); return (a && a.tip) || TIPDEF[g]; }
   function showTip(b){ const a = b && A.get(b.dataset.a); if (!a || !TIPDEF[a.group]) return; const p = $(`#bld .tip[data-g="${a.group}"]`); if (p) p.textContent = tipFor(a.group, a.id); }
@@ -187,7 +193,12 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   function renderBuilder(){
     const t = typeOf();
     $("#bld").innerHTML = D.groups.map(g => {
-      const opts = D.attrs.filter(a => a.group === g.id);
+      const opts = D.attrs.filter(a => a.group === g.id && fits(a, t));
+      if (!opts.length) return "";
+      if (g.id === "layer" && t && !t.layers.length) return "";
+      const chip = a => { const dis = g.id === "layer" && !t.layers.includes(a.id);
+        return `<button type="button" class="chip ${g.id === "role" ? "role" : ""} ${sel.has(a.id) ? "on" : ""}" data-a="${a.id}" aria-pressed="${sel.has(a.id)}" ${dis ? 'aria-disabled="true"' : ""}${a.tip ? ` title="${esc(a.tip)}"` : ""}>${esc(a.label)}</button>`; };
+      if (g.id === "type" && FAM.length) return `<div class="grp" role="group" aria-label="${esc(g.label)}"><h3>${esc(g.label)}${g.hint ? `<i>${esc(g.hint)}</i>` : ""}</h3>${FAM.map(f => `<div class="fam"><b>${esc(f.label)}</b><div class="chips">${opts.filter(a => a.fam === f.id).map(chip).join("")}</div></div>`).join("")}<p class="help tip" data-g="type" aria-live="polite">${esc(tipFor("type"))}</p></div>`;
       if (g.id === "layer" && !(t && t.layers.length)) return `<div class="grp"><h3>${esc(g.label)}<i>${esc(g.hint)}</i></h3><p class="help" style="margin:0">${t ? "Not used for this type." : "Pick an NBFC or HFC type first."}</p></div>`;
       return `<div class="grp" role="group" aria-label="${esc(g.label)}"><h3>${esc(g.label)}${g.hint ? `<i>${esc(g.hint)}</i>` : ""}</h3><div class="chips">${opts.map(a => {
         const dis = g.id === "layer" && !t.layers.includes(a.id);
@@ -463,17 +474,17 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   const WANT_START = location.hash === "#start";
   const wcount = set => { if (!set.size) return null; const R = computeFor(set), d = R.items.filter(i => i.sec !== "lender"); const by = {}; d.forEach(i => by[i.home] = (by[i.home] || 0) + 1); return { n: d.length, by }; };
   const wopt = (a, multi) => `<button type="button" class="wopt" data-w="${a.id}" aria-pressed="${draft.has(a.id)}"${multi ? "" : ' role="radio"'}><b>${esc(a.label)}</b>${a.tip ? `<span>${esc(short(a.tip, 110))}</span>` : ""}</button>`;
-  const grp = id => D.attrs.filter(a => a.group === id);
+  const grp = id => { const t = wtype(); return D.attrs.filter(a => a.group === id && fits(a, t)); };
   function wtype(){ return [...draft].map(x => A.get(x)).find(a => a.group === "type"); }
   function renderWiz(){
     const t = wtype(), c = wcount(draft);
     let body = "";
-    if (wstep === 0) body = `<p class="wq">What kind of entity is it?</p><p class="wqs">${esc(TIPDEF.type)}</p><div class="wopts">${grp("type").map(a => wopt(a)).join("")}</div>`;
+    if (wstep === 0) body = `<p class="wq">What kind of entity is it?</p><p class="wqs">Pick the one closest to it. Point at an option to see what it covers.</p>${FAM.map(f => `<p class="wfam">${esc(f.label)}</p><div class="wopts">${grp("type").filter(a => a.fam === f.id).map(a => wopt(a)).join("")}</div>`).join("")}`;
     if (wstep === 1) body = (t && t.layers.length ? `<p class="wq">Which RBI layer is it in?</p><p class="wqs">Under Scale Based Regulation. ${esc(TIPDEF.layer)}</p><div class="wopts">${grp("layer").filter(a => t.layers.includes(a.id)).map(a => wopt(Object.assign({}, a, { label: a.short || a.label }))).join("")}</div>` : "")
       + `<p class="wq">Is anything listed on a stock exchange?</p><p class="wqs">Pick all that apply, or none.</p><div class="wopts">${grp("listed").map(a => wopt(a, true)).join("")}</div>`;
-    if (wstep === 2) body = `<p class="wq">Which licences does it hold?</p><p class="wqs">Pick all that apply, or none.</p><div class="wopts">${grp("lic").map(a => wopt(a, true)).join("")}</div>
+    if (wstep === 2) body = `${grp("lic").length ? `<p class="wq">Which licences does it hold?</p><p class="wqs">Pick all that apply, or none.</p><div class="wopts">${grp("lic").map(a => wopt(a, true)).join("")}</div>` : ""}
       <p class="wq">What does it do?</p><p class="wqs">Activities that bring in rules of their own.</p><div class="wopts">${grp("act").map(a => wopt(a, true)).join("")}</div>
-      <p class="wq">Does it act for other lenders?</p><p class="wqs">${esc((D.groups.find(g => g.id === "role") || {}).help || "")}</p><div class="wopts">${grp("role").map(a => wopt(a, true)).join("")}</div>`;
+      ${grp("role").length ? `<p class="wq">Does it act for other lenders?</p><p class="wqs">${esc((D.groups.find(g => g.id === "role") || {}).help || "")}</p><div class="wopts">${grp("role").map(a => wopt(a, true)).join("")}</div>` : ""}`;
     if (wstep === 3) body = `<p class="wq">${c ? `${c.n} rules apply to this entity` : "Pick an entity type first"}</p><p class="wqs">See them as a mind map, a list or a deadline calendar, each with the reason it applies. You can change any answer in the full builder, save the entity in this browser, or download a checklist.</p>
       <div class="wnav" style="justify-content:flex-start"><button type="button" class="btn p" id="wdone"${c ? "" : " disabled"}>See your rules&nbsp;→</button></div>`;
     const who = [...draft].map(x => A.get(x)).sort((a, b) => D.groups.findIndex(g => g.id === a.group) - D.groups.findIndex(g => g.id === b.group)).map(a => a.short || a.label).join(" · ");
@@ -490,7 +501,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
       const a = A.get(o.dataset.w), g = D.groups.find(x => x.id === a.group);
       if (draft.has(a.id) && !g.single) draft.delete(a.id);
       else { if (g.single) [...draft].filter(x => A.get(x).group === g.id).forEach(x => draft.delete(x)); draft.add(a.id); }
-      if (a.group === "type") { [...draft].filter(x => A.get(x).group === "layer").forEach(x => draft.delete(x)); if (a.layers.length) draft.add(a.layers[0]); }
+      if (a.group === "type") { [...draft].filter(x => A.get(x).group === "layer").forEach(x => draft.delete(x)); if (a.layers.length) draft.add(a.layers[0]); [...draft].forEach(x => { if (!fits(A.get(x), a)) draft.delete(x); }); }
       renderWiz(); return;
     }
     if (e.target.closest("#wnext")) { wstep = Math.min(3, wstep + 1); renderWiz(); $("#wiz").scrollIntoView({ block: "start" }); return; }

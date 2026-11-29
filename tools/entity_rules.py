@@ -31,6 +31,18 @@ MFI_FEED = [{"sec": "laws", "lens": "ENT-MFI"}]
 CA_FEED = [{"sec": "companies", "lens": "ENT-NBFC"}]
 NHB_FEED = [{"sec": "nhb", "lens": "ENT-HFC"}]
 
+# entity families: the first question. Each type carries "fam"; other choices carry "fams" (shown only for those families)
+FAMILIES = [
+    {"id": "lender", "label": "Lender registered with RBI", "tip": "NBFCs and HFCs."},
+    {"id": "ins", "label": "Insurer", "tip": "Life, health or general insurance company."},
+    {"id": "intm", "label": "Insurance intermediary", "tip": "Sells insurance for insurers."},
+    {"id": "secm", "label": "Securities market entity", "tip": "SEBI-registered fund, broker or arranger."},
+    {"id": "gift", "label": "IFSC unit (GIFT City)", "tip": "Licensed by IFSCA."},
+    {"id": "other", "label": "Other company", "tip": "Listed company, fintech, LSP, DSA or agent with no licence of its own."},
+]
+ALLF = [f["id"] for f in FAMILIES]
+LENDF = ["lender", "other"]
+
 GROUPS = [
     {"id": "type", "label": "What is it?", "hint": "pick one", "single": True},
     {"id": "layer", "label": "Size under scale based regulation", "hint": "NBFCs and HFCs", "single": True},
@@ -42,7 +54,7 @@ GROUPS = [
 ]
 
 def nbfc_type(i, label, cat, layers, extra=(), sectors=("lending",)):
-    return {"id": i, "tip": TIPS[i], "group": "type", "label": label, "rbi_cat": cat, "layers": list(layers), "rbi": True,
+    return {"id": i, "fam": "lender", "tip": TIPS[i], "group": "type", "label": label, "rbi_cat": cat, "layers": list(layers), "rbi": True,
             "adds": RBI_GENERAL + list(extra), "feeds": LENDER_FEEDS + CA_FEED, "sectors": list(sectors)}
 
 ALL4 = ["bl", "ml", "ul", "tl"]
@@ -68,8 +80,36 @@ ATTRS = [
     nbfc_type("idf", "IDF-NBFC", "CAT-IDF", ALL4),
     nbfc_type("p2p", "NBFC-P2P", "CAT-P2P", ["bl"]),
     nbfc_type("aa", "NBFC-AA", "CAT-AA", ["bl"]),
-    {"id": "unreg", "group": "type", "label": "Company not registered with RBI", "tip": "Not an NBFC. For example a corporate agent, a fintech acting as lending service provider, or a DSA.", "layers": [], "adds": [],
+    {"id": "unreg", "fam": "other", "group": "type", "label": "Company not registered with RBI", "tip": "No licence of its own. For example a listed company, a fintech acting as lending service provider, or a DSA. Add a listing, licence or role below.", "layers": [], "adds": [],
      "feeds": [], "sectors": []},
+
+    # insurers: IRDAI tags rules for life and health insurers; a general insurer gets the rules tagged for both (those that bind every insurer)
+    {"id": "life", "fam": "ins", "group": "type", "label": "Life insurer", "tip": "Registered with IRDAI to write life insurance.", "layers": [],
+     "feeds": [{"sec": "irdai", "lens": "ENT-LIFE"}, {"sec": "dpdp", "lens": "ENT-INS"}], "sectors": ["life"]},
+    {"id": "health", "fam": "ins", "group": "type", "label": "Standalone health insurer", "tip": "Registered with IRDAI to write health insurance only.", "layers": [],
+     "feeds": [{"sec": "irdai", "lens": "ENT-HEALTH"}, {"sec": "dpdp", "lens": "ENT-INS"}], "sectors": ["health"]},
+    {"id": "gen", "fam": "ins", "group": "type", "label": "General insurer", "tip": "Motor, property, health and other non-life cover. Shows the IRDAI rules that bind every insurer; rules only for general insurance products are not on this site yet.", "layers": [],
+     "feeds": [{"sec": "irdai", "lens": "ENT-LIFE", "and": "ENT-HEALTH"}, {"sec": "irdai", "lens": "ENT-HEALTH", "and": "ENT-LIFE"}, {"sec": "dpdp", "lens": "ENT-INS"}], "sectors": ["health"]},
+    {"id": "ica", "fam": "intm", "group": "type", "label": "Corporate agent", "tip": "A company registered with IRDAI to sell insurance for up to nine insurers in each line. Insurance brokers and web aggregators are not on this site yet.", "layers": [],
+     "feeds": [{"sec": "irdai", "lens": "ENT-CA"}, {"sec": "dpdp", "lens": "ENT-INS"}], "sectors": ["life", "health"]},
+    {"id": "amc", "fam": "secm", "group": "type", "label": "Mutual fund / AMC", "tip": "Asset management company running a SEBI-registered mutual fund.", "layers": [],
+     "feeds": [{"sec": "sebi", "lens": "ENT-AMC"}, {"sec": "dpdp", "lens": "ENT-SEC"}], "sectors": ["mf"]},
+    {"id": "brk", "fam": "secm", "group": "type", "label": "Stock broker", "tip": "SEBI-registered member of a stock exchange.", "layers": [],
+     "feeds": [{"sec": "sebi", "lens": "ENT-BRK"}, {"sec": "dpdp", "lens": "ENT-SEC"}], "sectors": ["broking"]},
+    {"id": "aif", "fam": "secm", "group": "type", "label": "AIF manager", "tip": "Manager of a SEBI-registered alternative investment fund.", "layers": [],
+     "feeds": [{"sec": "sebi", "lens": "ENT-AIF"}, {"sec": "dpdp", "lens": "ENT-SEC"}], "sectors": []},
+    {"id": "arr", "fam": "secm", "group": "type", "label": "Merchant banker / arranger", "tip": "Arranges debt issues and bids on the electronic book. Investment advisers and depository participants are not on this site yet.", "layers": [],
+     "feeds": [{"sec": "exchanges", "lens": "ENT-ARR"}, {"sec": "dpdp", "lens": "ENT-SEC"}], "sectors": []},
+    {"id": "ibu", "fam": "gift", "group": "type", "label": "IFSC Banking Unit", "tip": "A bank's branch or subsidiary in GIFT City (IBU or IBC).", "layers": [],
+     "feeds": [{"sec": "ifsc", "lens": "ENT-IBU"}], "sectors": []},
+    {"id": "gfc", "fam": "gift", "group": "type", "label": "IFSC finance company", "tip": "Finance company or finance unit in GIFT City.", "layers": [],
+     "feeds": [{"sec": "ifsc", "lens": "ENT-FC"}], "sectors": []},
+    {"id": "fme", "fam": "gift", "group": "type", "label": "Fund management entity", "tip": "Runs funds from GIFT City.", "layers": [],
+     "feeds": [{"sec": "ifsc", "lens": "ENT-FME"}], "sectors": []},
+    {"id": "cmi", "fam": "gift", "group": "type", "label": "IFSC market intermediary", "tip": "Broker, depository participant or similar in GIFT City.", "layers": [],
+     "feeds": [{"sec": "ifsc", "lens": "ENT-CMI"}], "sectors": []},
+    {"id": "gins", "fam": "gift", "group": "type", "label": "IFSC insurance office", "tip": "Insurer or insurance intermediary office in GIFT City.", "layers": [],
+     "feeds": [{"sec": "ifsc", "lens": "ENT-INS"}], "sectors": []},
 
     {"id": "bl", "group": "layer", "label": "Base", "tip": "Non-deposit-taking NBFCs with assets below Rs 1,000 crore, plus P2P and AA platforms.", "short": "Base Layer"}, {"id": "ml", "group": "layer", "label": "Middle", "tip": "Non-deposit-taking NBFCs with assets of Rs 1,000 crore or more, all deposit-taking NBFCs, and all HFCs, CICs, IFCs and IDFs.", "short": "Middle Layer"},
     {"id": "ul", "group": "layer", "label": "Upper", "tip": "NBFCs that RBI names each year as Upper Layer. Most large diversified lenders are here.", "short": "Upper Layer"}, {"id": "tl", "group": "layer", "label": "Top", "tip": "Kept for NBFCs RBI may move up from the Upper Layer. Currently empty.", "short": "Top Layer"},
@@ -83,17 +123,17 @@ ATTRS = [
      "adds": [{"sec": "rbi", "id": "MD-CPNCD", "rbi_only": True,
                "scope": "CP and NCDs of up to one year, if all fund-based bank and NBFC facilities are Standard at issue"}]},
 
-    {"id": "ca", "group": "lic", "label": "IRDAI corporate agent",
+    {"id": "ca", "fams": LENDF, "group": "lic", "label": "IRDAI corporate agent",
      "feeds": [{"sec": "irdai", "lens": "ENT-CA"}, {"sec": "dpdp", "lens": "ENT-INS"}], "sectors": ["life", "health"]},
-    {"id": "pa", "group": "lic", "label": "Payment aggregator (RBI)",
+    {"id": "pa", "fams": LENDF, "group": "lic", "label": "Payment aggregator (RBI)",
      "adds": [{"sec": "rbi", "id": "MD-PA"}, {"sec": "rbi", "id": "ACT-PSS"}, {"sec": "rbi", "id": "MD-AUTH"}, {"sec": "rbi", "id": "MD-EMANDATE"}]},
-    {"id": "ppi", "group": "lic", "label": "PPI issuer (RBI)",
+    {"id": "ppi", "fams": LENDF, "group": "lic", "label": "PPI issuer (RBI)",
      "adds": [{"sec": "rbi", "id": "MD-PPI"}, {"sec": "rbi", "id": "ACT-PSS"}, {"sec": "rbi", "id": "MD-AUTH"}, {"sec": "rbi", "id": "MD-EMANDATE"}]},
-    {"id": "dep", "group": "lic", "label": "Takes public deposits", "rbi_only": True, "rbi_cat_add": "CAT-D",
+    {"id": "dep", "fams": ["lender"], "group": "lic", "label": "Takes public deposits", "rbi_only": True, "rbi_cat_add": "CAT-D",
      "adds": [{"sec": "rbi", "id": "ACT-BUDS"}]},
-    {"id": "ifsc", "group": "lic", "label": "IFSC unit (GIFT City)", "feeds": [{"sec": "ifsc", "lens": "ENT-FC"}]},
+    {"id": "ifsc", "fams": ["lender"], "group": "lic", "label": "IFSC unit (GIFT City)", "feeds": [{"sec": "ifsc", "lens": "ENT-FC"}]},
 
-    {"id": "lsp", "group": "role", "label": "Lending Service Provider (LSP)", "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}],
+    {"id": "lsp", "fams": LENDF, "group": "role", "label": "Lending Service Provider (LSP)", "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}],
      "via": [
         {"sec": "rbi", "id": "MD-CREDIT", "paras": [6, 30], "scope": "Chapter III, Digital Lending (paras 6-30)",
          "note": "Your lender must sign a contract with you, run due diligence on you, list you on its website and stay liable for what you do."},
@@ -101,13 +141,13 @@ ATTRS = [
          "note": "Your lender's outsourcing policy, audit and inspection rights apply to your work."},
         {"sec": "rbi", "id": "MD-KYC", "scope": "Only if you carry out customer due diligence for the lender",
          "note": "KYC done for the lender must meet its KYC Directions; the lender stays responsible."}]},
-    {"id": "dsa", "group": "role", "label": "DSA / DMA for a lender", "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}],
+    {"id": "dsa", "fams": LENDF, "group": "role", "label": "DSA / DMA for a lender", "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}],
      "via": [
         {"sec": "rbi", "id": "MD-RBC", "paras": [98, 101], "scope": "Paras 98-101",
          "note": "Trained staff, an undertaking to follow the lender's code of conduct, and DoT telemarketer registration where you make calls."},
         {"sec": "rbi", "id": "MD-HFC", "paras": [155, 157], "scope": "Paras 155-157, if the lender is an HFC",
          "note": "Model code of conduct for DSAs / DMAs of HFCs, with inspection of your work by the HFC."}]},
-    {"id": "rec", "group": "role", "label": "Recovery agent", "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}],
+    {"id": "rec", "fams": LENDF, "group": "role", "label": "Recovery agent", "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}],
      "via": [
         {"sec": "rbi", "id": "MD-RBC", "paras": [92, 99], "scope": "Paras 92-99",
          "note": "Due diligence on you and your staff, an authorisation letter and notice for every visit, and your details on the lender's website."},
@@ -115,25 +155,25 @@ ATTRS = [
          "note": "The borrower is told about you by email or SMS before you make contact."},
         {"sec": "rbi", "id": "MD-HFC", "paras": [170, 170], "scope": "Para 170, if the lender is an HFC",
          "note": "Guidelines for recovery agents of HFCs, including training and limits on incentives."}]},
-    {"id": "dla", "group": "role", "label": "Digital lending app operator", "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}],
+    {"id": "dla", "fams": LENDF, "group": "role", "label": "Digital lending app operator", "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}],
      "via": [
         {"sec": "rbi", "id": "MD-CREDIT", "paras": [13, 18], "scope": "Paras 13-18, data and DLA reporting",
          "note": "Need-based data collection with explicit consent, storage in India, and reporting of the app to RBI by the lender."}]},
 
-    {"id": "dl", "group": "act", "label": "Digital lending through LSPs", "rbi_only": True,
+    {"id": "dl", "fams": ["lender"], "group": "act", "label": "Digital lending through LSPs", "rbi_only": True,
      "adds": [{"sec": "rbi", "id": "MD-CREDIT", "paras": [6, 30], "scope": "Chapter III, Digital Lending (paras 6-30)"}]},
-    {"id": "gold", "group": "act", "label": "Gold and silver loans", "rbi_only": True,
+    {"id": "gold", "fams": ["lender"], "group": "act", "label": "Gold and silver loans", "rbi_only": True,
      "adds": [{"sec": "rbi", "id": "MD-CREDIT", "paras": [30, 50], "scope": "Chapter IV, gold and silver collateral (paras 30-50)"}]},
-    {"id": "colend", "group": "act", "label": "Co-lending", "rbi_only": True,
+    {"id": "colend", "fams": ["lender"], "group": "act", "label": "Co-lending", "rbi_only": True,
      "adds": [{"sec": "rbi", "id": "MD-TDCR", "paras": [97, 130], "scope": "Part B, Co-Lending Arrangements (paras 97-130)"}]},
-    {"id": "las", "group": "act", "label": "Loans against shares",
+    {"id": "las", "fams": LENDF + ["secm"], "group": "act", "label": "Loans against shares",
      "feeds": [{"sec": "exchanges", "lens": "ENT-LEND"}],
      "adds": [{"sec": "rbi", "id": "MD-CREDIT", "paras": [104, 108], "rbi_only": True, "scope": "Chapter VIII (paras 104-108), including LTV for loans against shares"}]},
-    {"id": "sec", "group": "act", "label": "Securitisation and loan transfers", "rbi_only": True,
+    {"id": "sec", "fams": ["lender"], "group": "act", "label": "Securitisation and loan transfers", "rbi_only": True,
      "adds": [{"sec": "rbi", "id": "MD-SEC"}, {"sec": "rbi", "id": "MD-TDCR", "paras": [13, 95], "scope": "Part A, transfer of loans (paras 13-95)"}]},
-    {"id": "cards", "group": "act", "label": "Credit cards", "rbi_only": True,
+    {"id": "cards", "fams": ["lender"], "group": "act", "label": "Credit cards", "rbi_only": True,
      "adds": [{"sec": "rbi", "id": "MD-CARDS"}, {"sec": "rbi", "id": "MD-AUTH"}, {"sec": "rbi", "id": "MD-EMANDATE"}, {"sec": "rbi", "id": "ACT-PSS"}]},
-    {"id": "ecb", "group": "act", "label": "Borrows abroad or lends to non-residents",
+    {"id": "ecb", "fams": ALLF, "group": "act", "label": "Borrows abroad or lends to non-residents",
      "feeds_rbi": [{"sec": "fema", "lens": "ENT-NBFC"}], "feeds_other": [{"sec": "fema", "lens": "ENT-BOR"}, {"sec": "fema", "lens": "ENT-LEND"}]},
 ]
 
@@ -186,4 +226,6 @@ PRESETS = [
     {"label": "NBFC · Middle Layer · listed debt · corporate agent", "sel": ["icc", "ml", "debt", "ca"]},
     {"label": "HFC · Middle Layer · corporate agent", "sel": ["hfc", "ml", "ca"]},
     {"label": "Corporate agent · LSP · DSA", "sel": ["unreg", "ca", "lsp", "dsa"]},
+    {"label": "Life insurer · listed equity", "sel": ["life", "eq"]},
+    {"label": "Mutual fund / AMC", "sel": ["amc"]},
 ]

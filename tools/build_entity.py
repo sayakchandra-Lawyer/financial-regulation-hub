@@ -71,11 +71,18 @@ def main():
                     errors.append(f"{where}: {iid} has no paragraph {p} in the full text")
 
     def check_feed(f, where):
-        if f["lens"] not in lenses.get(f["sec"], set()):
-            errors.append(f"{where}: no lens {f['sec']}/{f['lens']}")
+        for l in [f["lens"]] + ([f["and"]] if f.get("and") else []):
+            if l not in lenses.get(f["sec"], set()):
+                errors.append(f"{where}: no lens {f['sec']}/{l}")
 
+    fams = {f["id"] for f in R.FAMILIES}
     for a in R.ATTRS:
         w = f"attr {a['id']}"
+        if a["group"] == "type" and a.get("fam") not in fams:
+            errors.append(f"{w}: type needs a family")
+        for x in a.get("fams", []):
+            if x not in fams:
+                errors.append(f"{w}: unknown family {x}")
         for f in a.get("feeds", []) + a.get("feeds_rbi", []) + a.get("feeds_other", []):
             check_feed(f, w)
         for x in a.get("adds", []) + a.get("via", []):
@@ -109,7 +116,7 @@ def main():
                 "sectors": j.get("sectors", [])} for j in jud]
     out = {"meta": {"as_of": max(a for a in as_of if a) if any(as_of) else ""},
            "sections": secs, "layers": [{"id": i, "label": l, "cat": c} for i, l, c in R.LAYERS],
-           "groups": R.GROUPS, "attrs": R.ATTRS, "combos": R.COMBOS,
+           "groups": R.GROUPS, "families": R.FAMILIES, "attrs": R.ATTRS, "combos": R.COMBOS,
            "same_as": [[list(a), list(b)] for a, b in R.SAME_AS], "presets": R.PRESETS,
            "inst": inst, "rulings": rulings}
     os.makedirs(os.path.join(ROOT, "entity", "data"), exist_ok=True)
