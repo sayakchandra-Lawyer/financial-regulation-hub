@@ -35,7 +35,8 @@ function entityEngine(D) {
       }
     }
     const lens = {};
-    const feed = (f, why) => { if (f.layers && !f.layers.includes(layerId)) return; (lens[f.sec] = lens[f.sec] || {})[f.lens] = (lens[f.sec][f.lens] || new Set()).add(why); };
+    /* a feed with "and" takes only rules tagged for both lenses (a general insurer gets the rules IRDAI tags for every insurer) */
+    const feed = (f, why) => { if (f.layers && !f.layers.includes(layerId)) return; const key = f.and ? f.lens + "&" + f.and : f.lens; (lens[f.sec] = lens[f.sec] || {})[key] = (lens[f.sec][key] || new Set()).add(why); };
     for (const x of sel) {
       const a = A.get(x), w = a.group === "type" ? a.label : lab(a);
       if (a.rbi_only && !rbiReg) continue;
@@ -46,7 +47,7 @@ function entityEngine(D) {
     }
     for (const [sec, m] of Object.entries(lens)) {
       for (const [id, r] of Object.entries(D.inst[sec] || {})) {
-        const hit = r[3].filter(x => m[x]); if (!hit.length) continue;
+        const hit = Object.keys(m).filter(key => key.split("&").every(x => r[3].includes(x))); if (!hit.length) continue;
         const it = add(sec, id); hit.forEach(h => m[h].forEach(w => it.why.add(w)));
       }
     }
