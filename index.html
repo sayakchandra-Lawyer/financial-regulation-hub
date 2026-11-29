@@ -533,7 +533,12 @@
       el.hidden = false; return;
     }
     /* a still list: the newest three, the rest one click away (no moving text) */
-    const N = 3, rows = win.map(x => item(x)).join("");
+    const N = 3;
+    /* the three shown first: newest item from each regulator, so one busy regulator cannot fill the band */
+    const lead = [], seenK = new Set();
+    win.forEach(x => { if (lead.length < N && !seenK.has(x.k)) { seenK.add(x.k); lead.push(x); } });
+    win.forEach(x => { if (lead.length < N && !lead.includes(x)) lead.push(x); });
+    const rows = [...lead, ...win.filter(x => !lead.includes(x))].map(x => item(x)).join("");
     el.classList.add("st");
     el.innerHTML = lbl(0) + `<div class="lst${win.length > N ? " cut" : ""}" style="--n:${N}">${rows}</div>
       <div class="ctl">${win.length > N ? `<button class="lnk nbmore" type="button" aria-expanded="false">All ${win.length}</button>` : ""}<a class="lnk" href="#updh">This month</a></div>`;
