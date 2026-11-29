@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Enforcing security under SARFAESI as an NBFC · Financial Regulation Hub</title>
+<meta name="description" content="Step chart for an NBFC enforcing a security interest under SARFAESI: who can use the Act, the 60-day demand notice, taking possession, valuation and auction, the sale certificate, and the borrower's routes to challenge, each step linked to the governing section, rule or ruling.">
+<link rel="canonical" href="https://sayakchandra-lawyer.github.io/financial-regulation-hub/guides/sarfaesi/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/hub.css?v=20261128y">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+.gd{--s1:var(--rbi);--s2:var(--sebi);--s3:var(--accent);--s4:var(--irdai);--s5:var(--fema);padding-bottom:24px}
+.gd h1,.gd h2,.gd h3{font-family:var(--f-d);font-weight:600;letter-spacing:-.015em;margin:0;line-height:1.1}
+.gd p,.gd li{max-width:none}
+.gd .band{padding-block:clamp(24px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.gd .in{max-width:1240px;margin:0 auto}
+.gd .head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px;align-items:end}
+.gd h1{font-size:clamp(32px,4.4vw,50px)}
+.gd .lede{color:var(--ink-2);margin:14px 0 0;max-width:62ch}
+.gd .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.gd .fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.gd .fact b{display:block;font:600 28px/1 var(--f-d);color:var(--accent-text)}
+.gd .fact span{font-size:13px;color:var(--ink-2)}
+.gd .asof{font-size:13px;color:var(--muted);margin-top:18px}
+.gd .track{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px}
+.gd .track h2{font-size:22px}
+.gd .track p.k{font-size:14px;color:var(--ink-2);margin:6px 0 18px}
+.gd .rail{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));position:relative}
+.gd .rail::before{content:"";position:absolute;left:0;right:0;top:27px;height:4px;border-radius:2px;background:linear-gradient(90deg,var(--s1),var(--s2) 18%,var(--s3) 45%,var(--s4) 62%,var(--s5) 80%)}
+.gd .tick{position:relative;padding:0 6px;text-align:center}
+.gd .day{display:inline-grid;place-items:center;min-width:46px;height:30px;padding:0 8px;border-radius:15px;background:var(--surface);border:2px solid var(--ink);font:700 14px/1 var(--f-b);position:relative;z-index:1;margin-top:14px;white-space:nowrap}
+.gd .tick.t0 .day{background:var(--accent);border-color:var(--accent);color:var(--on-c)}
+.gd .tick.gap .day{border-style:dashed;border-color:var(--muted);color:var(--ink-2);font-weight:600}
+.gd .ev{margin-top:12px;font-size:13.5px;line-height:1.35}
+.gd .ev b{display:block;font-weight:600}
+.gd .ev span{color:var(--ink-2)}
+.gd .ev em{font-style:normal;color:var(--accent-text);font-weight:600}
+.gd .route{position:relative;margin-top:8px}
+.gd .stage{display:grid;grid-template-columns:64px minmax(0,1fr);gap:0 18px;position:relative}
+.gd .spine{position:relative;display:flex;justify-content:center}
+.gd .spine::before{content:"";position:absolute;top:0;bottom:0;width:8px;border-radius:4px;background:var(--c)}
+.gd .stage:first-child .spine::before{top:28px}
+.gd .stage:last-child .spine::before{bottom:auto;height:60px}
+.gd .badge{position:relative;z-index:1;margin-top:6px;width:52px;height:52px;border-radius:50%;background:var(--c);color:var(--on-c);display:grid;place-items:center;font:600 24px/1 var(--f-d);box-shadow:0 0 0 6px var(--bg)}
+.gd .sbody{padding:10px 0 34px}
+.gd .stitle{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.gd .stitle h2{font-size:clamp(24px,2.6vw,30px)}
+.gd .stitle span{font-size:14px;color:var(--ink-2)}
+.gd .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px}
+.gd .card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px 12px;display:grid;grid-template-columns:38px minmax(0,1fr);gap:4px 12px;align-content:start}
+.gd .num{grid-row:1/span 4;width:34px;height:34px;border-radius:50%;border:2.5px solid var(--c);color:var(--c);display:grid;place-items:center;font:700 14px/1 var(--f-b)}
+.gd .card h3{font:600 16.5px/1.3 var(--f-b);letter-spacing:0}
+.gd .card p{margin:2px 0 0;font-size:14.5px;color:var(--ink-2)}
+.gd .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.gd .when{display:inline-block;background:var(--accent-soft);color:var(--ink);border-radius:8px;padding:3px 9px;font-size:13.5px;font-weight:600}
+.gd .who{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:13px;color:var(--ink-2)}
+.gd .sec{display:inline-block;background:var(--surface-2);border-radius:8px;padding:3px 8px;font-size:13px;font-weight:600}
+.gd .src{margin-top:8px;font-size:13px;color:var(--muted)}
+.gd .src a{color:var(--accent-text);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.gd .after{background:var(--surface-2)}
+.gd .after h2.big{font-size:clamp(26px,3vw,34px)}
+.gd .after .lede{margin-top:8px}
+.gd .cal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.gd .col{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.gd .col h3{font-size:20px;display:flex;align-items:center;gap:10px}
+.gd .col h3 i{width:12px;height:12px;border-radius:50%;background:var(--c);display:inline-block}
+.gd .duty{border-top:1px solid var(--line);padding:10px 0 2px;margin-top:10px}
+.gd .duty b{display:block;font-weight:600;font-size:15px;line-height:1.35}
+.gd .duty .when{margin-top:6px}
+.gd .duty a{font-size:13px;color:var(--accent-text)}
+.gd .thr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.gd .th{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-items:center}
+.gd .th b{grid-row:1/span 2;font:600 clamp(26px,3vw,34px)/1 var(--f-d);color:var(--accent-text);white-space:nowrap}
+.gd .th span{font-size:14.5px}
+.gd .th a{font-size:13px;color:var(--accent-text)}
+.gd .out{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.gd .out span{border:1px dashed var(--muted);border-radius:999px;padding:5px 12px;font-size:14px;color:var(--ink-2)}
+.gd .foot{font-size:13px;color:var(--muted)}
+@media(max-width:900px){.gd .head{grid-template-columns:minmax(0,1fr)}
+.gd .cal{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.gd .rail{grid-template-columns:minmax(0,1fr)}
+.gd .rail::before{left:30px;right:auto;top:0;bottom:0;width:4px;height:auto;background:linear-gradient(180deg,var(--s1),var(--s2) 18%,var(--s3) 45%,var(--s4) 62%,var(--s5) 80%)}
+.gd .tick{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;text-align:left;padding:6px 0;align-items:start}
+.gd .day{margin-top:0;justify-self:center}
+.gd .ev{margin-top:4px}
+.gd .grid,.gd .thr{grid-template-columns:minmax(0,1fr)}
+.gd .stage{grid-template-columns:44px minmax(0,1fr);gap:0 12px}
+.gd .badge{width:40px;height:40px;font-size:19px}
+.gd .spine::before{width:6px}
+.gd .facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gd .fact b{font-size:22px}}
+@media(max-width:560px){.gd .cal{grid-template-columns:minmax(0,1fr)}
+.gd .card{grid-template-columns:32px minmax(0,1fr);padding:12px}
+.gd .num{width:30px;height:30px}}
+.gd .band{padding:clamp(20px,3vw,40px) 0}
+.gd .after{border-radius:18px;padding-inline:clamp(16px,3vw,32px)}
+.gd .badge{box-shadow:0 0 0 6px var(--bg)}
+
+.gd .thr.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:900px){.gd .thr.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap gd">
+<section class="band"><div class="in">
+  <div class="head">
+    <div>
+      <h1 id="main">Enforcing security under SARFAESI as an NBFC</h1>
+      <p class="lede">From the eligibility check to the sale certificate in five stages, without going to court. Each station shows what to do, who does it, the deadline, and the section, rule or ruling it comes from. The linked text governs.</p>
+      <p class="asof">Content as on 29 November 2026 · Secured loans of NBFCs notified as financial institutions · Mainly immovable property</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>60 days</b><span>for the borrower to pay after the demand notice</span></div>
+      <div class="fact"><b>30 days</b><span>from the sale notice before the auction</span></div>
+      <div class="fact"><b>45 days</b><span>for the borrower to go to the DRT after a measure</span></div>
+    </div>
+  </div>
+
+  <div class="track">
+    <h2>The enforcement clock, for mortgaged property</h2>
+    <p class="k">D is the date of the demand notice. The gap between possession and the sale notice has no fixed length: it is the time you need for valuation and, where needed, physical possession.</p>
+    <div class="rail" id="rail"></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:8px"><div class="in route" id="route"></div></section>
+
+<section class="band after"><div class="in">
+  <h2 class="big">If the borrower pushes back</h2>
+  <p class="lede">Where a challenge goes, how long it has, and what it costs the borrower. Courts generally send SARFAESI disputes to the Debts Recovery Tribunal.</p>
+  <div class="cal" id="cal"></div>
+  <div class="thr three">
+    <div class="th"><b>₹1 lakh</b><span>The Act does not apply where the financial asset secured is ₹1 lakh or less.</span><a href="../../other-laws/#d/ACT-SARFAESI/para-31-2">SARFAESI, s. 31(h)</a></div>
+    <div class="th"><b>20%</b><span>Nor where the amount due is less than 20% of the principal and interest.</span><a href="../../other-laws/#d/ACT-SARFAESI/para-31-2">SARFAESI, s. 31(j)</a></div>
+    <div class="th"><b>60%</b><span>Consortium or joint lending: lenders holding 60% by value must agree before anyone acts, and bind the rest.</span><a href="../../other-laws/#d/ACT-SARFAESI/para-13-2">SARFAESI, s. 13(9)</a></div>
+  </div>
+  <h3 style="font-size:20px;margin-top:28px">Not covered by this guide</h3>
+  <div class="out"><span>Taking over management of the business</span><span>Debenture trustee enforcement</span><span>Asset reconstruction companies</span><span>Gold loans and pledges</span><span>Vehicle repossession outside SARFAESI</span><span>DRT recovery suits</span><span>Arbitration and civil suits</span><span>Loans below the notified thresholds</span></div>
+  <p class="foot" style="margin-top:22px">Not legal advice.</p>
+</div></section>
+</main>
+<footer id="foot"></footer>
+<script src="../../assets/hub.js?v=20261128y"></script>
+<script>
+(async function(){
+  const hub = await getJSON("../../hub.json");
+  renderChrome(hub, { root: "../../", active: "guides", sub: "Task guides", crumb: `<a href="../../">Home</a> / <a href="../">Task guides</a> / <b>SARFAESI enforcement</b>` });
+})();
+</script>
+<script>
+{
+const B = "../../";
+const L = (t, p) => `<a href="${B}${p}">${t}</a>`;
+const ACT = "other-laws/#d/ACT-SARFAESI/para-", RUL = "other-laws/#d/RULES-SIE/para-", JUD = "judgments/#j/";
+const ev = [
+  ["Before D", "Check and classify", "Eligibility, CERSAI filing, NPA, limitation", ""],
+  ["D", "Demand notice", "Full dues and the assets you will enforce against", "t0"],
+  ["R+15", "Reply to objections", "R is the day an objection arrives: send reasons by R+15", "s2"],
+  ["D+60", "Notice period ends", "Unpaid: the s. 13(4) measures open up", "s2"],
+  ["P", "Possession", "Possession notice delivered and affixed", "s3"],
+  ["P+7", "Publish possession", "Two newspapers, one in the local language", "s3"],
+  ["S", "Sale notice", "To the borrower and in the papers. Redemption right ends", "s4"],
+  ["S+30", "Auction", "Not earlier. 25% from the winning bidder at once", "s4"],
+  ["Then", "Balance and certificate", "Balance by day 15 of confirmation, then sale certificate", "gap"]
+];
+document.getElementById("rail").innerHTML = ev.map(([d, h, s, c]) =>
+  `<div class="tick ${c === "t0" ? "t0" : c === "gap" ? "gap" : ""}"><span class="day">${d}</span><div class="ev"><b>${h}</b><span>${s}</span></div></div>`).join("");
+
+const stages = [
+  { c: "--s1", t: "Can you use SARFAESI on this account?", s: "Check before any notice goes out", steps: [
+    ["Your status as a secured creditor", "An NBFC can use the Act only once the Central Government notifies it as a financial institution. The current notification covers NBFCs with assets of ₹100 crore or more, for loans of ₹20 lakh or more.", "Legal", "Before the first notice", L("SARFAESI, s. 2(1)(m)(iv)", ACT + "6-2")],
+    ["Security interest filed with CERSAI", "No enforcement right under Chapter III unless the security interest is registered with the Central Registry. File every charge as it is created.", "Operations", "Before enforcing", L("SARFAESI, s. 26D", ACT + "26d-2") + ", " + L("RBI Credit Risk, para 28", "rbi/#d/MD-CRM/para-28")],
+    ["Not an excluded security", "The Act does not reach a pledge of movables, a lien, agricultural land, or property exempt from attachment, and does not apply to the small cases shown below.", "Legal", "Before enforcing", L("SARFAESI, s. 31", ACT + "31-2")],
+    ["Account classified as NPA", "The demand notice needs default and NPA classification in your books: overdue for more than 90 days, for every layer since 31 March 2026.", "Credit, finance", "Before the notice", L("SARFAESI, s. 13(2)", ACT + "13-2") + ", " + L("IRACP, paras 44, 51", "rbi/#d/MD-IRACP/para-44")],
+    ["Within limitation", "Measures are barred if the claim is outside the Limitation Act period.", "Legal", "Before the notice", L("SARFAESI, s. 36", ACT + "36")],
+    ["Authorised officer and contract terms", "The board names the authorised officer. The loan agreement should carry the repossession clause, notice period and a final chance to repay before sale.", "Board, legal", "In place beforehand", L("SIE Rules, r. 2(a)", RUL + "2") + ", " + L("s. 13(12)", ACT + "13-2") + ", " + L("RBI Business Conduct, para 26", "rbi/#d/MD-RBC/para-26")]
+  ]},
+  { c: "--s2", t: "Demand notice and objections", s: "D to D+60", steps: [
+    ["Issue the demand notice", "Call on the borrower to pay in full within 60 days. State the amount payable and the secured assets you intend to enforce against.", "Authorised officer", "On D", L("SARFAESI, s. 13(2), (3)", ACT + "13-2")],
+    ["Serve it properly", "Registered post with acknowledgement, speed post, courier, fax or email, on every borrower; a company at its registered office or a branch. If service is evaded, affix it at the premises and publish it in two newspapers, one in the local language.", "Authorised officer", "On D", L("SIE Rules, r. 3", RUL + "3")],
+    ["Consider any objection", "If the borrower objects and you reject it, send reasons within 15 days of receiving it. This reply does not itself open a DRT challenge.", "Authorised officer", "15 days from receipt", L("SARFAESI, s. 13(3A)", ACT + "13-2") + ", " + L("SIE Rules, r. 3A", RUL + "3-2")],
+    ["Borrower may not sell the assets", "After the notice, the borrower cannot transfer the secured assets outside the ordinary course of business without your written consent.", "Borrower", "From receipt of notice", L("SARFAESI, s. 13(13)", ACT + "13-2")],
+    ["Guarantors and pledges in parallel", "You can proceed against guarantors or sell pledged assets without first taking the s. 13(4) measures. A DRT recovery case can also run alongside.", "Legal", "Any time", L("SARFAESI, s. 13(11)", ACT + "13-2") + ", " + L("Transcore", JUD + "TRANSCORE")]
+  ]},
+  { c: "--s3", t: "Taking possession", s: "After D+60", steps: [
+    ["Symbolic possession of property", "Deliver a possession notice to the borrower, affix it on the property, and publish it in two newspapers, one in the local language, within seven days. Symbolic possession is valid.", "Authorised officer", "Publish within 7 days", L("SIE Rules, r. 8(1), (2)", RUL + "7") + ", " + L("Transcore", JUD + "TRANSCORE")],
+    ["Physical possession through the magistrate", "Apply to the Chief Metropolitan Magistrate, District Magistrate or, outside metro areas, the Chief Judicial Magistrate, with the nine-point affidavit. The order is due within 30 days, extendable to 60 for recorded reasons.", "Authorised officer, legal", "Order in 30 to 60 days", L("SARFAESI, s. 14", ACT + "14-2") + ", " + L("Visalakshi", JUD + "VISALAKSHI")],
+    ["Occupants claiming tenancy", "An unregistered tenancy must be proved by evidence from before the demand notice, and lasts at most a year from it.", "Legal", "When possession is resisted", L("PNB Housing Finance v. Manoj Saha", JUD + "PNBHF")],
+    ["Movables and receivables", "Take movables before two witnesses with a panchnama and give the borrower an inventory. For book debts and shares, serve notice on the debtor or company to pay or transfer to you.", "Authorised officer", "On taking possession", L("SIE Rules, r. 4", RUL + "4")],
+    ["Keep, protect and insure", "Hold the property with the care of a prudent owner, and insure it if needed until it is sold.", "Authorised officer", "Until sale", L("SIE Rules, r. 8(3), (4)", RUL + "7")],
+    ["List it on your website", "Show each asset possessed under s. 13(4), symbolic or physical, and update the list monthly. Remove it once sold or settled.", "Compliance", "Monthly", L("RBI Credit Information, para 21", "rbi/#d/MD-CIR/para-21")]
+  ]},
+  { c: "--s4", t: "Valuation and sale", s: "S to S+30 and after", steps: [
+    ["Valuation and reserve price", "Get a valuation from an approved valuer and fix the reserve price with the secured creditor. Sell by quotations, public tender, public auction or private treaty.", "Authorised officer, valuer", "Before the sale notice", L("SIE Rules, r. 8(5)", RUL + "7")],
+    ["Sale notice", "Serve 30 days' notice of sale on the borrower. For a tender or auction, publish the terms in two newspapers: property and known encumbrances, the debt, reserve price, time and place, earnest money. Affix it on the property and post it on your website.", "Authorised officer", "On S", L("SIE Rules, r. 8(6), (7)", RUL + "7")],
+    ["Redemption closes on publication", "The borrower can stop the sale by paying all dues and costs before the auction notice is published. After that, complete the sale and do not settle privately.", "Borrower, authorised officer", "Until S", L("SARFAESI, s. 13(8)", ACT + "13-2") + ", " + L("Celir v. Bafna Motors", JUD + "CELIR")],
+    ["Hold the auction", "Not before 30 days from the notice. Sell to the highest bid at or above the reserve, subject to your confirmation. Below the reserve only with the borrower's consent.", "Authorised officer", "S+30 or later", L("SIE Rules, r. 9(1), (2)", RUL + "9")],
+    ["Collect the price", "The buyer pays 25% at once and the balance by the 15th day after confirmation, or a longer period agreed in writing. Default forfeits the deposit and the property is resold.", "Buyer, authorised officer", "Deposit at once; balance in 15 days", L("SIE Rules, r. 9(3) to (5)", RUL + "9")],
+    ["No bid at the reserve", "At a later sale, your own authorised officer may bid. A property you buy is held as a non-financial asset and must be sold within your policy period, at most seven years, by public auction where possible.", "Authorised officer, finance", "Within 7 years", L("SARFAESI, s. 13(5A)", ACT + "13-2") + ", " + L("RBI Stressed Assets, paras 138J, 138K", "rbi/#d/MD-STRESS/para-138j")]
+  ]},
+  { c: "--s5", t: "Close-out", s: "After the sale", steps: [
+    ["Sale certificate and delivery", "Once confirmed and paid, issue the sale certificate, stating whether the property passes free of known encumbrances, and deliver it to the buyer.", "Authorised officer", "On full payment", L("SIE Rules, r. 9(6) to (10)", RUL + "9")],
+    ["Apply the proceeds", "First your costs, then your dues. Pay any surplus to the person entitled to it.", "Finance", "On receipt", L("SARFAESI, s. 13(7)", ACT + "13-2")],
+    ["Recover any shortfall", "File an application before the Debts Recovery Tribunal for the balance.", "Legal", "When the sale falls short", L("SARFAESI, s. 13(10)", ACT + "13-2") + ", " + L("SIE Rules, r. 11", RUL + "11")],
+    ["Report satisfaction and tidy up", "Tell the Central Registry once the security interest is paid or satisfied, and take the asset off your website list.", "Operations, compliance", "30 days from satisfaction", L("SARFAESI, s. 25", ACT + "25-2") + ", " + L("RBI Credit Information, para 21", "rbi/#d/MD-CIR/para-21")]
+  ]}
+];
+let n = 0;
+document.getElementById("route").innerHTML = stages.map((st, i) => `
+  <div class="stage" style="--c:var(${st.c})">
+    <div class="spine"><span class="badge">${i + 1}</span></div>
+    <div class="sbody">
+      <div class="stitle"><h2>${st.t}</h2><span>${st.s}</span></div>
+      <div class="grid">${st.steps.map(([h, p, who, when, src]) => `
+        <div class="card"><span class="num">${++n}</span><h3>${h}</h3><p>${p}</p>
+          <div class="meta"><span class="when">${when}</span>${who.split(", ").map(w => `<span class="who">${w}</span>`).join("")}</div>
+          <div class="src">${src}</div></div>`).join("")}</div>
+    </div>
+  </div>`).join("");
+
+const cal = [
+  { c: "--s1", t: "Debts Recovery Tribunal", d: [
+    ["Any person aggrieved by a s. 13(4) measure, including the borrower", "45 days from the measure", L("s. 17", ACT + "17")],
+    ["Wrongful possession: return of the asset with compensation and costs", "If the DRT so holds", L("s. 19", ACT + "19")]
+  ]},
+  { c: "--s3", t: "Appeal", d: [
+    ["To the Appellate Tribunal against the DRT's order", "30 days from the order", L("s. 18", ACT + "18")],
+    ["Borrower first deposits 50% of the debt, reducible to 25%", "Before the appeal is heard", L("s. 18", ACT + "18")]
+  ]},
+  { c: "--s5", t: "Courts", d: [
+    ["No civil suit against SARFAESI measures", "Barred", L("s. 34", ACT + "34-2")],
+    ["High Courts rarely take writs while the DRT is open, and not against a private lender's measures", "Usually dismissed", L("South Indian Bank", JUD + "SIB-NAVEEN") + ", " + L("Vishwa Bharati", JUD + "VISHWA")]
+  ]},
+  { c: "--s4", t: "Insolvency", d: [
+    ["Corporate borrower in insolvency: the moratorium stops enforcement", "From admission", L("IBC, ss. 13, 14", "ibc/#d/CODE/para-13-2")],
+    ["Personal guarantor: no automatic interim moratorium since 26 May 2026", "Pending cases too", L("Sangeeta Aggarwal", JUD + "AGGARWAL-EQUENTIA")]
+  ]}
+];
+document.getElementById("cal").innerHTML = cal.map(c => `
+  <div class="col" style="--c:var(${c.c})"><h3><i></i>${c.t}</h3>${c.d.map(([b, w, s]) =>
+    `<div class="duty"><b>${b}</b><span class="when">${w}</span> ${s}</div>`).join("")}</div>`).join("");
+}
+</script>
+</body>
+</html>
