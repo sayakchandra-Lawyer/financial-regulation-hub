@@ -33,14 +33,16 @@ NHB_FEED = [{"sec": "nhb", "lens": "ENT-HFC"}]
 
 # entity families: the first question. Each type carries "fam"; other choices carry "fams" (shown only for those families)
 FAMILIES = [
-    {"id": "lender", "label": "Registered with RBI", "tip": "NBFCs and housing finance companies."},
+    {"id": "lender", "label": "Registered with RBI", "tip": "NBFCs, housing finance companies, and payment aggregators or PPI issuers authorised by RBI."},
     {"id": "secm", "label": "Registered with SEBI", "tip": "Mutual funds, stock brokers, AIF managers and merchant bankers."},
     {"id": "ins", "label": "Registered with IRDAI", "tip": "Insurers and insurance intermediaries."},
     {"id": "gift", "label": "IFSC unit (GIFT City)", "tip": "Banking units, finance companies, fund managers, market intermediaries and insurance offices licensed by IFSCA."},
+    {"id": "fin", "label": "Fintech or digital platform", "tip": "An app or website that offers loans, insurance or investments of regulated firms, with no primary registration of its own."},
     {"id": "other", "label": "Others", "tip": "No licence of its own: a listed company, a fintech acting as lending service provider, a DSA or a recovery agent."},
 ]
 ALLF = [f["id"] for f in FAMILIES]
-LENDF = ["lender", "other"]
+LENDF = ["lender", "other", "fin"]
+LICF = ["lender", "secm", "fin", "other"]   # other licences a firm can add to its primary registration
 
 GROUPS = [
     {"id": "type", "label": "What is it?", "hint": "pick one", "single": True},
@@ -79,8 +81,16 @@ ATTRS = [
     nbfc_type("idf", "IDF-NBFC", "CAT-IDF", ALL4),
     nbfc_type("p2p", "NBFC-P2P", "CAT-P2P", ["bl"]),
     nbfc_type("aa", "NBFC-AA", "CAT-AA", ["bl"]),
+    # payment system operators: authorised by RBI under the Payment and Settlement Systems Act, not NBFCs (no category or layer)
+    {"id": "pao", "fam": "lender", "group": "type", "label": "Payment aggregator (authorised by RBI)", "tip": "Collects payments for online or in-store merchants under an RBI authorisation. Often the payments arm of a financial group's digital platform.", "layers": [],
+     "adds": [{"sec": "rbi", "id": "MD-PA"}] + [{"sec": "rbi", "id": "ACT-PSS"}, {"sec": "rbi", "id": "MD-AUTH"}, {"sec": "rbi", "id": "MD-EMANDATE"}, {"sec": "rbi", "id": "ACT-PMLA"}, {"sec": "rbi", "id": "ACT-IT"}], "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}], "sectors": []},
+    {"id": "ppio", "fam": "lender", "group": "type", "label": "PPI issuer (authorised by RBI)", "tip": "Issues wallets or prepaid cards under an RBI authorisation.", "layers": [],
+     "adds": [{"sec": "rbi", "id": "MD-PPI"}] + [{"sec": "rbi", "id": "ACT-PSS"}, {"sec": "rbi", "id": "MD-AUTH"}, {"sec": "rbi", "id": "MD-EMANDATE"}, {"sec": "rbi", "id": "ACT-PMLA"}, {"sec": "rbi", "id": "ACT-IT"}], "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}], "sectors": []},
     {"id": "unreg", "fam": "other", "group": "type", "label": "Company not registered with RBI", "tip": "No licence of its own. For example a listed company, a fintech acting as lending service provider, or a DSA. Add a listing, licence or role below.", "layers": [], "adds": [],
      "feeds": [], "sectors": []},
+
+    {"id": "fint", "fam": "fin", "group": "type", "label": "Digital platform for financial products", "tip": "Offers loans, insurance or investments of regulated lenders, insurers and funds through its app or website. Add its licences (for example IRDAI corporate agent) and roles (for example lending service provider) in the next steps.", "layers": [],
+     "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}], "sectors": []},
 
     # insurers: IRDAI tags rules for life and health insurers; a general insurer gets the rules tagged for both (those that bind every insurer)
     {"id": "life", "fam": "ins", "group": "type", "label": "Life insurer", "tip": "Registered with IRDAI to write life insurance.", "layers": [],
@@ -122,11 +132,11 @@ ATTRS = [
      "adds": [{"sec": "rbi", "id": "MD-CPNCD", "rbi_only": True,
                "scope": "CP and NCDs of up to one year, if all fund-based bank and NBFC facilities are Standard at issue"}]},
 
-    {"id": "ca", "fams": LENDF, "group": "lic", "label": "IRDAI corporate agent",
+    {"id": "ca", "fams": LICF + ["gift"], "group": "lic", "label": "IRDAI corporate agent",
      "feeds": [{"sec": "irdai", "lens": "ENT-CA"}, {"sec": "dpdp", "lens": "ENT-INS"}], "sectors": ["life", "health"]},
-    {"id": "pa", "fams": LENDF, "group": "lic", "label": "Payment aggregator (RBI)",
+    {"id": "pa", "fams": LICF, "group": "lic", "label": "Payment aggregator (RBI)",
      "adds": [{"sec": "rbi", "id": "MD-PA"}, {"sec": "rbi", "id": "ACT-PSS"}, {"sec": "rbi", "id": "MD-AUTH"}, {"sec": "rbi", "id": "MD-EMANDATE"}]},
-    {"id": "ppi", "fams": LENDF, "group": "lic", "label": "PPI issuer (RBI)",
+    {"id": "ppi", "fams": LICF, "group": "lic", "label": "PPI issuer (RBI)",
      "adds": [{"sec": "rbi", "id": "MD-PPI"}, {"sec": "rbi", "id": "ACT-PSS"}, {"sec": "rbi", "id": "MD-AUTH"}, {"sec": "rbi", "id": "MD-EMANDATE"}]},
     {"id": "dep", "fams": ["lender"], "group": "lic", "label": "Takes public deposits", "rbi_only": True, "rbi_cat_add": "CAT-D",
      "adds": [{"sec": "rbi", "id": "ACT-BUDS"}]},
@@ -227,4 +237,5 @@ PRESETS = [
     {"label": "Corporate agent · LSP · DSA", "sel": ["unreg", "ca", "lsp", "dsa"]},
     {"label": "Life insurer · listed equity", "sel": ["life", "eq"]},
     {"label": "Mutual fund / AMC", "sel": ["amc"]},
+    {"label": "Digital platform · corporate agent · LSP", "sel": ["fint", "ca", "lsp", "dla"]},
 ]

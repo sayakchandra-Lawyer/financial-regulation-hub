@@ -170,7 +170,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     if (t) [...sel].forEach(x => { if (!fits(A.get(x), t)) sel.delete(x); });
   }
   /* a choice shows only for the families it can apply to (no type picked: show everything) */
-  function fits(a, t){ return a.group === "type" || !a.fams || !t || a.fams.includes(t.fam); }
+  function fits(a, t){ if (a.group === "type" || !t) return true; if (a.rbi_only && !t.rbi) return false; return !a.fams || a.fams.includes(t.fam); }
   const FAM = D.families || [];
 
   /* ---------- the engine: selection -> instruments, each with its reasons ---------- */
@@ -469,7 +469,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   }
 
   /* ---------- guided setup: four steps, then the full builder and results ---------- */
-  const WSTEPS = ["Regulator", "Entity type", "Size, layer and listing", "Licences and activities", "Your rules"], WLAST = WSTEPS.length - 1;
+  const WSTEPS = ["Primary registration", "Entity type", "Size, listing and other licences", "Activities and roles", "Your rules"], WLAST = WSTEPS.length - 1;
   let wstep = 0, draft = new Set(), wfam = "";
   const WANT_START = location.hash === "#start";
   const wcount = set => { if (!set.size) return null; const R = computeFor(set), d = R.items.filter(i => i.sec !== "lender"); const by = {}; d.forEach(i => by[i.home] = (by[i.home] || 0) + 1); return { n: d.length, by }; };
@@ -479,11 +479,11 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   function renderWiz(){
     const t = wtype(), c = wcount(draft);
     let body = "";
-    if (wstep === 0) body = `<p class="wq">Who is it registered with?</p><p class="wqs">Pick its main regulator. You choose the exact type next.</p><div class="wopts">${FAM.map(f => `<button type="button" class="wopt" data-wf="${f.id}" role="radio" aria-pressed="${wfam === f.id}"><b>${esc(f.label)}</b><span>${esc(f.tip)}</span></button>`).join("")}</div>`;
+    if (wstep === 0) body = `<p class="wq">What is its primary registration?</p><p class="wqs">The main regulator that registered or licensed it. You choose the exact type next, and can add other registrations, such as an IRDAI corporate agent licence, in step 3.</p><div class="wopts">${FAM.map(f => `<button type="button" class="wopt" data-wf="${f.id}" role="radio" aria-pressed="${wfam === f.id}"><b>${esc(f.label)}</b><span>${esc(f.tip)}</span></button>`).join("")}</div>`;
     if (wstep === 1) { const f = FAM.find(x => x.id === wfam); body = `<p class="wq">${f ? `${esc(f.label)}: what kind of entity is it?` : "Pick a regulator first"}</p><p class="wqs">Pick the one closest to it. Point at an option to see what it covers.</p><div class="wopts">${D.attrs.filter(a => a.group === "type" && a.fam === wfam).map(a => wopt(a)).join("")}</div>`; }
     if (wstep === 2) body = (t && t.layers.length ? `<p class="wq">Which RBI layer is it in?</p><p class="wqs">Under Scale Based Regulation. ${esc(TIPDEF.layer)}</p><div class="wopts">${grp("layer").filter(a => t.layers.includes(a.id)).map(a => wopt(Object.assign({}, a, { label: a.short || a.label }))).join("")}</div>` : "")
-      + `<p class="wq">Is anything listed on a stock exchange?</p><p class="wqs">Pick all that apply, or none.</p><div class="wopts">${grp("listed").map(a => wopt(a, true)).join("")}</div>`;
-    if (wstep === 3) body = `${grp("lic").length ? `<p class="wq">Which licences does it hold?</p><p class="wqs">Pick all that apply, or none.</p><div class="wopts">${grp("lic").map(a => wopt(a, true)).join("")}</div>` : ""}
+      + `<p class="wq">Is anything listed on a stock exchange?</p><p class="wqs">Pick all that apply, or none.</p><div class="wopts">${grp("listed").map(a => wopt(a, true)).join("")}</div>` + `${grp("lic").length ? `<p class="wq">Does it hold any other registration or licence?</p><p class="wqs">On top of its primary registration. Pick all that apply, or none.</p><div class="wopts">${grp("lic").map(a => wopt(a, true)).join("")}</div>` : ""}`;
+    if (wstep === 3) body = `
       <p class="wq">What does it do?</p><p class="wqs">Activities that bring in rules of their own.</p><div class="wopts">${grp("act").map(a => wopt(a, true)).join("")}</div>
       ${grp("role").length ? `<p class="wq">Does it act for other lenders?</p><p class="wqs">${esc((D.groups.find(g => g.id === "role") || {}).help || "")}</p><div class="wopts">${grp("role").map(a => wopt(a, true)).join("")}</div>` : ""}`;
     if (wstep === 4) body = `<p class="wq">${c ? `${c.n} rules apply to this entity` : "Pick an entity type first"}</p><p class="wqs">See them as a mind map, a list or a deadline calendar, each with the reason it applies. You can change any answer in the full builder, save the entity in this browser, or download a checklist.</p>
