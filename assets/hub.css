@@ -260,3 +260,20 @@ del{background:color-mix(in srgb,var(--danger) 18%,transparent);color:color-mix(
 .cpop{position:absolute;z-index:80;width:280px;max-width:calc(100vw - 16px);padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
 .cpop .cpi{display:flex;justify-content:space-between;gap:8px;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:7px 10px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}.cpop .cpi:hover{background:var(--surface-2)}
 .cpop .cpn{display:flex;gap:6px;margin-top:4px}.cpop .cpn input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit;font-size:13px;background:var(--surface);color:var(--ink)}
+
+/* update status tags and the status filter on the home page */
+.ufilt{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.pill.st{background:var(--surface-2);color:var(--ink)}
+.st-new{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 55%,transparent)}.pill.st-new{color:var(--ok)}
+.st-amd{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 55%,transparent)}.pill.st-amd{color:var(--accent-text)}
+.pill.st-con{background:var(--accent-soft);color:var(--accent-text)}
+.pill.st-enf{background:color-mix(in srgb,var(--danger) 12%,transparent);color:var(--danger)}
+.pill.st-gui{color:var(--ink-2)}
+.pill.st-due{background:var(--warn-bg);color:var(--ink)}
+.qrec .lnk{margin:0 4px}.qrec .rclr,.rrec .rclr{color:var(--muted);font-size:13px}
+.rrec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.rrec .tag{width:100%}
+.jused{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}.jused ul{margin:4px 0 0;padding-left:18px;font-size:12.5px}.jused li{margin:2px 0}
+.wfilt{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+select.wst{font-size:12.5px;padding:4px 26px 4px 10px}.wst-review{border-color:var(--accent);color:var(--accent-text)}.wst-progress{background-color:var(--warn-bg);color:var(--ink)}.wst-done{border-color:var(--ok);color:var(--ok)}
+@media (max-width:560px){.ufilt{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.ufilt .chip{flex:none}}

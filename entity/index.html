@@ -20,7 +20,7 @@
 <!-- og:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="../assets/hub.css?v=20261128y">
+<link rel="stylesheet" href="../assets/hub.css?v=20261129g">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 .hero{padding:36px 0 6px}.hero h1{font-size:clamp(30px,4.4vw,42px);margin-top:8px}.hero p{color:var(--ink-2);margin:10px 0 0;max-width:720px}
@@ -105,8 +105,8 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   </div>
 </main>
 <footer id="foot"></footer>
-<script src="../assets/entity-engine.js?v=20261128y"></script>
-<script src="../assets/hub.js?v=20261128y"></script>
+<script src="../assets/entity-engine.js?v=20261129g"></script>
+<script src="../assets/hub.js?v=20261129g"></script>
 <script>
 (async function(){
   const hub = await getJSON("../hub.json");
@@ -165,7 +165,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
       return `<div class="grp" role="group" aria-label="${esc(g.label)}"><h3>${esc(g.label)}${g.hint ? `<i>${esc(g.hint)}</i>` : ""}</h3><div class="chips">${opts.map(a => {
         const dis = g.id === "layer" && !t.layers.includes(a.id);
         return `<button type="button" class="chip ${g.id === "role" ? "role" : ""} ${sel.has(a.id) ? "on" : ""}" data-a="${a.id}" aria-pressed="${sel.has(a.id)}" ${dis ? 'aria-disabled="true"' : ""}${a.tip ? ` title="${esc(a.tip)}"` : ""}>${esc(a.label)}</button>`; }).join("")}</div>${TIPDEF[g.id] ? `<p class="help tip" data-g="${g.id}" aria-live="polite">${esc(tipFor(g.id))}</p>` : ""}${g.help ? `<p class="help">${esc(g.help)}</p>` : ""}</div>`;
-    }).join("") + `<div class="bfoot">${sel.size ? `<button type="button" class="btn g" id="psave" style="font-size:13px">Save this entity</button>` : ""}<button type="button" class="btn g" id="copy" style="font-size:13px">Copy link to this entity</button><button type="button" class="lnk" id="clear" style="font-size:13px">Clear</button><span class="tag" id="copied" aria-live="polite"></span></div>`;
+    }).join("") + `<div class="bfoot">${sel.size ? `<button type="button" class="btn g" id="psave" style="font-size:13px">Save this entity</button><button type="button" class="btn g" id="xcsv" style="font-size:13px">Download checklist</button><button type="button" class="btn g" id="xprint" style="font-size:13px">Print checklist</button>` : ""}<button type="button" class="btn g" id="copy" style="font-size:13px">Copy link to this entity</button><button type="button" class="lnk" id="clear" style="font-size:13px">Clear</button><span class="tag" id="copied" aria-live="polite"></span></div>`;
     renderPresets();
   }
   $("#bld").addEventListener("mouseover", e => showTip(e.target.closest(".chip[data-a]")));
@@ -191,6 +191,8 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     }
     if (e.target.closest("#pok")) { const n = $("#pname").value.trim(); if (n) { Profiles.add(n, [...sel]); update(); } return; }
     if (e.target.closest("#pcancel")) { renderBuilder(); return; }
+    if (e.target.closest("#xcsv")) { checklistCsv(); return; }
+    if (e.target.closest("#xprint")) { checklistPrint(); return; }
     if (e.target.closest("#copy")) { const u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => $("#copied").textContent = "Link copied", () => $("#copied").textContent = u); }
   });
   $("#presets").addEventListener("click", e => {
@@ -254,6 +256,41 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     if (!miss.length || !sel.size) return "";
     const txt = miss.length > 2 ? `Not shown: ${miss.map(s => SEC.get(s).short).join(", ")}. Add ${typeOf() ? "a listing, licence or activity" : "a type, listing, licence or activity"} to bring them in.` : miss.length === 1 ? `Not shown: ${SEC.get(miss[0]).short}. Add ${HIDE[miss[0]]} to include it.` : `Not shown: ${miss.map(s => `${SEC.get(s).short} (add ${HIDE[s]})`).join(", ")}.`;
     return inList ? `<p class="tag" style="margin-top:18px">${txt}</p>` : `<div class="hnote">${txt}</div>`;
+  }
+  /* ---------- checklist export: one row per instrument or ruling, with blank columns for the team to fill ---------- */
+  function checklistRows(){
+    const R = compute(), B = branches(R), base = new URL("../", location.href).href, rows = [];
+    const abs = h => new URL(h, location.href).href;
+    B.forEach(b => {
+      if (b.id === "combo") { b.themes.forEach(t => t.combo.adds.forEach(a => rows.push({ reg: "Your combination", subj: t.name, name: D.inst[a.sec][a.id][0], how: "Applies because of your combination", why: t.combo._why.join(" + "), scope: a.scope || "", tl: "", href: abs(`../${SEC.get(a.sec).href}#d/${encodeURIComponent(a.id)}`) }))); return; }
+      b.themes.forEach(t => t.items.forEach(i => {
+        if (i.ruling) { rows.push({ reg: "Key rulings", subj: t.name, name: i.name, how: `${i.ruling.court}, ${fmtDate(i.ruling.date)}`, why: i.ruling.topic || "", scope: "", tl: "", href: abs(hrefOf(i)) }); return; }
+        rows.push({ reg: b.name, subj: t.name, name: i.name, how: i.via ? "Through your lender" : (TIER[i.tier] || ["Applies"])[0], why: whyText(i),
+          scope: [...(i.cond.length ? ["Only if you: " + i.cond.join(" or ")] : []), ...(i.scope.length ? ["Applies in part: " + i.scope.join("; ")] : []), ...(i.focus.length ? ["For your activity: " + i.focus.join("; ")] : [])].join(" | "),
+          tl: (i.tl || []).join(" | "), href: abs(hrefOf(i)) });
+      }));
+    });
+    return rows;
+  }
+  const entName = () => [...sel].map(x => A.get(x).short || A.get(x).label).join(", ");
+  const today = () => new Date().toISOString().slice(0, 10);
+  function checklistCsv(){
+    const rows = checklistRows(), q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const head = ["Regulator or subject", "Area", "Instrument or ruling", "How it applies", "Applies because", "Scope or condition", "Time limits named in the text", "Link", "Owner", "Status", "Notes"];
+    const lines = [[`Checklist for: ${entName()}`], [`From the Financial Regulation Hub on ${fmtDate(today())}. A summary guide, not legal advice: check each item against the official text.`], [], head,
+      ...rows.map(r => [r.reg, r.subj, r.name, r.how, r.why, r.scope, r.tl, r.href, "", "", ""])];
+    const blob = new Blob(["\ufeff" + lines.map(l => l.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `regulation-checklist-${today()}.csv`; document.body.appendChild(a); a.click(); a.remove();
+    hubToast(`Checklist downloaded: ${rows.length} items`);
+  }
+  function checklistPrint(){
+    const rows = checklistRows(), by = new Map(); rows.forEach(r => { if (!by.has(r.reg)) by.set(r.reg, []); by.get(r.reg).push(r); });
+    const w = window.open("", "_blank"); if (!w) { hubToast("Allow pop-ups to print the checklist"); return; }
+    w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Checklist · ${esc(entName())}</title><style>body{font:13px/1.5 Inter,system-ui,sans-serif;color:#141413;margin:28px}h1{font:500 24px Georgia,serif;margin:0 0 4px}h2{font:500 17px Georgia,serif;margin:22px 0 6px}p{margin:0 0 6px;color:#5E5D59}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}th:nth-child(1){width:22px}th:nth-child(2){width:40%}th:nth-child(3){width:26%}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #E8E6DC}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#6B6A64}td.b{width:22px}td.b span{display:inline-block;width:12px;height:12px;border:1.5px solid #87867F;border-radius:3px}a{color:#A4502F;text-decoration:none}.s{font-size:12px;color:#5E5D59}@media print{body{margin:12mm}a{color:#141413}}</style></head><body>
+      <h1>Checklist: ${esc(entName())}</h1><p>From the Financial Regulation Hub on ${fmtDate(today())} · ${rows.length} items. A summary guide, not legal advice: check each item against the official text.</p>
+      ${[...by].map(([reg, rs]) => `<h2>${esc(reg)}</h2><table><thead><tr><th></th><th>Instrument or ruling</th><th>How it applies</th><th>Time limits</th></tr></thead><tbody>${rs.map(r => `<tr><td class="b"><span></span></td><td><a href="${esc(r.href)}">${esc(r.name)}</a><div class="s">${esc(r.subj)}${r.scope ? " · " + esc(r.scope) : ""}</div></td><td>${esc(r.how)}${r.why ? `<div class="s">${esc(r.why)}</div>` : ""}</td><td class="s">${esc(r.tl.split(" | ").slice(0, 4).join("; "))}</td></tr>`).join("")}</tbody></table>`).join("")}
+      <script>onload=()=>print()<\/script></body></html>`);
+    w.document.close();
   }
   function emptyState(map){
     return `<div class="${map ? "empty-map" : "list"}"><div style="padding:${map ? 0 : 40}px 0;text-align:center"><h2>Start with what your entity is</h2><p class="tag">Pick a type on the left, or one of the examples above.</p></div></div>`;

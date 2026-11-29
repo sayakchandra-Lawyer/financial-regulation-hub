@@ -73,29 +73,39 @@ WATCH_BODY = '''    <div class="eyebrow">Your watchlist</div>
     <div id="wlist"><p class="tag" style="padding:14px 0">Loading…</p></div>'''
 
 WATCH_JS = '''  const secName = Object.fromEntries(hub.sections.map(s => [s.id, s.short]));
+  /* the reader's own working status for each watched item (kept in this browser only) */
+  const ST = [["", "No status"], ["review", "To review"], ["progress", "In progress"], ["done", "Done"]];
+  let FS = store.get("watch.f", "");
   const draw = async () => {
-    const w = Watch.all(), keys = Object.keys(w), ch = await hubChanges();
+    const w = Watch.all(), all = Object.keys(w), ch = await hubChanges();
+    const cnt = v => all.filter(k => (w[k].st || "") === v).length;
+    const keys = FS === "" ? all : all.filter(k => (w[k].st || "") === FS.replace(/^-$/, ""));
     const changed = k => ch[k] && ch[k] > (w[k].seen || w[k].added || "");
-    $("#wtools").innerHTML = keys.length ? `<button type="button" class="btn g sm" data-w="seen">Mark all as seen</button><button type="button" class="btn g sm" data-w="export">Save a copy</button><label class="btn g sm" style="cursor:pointer">Load a saved copy<input type="file" accept="application/json,.json" id="wimp" hidden></label>`
+    $("#wtools").innerHTML = all.length ? `<button type="button" class="btn g sm" data-w="seen">Mark all as seen</button><button type="button" class="btn g sm" data-w="export">Save a copy</button><label class="btn g sm" style="cursor:pointer">Load a saved copy<input type="file" accept="application/json,.json" id="wimp" hidden></label>`
       : `<label class="btn g sm" style="cursor:pointer">Load a saved copy<input type="file" accept="application/json,.json" id="wimp" hidden></label>`;
-    if (!keys.length) { $("#wlist").innerHTML = `<div class="card panel" style="margin-top:12px"><h2 style="font-size:19px">Nothing here yet</h2><p class="tag" style="margin:6px 0 0">Open any instrument (for example in <a class="lnk" href="../rbi/#az">RBI rules A–Z</a>) or <a class="lnk" href="../judgments/#all">a judgment</a> and press <b>Watch</b>.</p></div>`; return; }
+    if (!all.length) { $("#wlist").innerHTML = `<div class="card panel" style="margin-top:12px"><h2 style="font-size:19px">Nothing here yet</h2><p class="tag" style="margin:6px 0 0">Open any instrument (for example in <a class="lnk" href="../rbi/#az">RBI rules A–Z</a>) or <a class="lnk" href="../judgments/#all">a judgment</a> and press <b>Watch</b>.</p></div>`; return; }
     const groups = {};
     keys.forEach(k => { const g = k.split("/")[0]; (groups[g] = groups[g] || []).push(k); });
     const nC = keys.filter(changed).length;
-    $("#wlist").innerHTML = `<p class="tag" style="margin:10px 0">${keys.length} watched${nC ? ` · <b style="color:var(--accent-text)">${nC} changed since you last looked</b>` : " · nothing has changed since you last looked"}</p>` + Object.entries(groups).map(([g, ks]) => `<section style="margin-top:18px"><h2 style="font-size:19px">${esc(secName[g] || w[ks[0]].s || g)}</h2>
+    const filt = `<div class="wfilt" role="group" aria-label="Show by status"><button type="button" class="chip${FS === "" ? " on" : ""}" data-fs="">All ${all.length}</button>${ST.slice(1).map(([v, t]) => `<button type="button" class="chip${FS === v ? " on" : ""}" data-fs="${v}">${t} ${cnt(v)}</button>`).join("")}<button type="button" class="chip${FS === "-" ? " on" : ""}" data-fs="-">No status ${cnt("")}</button></div>`;
+    $("#wlist").innerHTML = filt + (keys.length ? "" : `<p class="tag" style="margin:10px 0">Nothing with this status.</p>`) + `<p class="tag" style="margin:10px 0">${keys.length} watched${nC ? ` · <b style="color:var(--accent-text)">${nC} changed since you last looked</b>` : " · nothing has changed since you last looked"}</p>` + Object.entries(groups).map(([g, ks]) => `<section style="margin-top:18px"><h2 style="font-size:19px">${esc(secName[g] || w[ks[0]].s || g)}</h2>
       ${ks.sort((a, b) => changed(b) - changed(a) || (w[a].t || "").localeCompare(w[b].t || "")).map(k => `<div class="frow"><div style="flex:1;min-width:220px"><a class="t lnk" href="../${esc(w[k].h || "")}">${esc(w[k].t || k)}</a>
         <div class="m">${changed(k) ? `<span class="pill p-chg">Changed</span> ${fmtDate(ch[k])} · ` : ch[k] ? `Last change ${fmtDate(ch[k])} · ` : ""}watching since ${fmtDate(w[k].added)}</div></div>
+        <label class="sr" for="st-${esc(k)}">Status</label><select class="chip wst wst-${esc(w[k].st || "none")}" id="st-${esc(k)}" data-st="${esc(k)}">${ST.map(([v, t]) => `<option value="${v}"${(w[k].st || "") === v ? " selected" : ""}>${t}</option>`).join("")}</select>
         <button type="button" class="btn g sm" data-rm="${esc(k)}" aria-label="Stop watching ${esc(w[k].t || k)}">Remove</button></div>`).join("")}</section>`).join("");
   };
   document.addEventListener("click", async e => {
     const rm = e.target.closest("[data-rm]"); if (rm) { const w = Watch.all(); delete w[rm.dataset.rm]; Watch.save(w); draw(); return; }
+    const fb = e.target.closest("[data-fs]"); if (fb) { FS = fb.dataset.fs; store.set("watch.f", FS); draw(); return; }
     const b = e.target.closest("[data-w]"); if (!b) return;
     if (b.dataset.w === "seen") { const w = Watch.all(), ch = await hubChanges(); Object.keys(w).forEach(k => { if (ch[k]) w[k].seen = ch[k]; }); Watch.save(w); draw(); }
     if (b.dataset.w === "export") { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ watchlist: Watch.all() }, null, 1)], { type: "application/json" })); a.download = "regulation-hub-watchlist.json"; a.click(); }
   });
   document.addEventListener("change", e => {
+    const sel = e.target.closest("[data-st]");
+    if (sel) { const w = Watch.all(), k = sel.dataset.st; if (w[k]) { if (sel.value) w[k].st = sel.value; else delete w[k].st; Watch.save(w); draw(); } return; }
     if (e.target.id !== "wimp" || !e.target.files[0]) return;
-    const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result).watchlist || {}; const w = Watch.all(); Object.entries(d).forEach(([k, v]) => { if (/^[a-z-]+\\/[\\w.-]+$/.test(k) && v && typeof v === "object") w[k] = { t: String(v.t || ""), s: String(v.s || ""), h: String(v.h || "").replace(/^[\\/]+|^\\w+:/g, ""), added: String(v.added || "").slice(0, 10), seen: String(v.seen || "").slice(0, 10) }; }); Watch.save(w); hubToast("Watchlist loaded"); draw(); } catch (x) { hubToast("That file is not a saved watchlist"); } };
+    const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result).watchlist || {}; const w = Watch.all(); Object.entries(d).forEach(([k, v]) => { if (/^[a-z-]+\\/[\\w.-]+$/.test(k) && v && typeof v === "object") w[k] = { t: String(v.t || ""), s: String(v.s || ""), h: String(v.h || "").replace(/^[\\/]+|^\\w+:/g, ""), added: String(v.added || "").slice(0, 10), seen: String(v.seen || "").slice(0, 10), ...(["review", "progress", "done"].includes(v.st) ? { st: v.st } : {}) }; }); Watch.save(w); hubToast("Watchlist loaded"); draw(); } catch (x) { hubToast("That file is not a saved watchlist"); } };
     r.readAsText(e.target.files[0]);
   });
   draw();'''
