@@ -33,12 +33,11 @@ NHB_FEED = [{"sec": "nhb", "lens": "ENT-HFC"}]
 
 # entity families: the first question. Each type carries "fam"; other choices carry "fams" (shown only for those families)
 FAMILIES = [
-    {"id": "lender", "label": "Lender registered with RBI", "tip": "NBFCs and HFCs."},
-    {"id": "ins", "label": "Insurer", "tip": "Life, health or general insurance company."},
-    {"id": "intm", "label": "Insurance intermediary", "tip": "Sells insurance for insurers."},
-    {"id": "secm", "label": "Securities market entity", "tip": "SEBI-registered fund, broker or arranger."},
-    {"id": "gift", "label": "IFSC unit (GIFT City)", "tip": "Licensed by IFSCA."},
-    {"id": "other", "label": "Other company", "tip": "Listed company, fintech, LSP, DSA or agent with no licence of its own."},
+    {"id": "lender", "label": "Registered with RBI", "tip": "NBFCs and housing finance companies."},
+    {"id": "secm", "label": "Registered with SEBI", "tip": "Mutual funds, stock brokers, AIF managers and merchant bankers."},
+    {"id": "ins", "label": "Registered with IRDAI", "tip": "Insurers and insurance intermediaries."},
+    {"id": "gift", "label": "IFSC unit (GIFT City)", "tip": "Banking units, finance companies, fund managers, market intermediaries and insurance offices licensed by IFSCA."},
+    {"id": "other", "label": "Others", "tip": "No licence of its own: a listed company, a fintech acting as lending service provider, a DSA or a recovery agent."},
 ]
 ALLF = [f["id"] for f in FAMILIES]
 LENDF = ["lender", "other"]
@@ -90,7 +89,7 @@ ATTRS = [
      "feeds": [{"sec": "irdai", "lens": "ENT-HEALTH"}, {"sec": "dpdp", "lens": "ENT-INS"}], "sectors": ["health"]},
     {"id": "gen", "fam": "ins", "group": "type", "label": "General insurer", "tip": "Motor, property, health and other non-life cover. Shows the IRDAI rules that bind every insurer; rules only for general insurance products are not on this site yet.", "layers": [],
      "feeds": [{"sec": "irdai", "lens": "ENT-LIFE", "and": "ENT-HEALTH"}, {"sec": "irdai", "lens": "ENT-HEALTH", "and": "ENT-LIFE"}, {"sec": "dpdp", "lens": "ENT-INS"}], "sectors": ["health"]},
-    {"id": "ica", "fam": "intm", "group": "type", "label": "Corporate agent", "tip": "A company registered with IRDAI to sell insurance for up to nine insurers in each line. Insurance brokers and web aggregators are not on this site yet.", "layers": [],
+    {"id": "ica", "fam": "ins", "group": "type", "label": "Corporate agent", "tip": "A company registered with IRDAI to sell insurance for up to nine insurers in each line. Insurance brokers and web aggregators are not on this site yet.", "layers": [],
      "feeds": [{"sec": "irdai", "lens": "ENT-CA"}, {"sec": "dpdp", "lens": "ENT-INS"}], "sectors": ["life", "health"]},
     {"id": "amc", "fam": "secm", "group": "type", "label": "Mutual fund / AMC", "tip": "Asset management company running a SEBI-registered mutual fund.", "layers": [],
      "feeds": [{"sec": "sebi", "lens": "ENT-AMC"}, {"sec": "dpdp", "lens": "ENT-SEC"}], "sectors": ["mf"]},
