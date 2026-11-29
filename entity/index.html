@@ -87,7 +87,8 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
 
 .whead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.whead #wizgo{font-size:14px;margin-left:auto}
 .wiz{margin:6px 0 30px}
-.wsteps{display:flex;margin:6px 0 22px;counter-reset:s}
+.wsteps{display:flex;margin:6px 0 22px;padding:0;counter-reset:s}
+.wiz .btn[disabled]{opacity:.45;cursor:not-allowed}
 .wsteps li{flex:1;list-style:none;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted);padding-bottom:12px;border-bottom:3px solid var(--line)}
 .wsteps li::before{counter-increment:s;content:counter(s);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--f-b);background:var(--surface-2);color:var(--muted);flex:none}
 .wsteps li.d{color:var(--ink-2);border-color:var(--ok)}.wsteps li.d::before{content:"✓";background:var(--ok);color:#fff}
@@ -107,7 +108,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
 .wsum .big{font:500 38px/1.1 var(--f-d);color:var(--accent-text);margin:10px 0 2px}
 .wsum .who{margin:8px 0 0;font-size:14px}
 .wsum .regs{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
-.wiz-on .eb,.wiz-on .presets{display:none}
+.wiz-on .eb,.wiz-on .presets,.wiz-on #wizgo{display:none}
 @media (max-width:800px){.wgrid{grid-template-columns:1fr}.wsum{position:static;order:-1}.wsteps li span{display:none}.wsteps li{justify-content:center}}
 </style>
 </head>
@@ -481,7 +482,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
       <div class="wgrid"><div>${body}${wstep < 3 ? `<div class="wnav"><button type="button" class="lnk" id="wback">${wstep ? "← Back" : "Skip to the full builder"}</button><button type="button" class="btn p" id="wnext"${wstep === 0 && !t ? " disabled" : ""}>Next: ${WSTEPS[wstep + 1].toLowerCase()}&nbsp;→</button></div>` : `<div class="wnav"><button type="button" class="lnk" id="wback">← Back</button></div>`}</div>
       <aside class="card wsum"><div class="kick">So far</div><p class="who">${who ? esc(who) : '<span class="tag">Nothing picked yet</span>'}</p>${c ? `<div class="big">${c.n}</div><div class="tag">rules apply so far, across ${Object.keys(c.by).length} ${Object.keys(c.by).length === 1 ? "regulator" : "regulators and laws"}</div><div class="regs">${Object.entries(c.by).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${esc(NM[k] || k)} ${n}`).join(" · ")}</div>` : ""}</aside></div>`;
   }
-  function wizOpen(){ draft = new Set(sel); wstep = 0; document.body.classList.add("wiz-on"); $("#wiz").hidden = false; renderWiz(); $("#wiz").scrollIntoView({ block: "start" }); }
+  function wizOpen(go){ draft = new Set(sel); wstep = 0; document.body.classList.add("wiz-on"); $("#wiz").hidden = false; renderWiz(); if (go === true) $("#wiz").scrollIntoView({ block: "start" }); }
   function wizClose(apply){ if (apply) { sel = new Set(draft); tidy(); open.clear(); panel = null; store.set("entity.wiz", "done"); } document.body.classList.remove("wiz-on"); $("#wiz").hidden = true; update(); }
   $("#wiz").addEventListener("click", e => {
     const o = e.target.closest("[data-w]");
@@ -496,7 +497,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     if (e.target.closest("#wback")) { if (wstep) { wstep--; renderWiz(); } else wizClose(false); return; }
     if (e.target.closest("#wdone")) { wizClose(true); return; }
   });
-  $("#wizgo").addEventListener("click", wizOpen);
+  $("#wizgo").addEventListener("click", () => wizOpen(true));
   readHash(); if (phone()) $("#bld").classList.add("fold");
   if (!sel.size && phone()) $("#bld").classList.remove("fold");
   update();
