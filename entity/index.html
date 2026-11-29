@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>What applies to my entity · Financial Regulation Hub</title>
+<title>My Regulatory Universe · Financial Regulation Hub</title>
 <meta name="description" content="Build your entity from its type, size, listings, licences, roles and activities, and see every RBI, SEBI, IRDAI, FEMA, DPDP, IBC, IFSC and stock exchange instrument that applies to it, and why, as a mind map or a list.">
 <!-- og:start -->
 <link rel="canonical" href="https://sayakchandra-lawyer.github.io/financial-regulation-hub/entity/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Financial Regulation Hub">
-<meta property="og:title" content="What applies to my entity">
+<meta property="og:title" content="My Regulatory Universe">
 <meta property="og:description" content="Build your entity from its type, size, listings, licences, roles and activities, and see every instrument that applies to it, across regulators, and why.">
 <meta property="og:url" content="https://sayakchandra-lawyer.github.io/financial-regulation-hub/entity/">
 <meta property="og:image" content="https://sayakchandra-lawyer.github.io/financial-regulation-hub/assets/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="What applies to my entity">
+<meta name="twitter:title" content="My Regulatory Universe">
 <meta name="twitter:description" content="Build your entity from its type, size, listings, licences, roles and activities, and see every instrument that applies to it, across regulators, and why.">
 <!-- og:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,6 +84,31 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
 .pill.t-cond,.pill.t-evt,.pill.t-via{border-style:dashed}
 .dl{padding:8px 20px 20px}.dl li{font-size:13.5px;margin:4px 0}.dl h4{margin:14px 0 4px;font-size:14px}
 @media (max-width:900px){.eb{grid-template-columns:1fr}.bld{position:static;max-height:none}.bld.fold{display:none}.ebar{display:flex}.lrow{grid-template-columns:1fr}.lrow .t{display:none}.hnote{display:none}.rhead{gap:14px}.stat b{font-size:22px}}
+
+.whead{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}.whead #wizgo{font-size:14px;margin-left:auto}
+.wiz{margin:6px 0 30px}
+.wsteps{display:flex;margin:6px 0 22px;counter-reset:s}
+.wsteps li{flex:1;list-style:none;display:flex;gap:10px;align-items:center;font-size:14px;color:var(--muted);padding-bottom:12px;border-bottom:3px solid var(--line)}
+.wsteps li::before{counter-increment:s;content:counter(s);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 13px var(--f-b);background:var(--surface-2);color:var(--muted);flex:none}
+.wsteps li.d{color:var(--ink-2);border-color:var(--ok)}.wsteps li.d::before{content:"✓";background:var(--ok);color:#fff}
+.wsteps li.on{color:var(--ink);font-weight:600;border-color:var(--accent)}.wsteps li.on::before{background:var(--accent);color:#fff}
+.wgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:24px;align-items:start}
+.wq{font:500 22px var(--f-d);margin:0 0 4px}
+.wqs{color:var(--muted);font-size:14px;margin:0 0 14px}
+.wq+.wqs{margin-top:0}
+.wopts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:24px}
+.wopt{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;cursor:pointer;font:inherit;color:var(--ink)}
+.wopt b{display:block;font-size:15px;font-weight:600}.wopt span{display:block;font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.4}
+.wopt:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--line))}
+.wopt[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:color-mix(in srgb,var(--accent-soft) 45%,var(--surface))}
+.wnav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
+.wsum{position:sticky;top:calc(var(--toph,66px) + 16px);padding:16px 18px}
+.wsum .kick{font:600 12px var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text)}
+.wsum .big{font:500 38px/1.1 var(--f-d);color:var(--accent-text);margin:10px 0 2px}
+.wsum .who{margin:8px 0 0;font-size:14px}
+.wsum .regs{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
+.wiz-on .eb,.wiz-on .presets{display:none}
+@media (max-width:800px){.wgrid{grid-template-columns:1fr}.wsum{position:static;order:-1}.wsteps li span{display:none}.wsteps li{justify-content:center}}
 </style>
 </head>
 <body>
@@ -91,10 +116,11 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
 <main class="wrap">
   <section class="hero">
     <div class="eyebrow">All regulators</div>
-    <h1>What applies to my entity</h1>
+    <div class="whead"><h1>My Regulatory Universe</h1><button type="button" class="lnk" id="wizgo">Guided setup in 4 steps&nbsp;→</button></div>
     <p>Pick what your company is, what it holds and what it does. See every Act, rule and direction that binds it, across regulators, and why.</p>
     <div class="presets" id="presets"></div>
   </section>
+  <section class="wiz" id="wiz" hidden aria-label="Guided setup"></section>
   <div class="eb">
     <aside class="card bld" id="bld" aria-label="Build your entity"></aside>
     <section class="card res" aria-label="What applies">
@@ -110,7 +136,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
 <script>
 (async function(){
   const hub = await getJSON("../hub.json");
-  renderChrome(hub, { root: "../", active: "entity", sub: "What applies to my entity", crumb: `<a href="../">Home</a> / <b>My entity</b>` });
+  renderChrome(hub, { root: "../", active: "entity", sub: "What applies to your entity", crumb: `<a href="../">Home</a> / <b>My Regulatory Universe</b>` });
   const D = await getJSON("data/entity.json");
   $("#asof").textContent = D.meta.as_of ? `Registers as on ${fmtDate(D.meta.as_of)}` : "";
   const A = new Map(D.attrs.map(a => [a.id, a]));
@@ -429,10 +455,54 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     if (view === "map" && sel.size) { drawMap(R, B); if (!!panel !== !!lastPanel) T.fit(); }
     lastPanel = panel;
   }
+
+  /* ---------- guided setup: four steps, then the full builder and results ---------- */
+  const WSTEPS = ["Entity type", "Size, layer and listing", "Licences and activities", "Your rules"];
+  let wstep = 0, draft = new Set();
+  const WANT_START = location.hash === "#start";
+  const wcount = set => { if (!set.size) return null; const R = computeFor(set), d = R.items.filter(i => i.sec !== "lender"); const by = {}; d.forEach(i => by[i.home] = (by[i.home] || 0) + 1); return { n: d.length, by }; };
+  const wopt = (a, multi) => `<button type="button" class="wopt" data-w="${a.id}" aria-pressed="${draft.has(a.id)}"${multi ? "" : ' role="radio"'}><b>${esc(a.label)}</b>${a.tip ? `<span>${esc(short(a.tip, 110))}</span>` : ""}</button>`;
+  const grp = id => D.attrs.filter(a => a.group === id);
+  function wtype(){ return [...draft].map(x => A.get(x)).find(a => a.group === "type"); }
+  function renderWiz(){
+    const t = wtype(), c = wcount(draft);
+    let body = "";
+    if (wstep === 0) body = `<p class="wq">What kind of entity is it?</p><p class="wqs">${esc(TIPDEF.type)}</p><div class="wopts">${grp("type").map(a => wopt(a)).join("")}</div>`;
+    if (wstep === 1) body = (t && t.layers.length ? `<p class="wq">Which RBI layer is it in?</p><p class="wqs">Under Scale Based Regulation. ${esc(TIPDEF.layer)}</p><div class="wopts">${grp("layer").filter(a => t.layers.includes(a.id)).map(a => wopt(Object.assign({}, a, { label: a.short || a.label }))).join("")}</div>` : "")
+      + `<p class="wq">Is anything listed on a stock exchange?</p><p class="wqs">Pick all that apply, or none.</p><div class="wopts">${grp("listed").map(a => wopt(a, true)).join("")}</div>`;
+    if (wstep === 2) body = `<p class="wq">Which licences does it hold?</p><p class="wqs">Pick all that apply, or none.</p><div class="wopts">${grp("lic").map(a => wopt(a, true)).join("")}</div>
+      <p class="wq">What does it do?</p><p class="wqs">Activities that bring in rules of their own.</p><div class="wopts">${grp("act").map(a => wopt(a, true)).join("")}</div>
+      <p class="wq">Does it act for other lenders?</p><p class="wqs">${esc((D.groups.find(g => g.id === "role") || {}).help || "")}</p><div class="wopts">${grp("role").map(a => wopt(a, true)).join("")}</div>`;
+    if (wstep === 3) body = `<p class="wq">${c ? `${c.n} rules apply to this entity` : "Pick an entity type first"}</p><p class="wqs">See them as a mind map, a list or a deadline calendar, each with the reason it applies. You can change any answer in the full builder, save the entity in this browser, or download a checklist.</p>
+      <div class="wnav" style="justify-content:flex-start"><button type="button" class="btn p" id="wdone"${c ? "" : " disabled"}>See your rules&nbsp;→</button></div>`;
+    const who = [...draft].map(x => A.get(x)).sort((a, b) => D.groups.findIndex(g => g.id === a.group) - D.groups.findIndex(g => g.id === b.group)).map(a => a.short || a.label).join(" · ");
+    const NM = Object.fromEntries(hub.sections.map(x => [x.id, x.short]));
+    $("#wiz").innerHTML = `<ol class="wsteps">${WSTEPS.map((x, i) => `<li class="${i < wstep ? "d" : i === wstep ? "on" : ""}"><span>${x}</span></li>`).join("")}</ol>
+      <div class="wgrid"><div>${body}${wstep < 3 ? `<div class="wnav"><button type="button" class="lnk" id="wback">${wstep ? "← Back" : "Skip to the full builder"}</button><button type="button" class="btn p" id="wnext"${wstep === 0 && !t ? " disabled" : ""}>Next: ${WSTEPS[wstep + 1].toLowerCase()}&nbsp;→</button></div>` : `<div class="wnav"><button type="button" class="lnk" id="wback">← Back</button></div>`}</div>
+      <aside class="card wsum"><div class="kick">So far</div><p class="who">${who ? esc(who) : '<span class="tag">Nothing picked yet</span>'}</p>${c ? `<div class="big">${c.n}</div><div class="tag">rules apply so far, across ${Object.keys(c.by).length} ${Object.keys(c.by).length === 1 ? "regulator" : "regulators and laws"}</div><div class="regs">${Object.entries(c.by).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${esc(NM[k] || k)} ${n}`).join(" · ")}</div>` : ""}</aside></div>`;
+  }
+  function wizOpen(){ draft = new Set(sel); wstep = 0; document.body.classList.add("wiz-on"); $("#wiz").hidden = false; renderWiz(); $("#wiz").scrollIntoView({ block: "start" }); }
+  function wizClose(apply){ if (apply) { sel = new Set(draft); tidy(); open.clear(); panel = null; store.set("entity.wiz", "done"); } document.body.classList.remove("wiz-on"); $("#wiz").hidden = true; update(); }
+  $("#wiz").addEventListener("click", e => {
+    const o = e.target.closest("[data-w]");
+    if (o) {
+      const a = A.get(o.dataset.w), g = D.groups.find(x => x.id === a.group);
+      if (draft.has(a.id) && !g.single) draft.delete(a.id);
+      else { if (g.single) [...draft].filter(x => A.get(x).group === g.id).forEach(x => draft.delete(x)); draft.add(a.id); }
+      if (a.group === "type") { [...draft].filter(x => A.get(x).group === "layer").forEach(x => draft.delete(x)); if (a.layers.length) draft.add(a.layers[0]); }
+      renderWiz(); return;
+    }
+    if (e.target.closest("#wnext")) { wstep = Math.min(3, wstep + 1); renderWiz(); $("#wiz").scrollIntoView({ block: "start" }); return; }
+    if (e.target.closest("#wback")) { if (wstep) { wstep--; renderWiz(); } else wizClose(false); return; }
+    if (e.target.closest("#wdone")) { wizClose(true); return; }
+  });
+  $("#wizgo").addEventListener("click", wizOpen);
   readHash(); if (phone()) $("#bld").classList.add("fold");
   if (!sel.size && phone()) $("#bld").classList.remove("fold");
   update();
-  addEventListener("hashchange", () => { panel = null; readHash(); update(); });
+  /* first visit with nothing picked, or a link to #start: open the guided setup */
+  if (WANT_START || (!sel.size && !Profiles.all().length && store.get("entity.wiz", "") !== "done")) wizOpen();
+  addEventListener("hashchange", () => { if (location.hash === "#start") { wizOpen(); return; } panel = null; readHash(); update(); });
   addEventListener("resize", () => { if (view === "map" && T) T.fit(); });
 
   /* Counsel's Clerk, answering from the RBI texts (loaded after the page is ready) */

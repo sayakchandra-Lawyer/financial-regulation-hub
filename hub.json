@@ -1181,7 +1181,7 @@
   {
    "id": "jud",
    "short": "Judgments",
-   "name": "Key Judgments",
+   "name": "Financial Law Reporter",
    "full": "Supreme Court, High Court and NCLAT rulings, Insurance Ombudsman awards and earlier landmark cases",
    "status": "live",
    "desc": "Rulings on lending, insolvency, security, arbitration, housing finance, mutual funds, broking and insurance: the facts, what was held, what it means and the rules it touches.",
@@ -1203,8 +1203,8 @@
   },
   {
    "id": "entity",
-   "short": "My entity",
-   "name": "What applies to my entity",
+   "short": "My Regulatory Universe",
+   "name": "My Regulatory Universe: what applies to your entity",
    "href": "entity/"
   },
   {
@@ -1215,9 +1215,15 @@
   },
   {
    "id": "calendar",
-   "short": "Coming into force",
-   "name": "Coming into force: effective dates and comment deadlines",
+   "short": "Regulatory Clock",
+   "name": "Regulatory Clock: effective dates and comment deadlines",
    "href": "calendar/"
+  },
+  {
+   "id": "diff",
+   "short": "Regulatory Diff",
+   "name": "Regulatory Diff: compare versions of the rules",
+   "href": "diff/"
   },
   {
    "id": "dashboard",
