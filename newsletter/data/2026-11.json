@@ -2,11 +2,11 @@
  "id": "2026-11",
  "issue": "November 2026",
  "number": 1,
- "period": "1 to 27 November 2026",
- "period_end": "2026-11-27",
- "published": "2026-11-28",
+ "period": "1 to 29 November 2026",
+ "period_end": "2026-11-29",
+ "published": "2026-11-29",
  "headline": "Securitisation goes demat-only from April, SEBI moves KYC data to the KRAs by 24 December, and IRDAI is targeting health claim rejections",
- "tracked": 68,
+ "tracked": 70,
  "regulators": [
   [
    "SEBI",
@@ -14,7 +14,7 @@
   ],
   [
    "RBI",
-   13
+   15
   ],
   [
    "IFSCA",
@@ -212,6 +212,25 @@
    "step": "Screen pledged collateral and client positions against the revised list.",
    "date": "30 Nov 2026",
    "url": "https://nsearchives.nseindia.in/content/circulars/SURV77601.zip"
+  },
+  {
+   "id": "rbi-crr-floor",
+   "reg": "RBI",
+   "sectors": [
+    "nbfc",
+    "hfc"
+   ],
+   "theme": "Capital & liquidity",
+   "impact": "Low",
+   "issued": "27 Nov",
+   "title": "Banks' daily CRR floor cut from 99% to 90%",
+   "what": "Scheduled banks need to keep at least 90% of the required cash reserve on any day, down from 99%, from the fortnight beginning 1 December 2026.",
+   "why": "Banks get more room to manage day-to-day liquidity. This may ease short-term money-market conditions in which NBFCs and HFCs borrow.",
+   "applies": "All scheduled banks. No direct obligation on NBFCs or HFCs.",
+   "points": [],
+   "step": "No action needed. Note it when planning short-term bank borrowing.",
+   "date": "1 Dec 2026",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13759&Mode=0"
   },
   {
    "id": "rbi-pen-nbfc",
@@ -650,6 +669,27 @@
    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13760&Mode=0"
   },
   {
+   "id": "rbi-mule-sop",
+   "reg": "RBI",
+   "sectors": [
+    "dig"
+   ],
+   "theme": "Customer conduct",
+   "impact": "Medium",
+   "issued": "27 Nov",
+   "title": "Money mule accounts: banks get a debit-hold SOP",
+   "what": "Final KYC amendments set a uniform, time-bound procedure for banks to put temporary debit holds on amounts or accounts suspected of money mule activity or cyber fraud, and to lift them in coordination with law enforcement agencies.",
+   "why": "Payments, collections and disbursal flows that route money through bank accounts may see more holds on suspect accounts. Genuine customers are meant to be protected from inconvenience.",
+   "applies": "Commercial banks, small finance banks, payments banks, local area banks, regional rural banks and urban co-operative banks. There is no NBFC or HFC version.",
+   "points": [
+    "Six sets of amendment Directions issued on 27 November 2026, after a draft in September.",
+    "In force from 1 July 2027, or earlier if a bank chooses to start sooner."
+   ],
+   "step": "Ask partner banks how debit holds will be handled for accounts used in disbursal and collection flows.",
+   "date": "1 Jul 2027",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64062"
+  },
+  {
    "id": "rbi-pso-cyber",
    "reg": "RBI",
    "sectors": [
@@ -725,6 +765,24 @@
    "step": "Test beneficiary limits and fraud-reporting timelines.",
    "date": "Now",
    "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=63973"
+  },
+  {
+   "id": "ifsca-pid",
+   "reg": "IFSCA",
+   "sectors": [
+    "brk"
+   ],
+   "theme": "Governance",
+   "impact": "Low",
+   "issued": "27 Nov",
+   "title": "IFSC market infrastructure: issues public interest directors must discuss",
+   "what": "IFSCA listed the issues that public interest directors of IFSC stock exchanges, clearing corporations and depositories must cover at their separate six-monthly meetings.",
+   "why": "Governance step for IFSC market infrastructure. No obligation on brokers or other intermediaries.",
+   "applies": "Stock exchanges, clearing corporations and depositories in the IFSC.",
+   "points": [],
+   "step": "",
+   "date": "Now",
+   "url": "https://ifsca.gov.in/Legal/Index?MId=5Wq%20cbnMLQo="
   },
   {
    "id": "sebi-impersonation",
@@ -847,6 +905,24 @@
    "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13750&Mode=0"
   },
   {
+   "id": "ibbi-chair",
+   "reg": "IBBI",
+   "sectors": [
+    "all"
+   ],
+   "theme": "Governance",
+   "impact": "Low",
+   "issued": "26 Nov",
+   "title": "New Chairperson takes charge at IBBI",
+   "what": "A new Chairperson took charge of the Insolvency and Bankruptcy Board of India on 26 November 2026. A new ex-officio member was notified on 4 November.",
+   "why": "For information. Policy priorities under the Code may be restated by the new leadership.",
+   "applies": "All stakeholders under the Insolvency and Bankruptcy Code.",
+   "points": [],
+   "step": "",
+   "date": "Now",
+   "url": "https://ibbi.gov.in/uploads/press/d3f7cef19fdf7a535e288aa41a0ba39a.pdf"
+  },
+  {
    "id": "mca-csr-draft",
    "reg": "MCA",
    "sectors": [
@@ -905,6 +981,13 @@
    "sector": "brk",
    "text": "Commodity derivatives margin framework",
    "item": "sebi-commodity-margin"
+  },
+  {
+   "iso": "2026-12-01",
+   "date": "1 Dec",
+   "sector": "nbfc",
+   "text": "Banks' daily CRR floor falls to 90%",
+   "item": "rbi-crr-floor"
   },
   {
    "iso": "2026-12-03",
@@ -968,6 +1051,13 @@
    "sector": "brk",
    "text": "FPIs in commodity derivatives",
    "item": "sebi-fpi-commodity"
+  },
+  {
+   "iso": "2027-07-01",
+   "date": "1 Jul 2027",
+   "sector": "dig",
+   "text": "Banks' money mule debit-hold SOP in force",
+   "item": "rbi-mule-sop"
   }
  ],
  "judgments": [
