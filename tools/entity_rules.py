@@ -254,6 +254,10 @@ ATTRS = [
               {"sec": "dpdp", "id": "T-CONSENT", "scope": "Consent for using customer data in marketing"},
               {"sec": "rbi", "id": "MD-RBC", "scope": "If you market for an NBFC: Chapter IIIA conduct rules for DSAs, DMAs and sub-agents, from 1 January 2027"}]},
 
+    {"id": "nps", "fams": ["lender"], "group": "act", "label": "Distributes NPS as a Point of Presence", "rbi_only": True,
+     "tip": "Needs PFRDA registration as a Point of Presence; not open to Base Layer NBFCs. PFRDA's own rules are listed on the Advertising, marketing and selling page (Research tools).",
+     "adds": [{"sec": "rbi", "id": "MD-FINSVC", "paras": [53, 57], "scope": "Paras 53-57, NBFCs as NPS Points of Presence"}]},
+
     # activities for the other families ("types" narrows a choice to some entity types)
     {"id": "fdi", "fams": ["lender", "secm", "ins", "fin", "other"], "group": "act", "label": "Has foreign shareholders (FDI)",
      "tip": "Foreign investment in its shares: sectoral caps and conditions, pricing and reporting.",

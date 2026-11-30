@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Advertising, marketing and selling · Financial Regulation Hub</title>
-<meta name="description" content="Rules on advertising, influencers, social media, telemarketing, dark patterns and mis-selling for Indian financial institutions, across RBI, SEBI, IRDAI, IFSCA, the exchanges, consumer law and ASCI, each linked to the official text.">
+<meta name="description" content="Rules on advertising, influencers, social media, telemarketing, dark patterns and mis-selling for Indian financial institutions, across RBI, SEBI, IRDAI, PFRDA, IFSCA, the exchanges, consumer law and ASCI, each linked to the official text.">
 <link rel="canonical" href="https://sayakchandra-lawyer.github.io/financial-regulation-hub/topics/advertising/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
@@ -40,7 +40,7 @@
   <div class="pg" style="max-width:920px;margin:0 auto;padding:30px 0 60px">
     <div class="eyebrow">Topic · across regulators</div>
     <h1 style="font-size:clamp(28px,4vw,40px);margin-top:8px" id="main">Advertising, marketing and selling</h1>
-    <p style="color:var(--ink-2);max-width:760px">What a bank, NBFC, HFC, broker, fund house or insurer may say in an advertisement, how it may use influencers, social media, calls and messages, and how it must sell. The rules come from each financial regulator, consumer protection law, telecom rules and the advertising industry's own code. Pick a question to narrow the list. Each item links to the official text, which governs.</p>
+    <p style="color:var(--ink-2);max-width:760px">What a bank, NBFC, HFC, broker, fund house, insurer or NPS distributor may say in an advertisement, how it may use influencers, social media, calls and messages, and how it must sell. The rules come from each financial regulator, consumer protection law, telecom rules and the advertising industry's own code. Pick a question to narrow the list. Each item links to the official text, which governs.</p>
     <div class="tbar" id="tags" role="group" aria-label="Filter by question"></div>
     <div class="trow">
       <label class="sr" for="tq">Filter the list</label><input id="tq" type="search" placeholder="Filter, e.g. consent, DSA, SEBI registration" autocomplete="off">
@@ -72,7 +72,7 @@
       <h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
       <div class="ta"><b>Applies to:</b> ${esc(it.applies)}</div>
       <ul>${it.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
-      <div class="tl"><a href="${esc(it.url)}" target="_blank" rel="noopener">Official text ↗</a>${it.home ? `<a href="../../${esc(it.home)}">Full entry on this site</a>` : ""}<span class="tag">${it.tags.map(t => esc(tags[t])).join(" · ")}</span></div></article>`;
+      <div class="tl"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.link_label || "Official text")} ↗</a>${it.home ? `<a href="../../${esc(it.home)}">Full entry on this site</a>` : ""}<span class="tag">${it.tags.map(t => esc(tags[t])).join(" · ")}</span></div></article>`;
   };
   const draw = () => {
     document.querySelectorAll(".tchip").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === st.tag ? "true" : "false"));
