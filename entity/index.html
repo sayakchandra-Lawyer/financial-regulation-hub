@@ -162,13 +162,15 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   const phone = () => matchMedia("(max-width:900px)").matches;
 
   /* ---------- state: selection in the hash (#e=icc,ml,debt), view in local storage ---------- */
-  let sel = new Set(), view = store.get("entity.view", "") || (phone() ? "list" : "map"), open = new Set(), panel = null, seen = new Set(), T = null;
+  let onlySec = "", sel = new Set(), view = store.get("entity.view", "") || (phone() ? "list" : "map"), open = new Set(), panel = null, seen = new Set(), T = null;
   function readHash(){
     const m = /(?:^|&)e=([\w,-]*)/.exec(location.hash.slice(1));
     sel = new Set((m ? m[1].split(",") : []).filter(x => A.has(x)));
+    const ms = /(?:^|&)s=([\w-]+)/.exec(location.hash.slice(1)); onlySec = ms ? ms[1] : "";
+    if (onlySec) view = "list";
     tidy();
   }
-  function writeHash(){ const h = sel.size ? "#e=" + [...sel].join(",") : " "; history.replaceState(null, "", h === " " ? location.pathname + location.search : h); }
+  function writeHash(){ const h = sel.size ? "#e=" + [...sel].join(",") + (onlySec ? "&s=" + onlySec : "") : " "; history.replaceState(null, "", h === " " ? location.pathname + location.search : h); }
   const typeOf = () => [...sel].map(x => A.get(x)).find(a => a.group === "type");
   function tidy(){
     const t = typeOf();
@@ -296,7 +298,8 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
       <div class="seg" role="group" aria-label="View">${[["map", "Mind map"], ["list", "List"], ["dl", "Deadlines"]].map(([k, l]) => `<button type="button" data-v="${k}" aria-pressed="${view === k}">${l}</button>`).join("")}</div>`;
     $("#ebar").innerHTML = `<b style="font-size:13px">Your entity</b>${sel.size ? [...sel].map(x => `<span class="chip on">${esc(A.get(x).short || A.get(x).label)}</span>`).join("") : '<span class="tag">nothing picked yet</span>'}<button type="button" class="lnk" id="editent" style="font-size:13px;margin-left:auto">Edit entity</button>`;
   }
-  $("#rhead").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { view = b.dataset.v; store.set("entity.view", view); panel = null; update(); } });
+  document.addEventListener("click", e => { if (e.target.closest("#allsec")) { onlySec = ""; update(); } });
+  $("#rhead").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { onlySec = ""; view = b.dataset.v; store.set("entity.view", view); panel = null; update(); } });
 
   /* ---------- list and deadlines ---------- */
   function renderList(R, B){
@@ -306,6 +309,8 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
       : `<div class="lrow lhead"><div>${b.id === "rulings" ? "Ruling" : "Instrument"}</div><div>${b.id === "rulings" ? "Court and date" : "Applies because"}</div><div class="t">${b.id === "rulings" ? "Topic" : "Subject"}</div></div>` + b.themes.flatMap(t => t.items.map(i => i.ruling
         ? `<div class="lrow"><div><a href="${hrefOf(i)}">${esc(i.name)}</a></div><div class="bec">${esc(i.ruling.court)} · ${fmtDate(i.ruling.date)}</div><div class="t">${esc(i.ruling.topic)}</div></div>`
         : `<div class="lrow"><div><a href="${hrefOf(i)}">${esc(i.name)}</a> ${tierPill(i)}${i.cond.length ? `<span class="sc">Only if you: ${esc(i.cond.join(" or "))}</span>` : ""}${i.scope.length ? `<span class="sc">Applies in part: ${esc(i.scope.join("; "))}</span>` : ""}${i.focus.length ? `<span class="sc">For your activity: ${esc(i.focus.join("; "))}</span>` : ""}</div><div class="bec">${i.via ? "Binds your lender; reaches you by contract" : esc(whyText(i))}${i.also.length ? ` · also in ${esc(i.also.join(", "))}` : ""}</div><div class="t">${esc(t.name)}</div></div>`)).join("")}</div>`;
+    const one = onlySec && B.find(b => b.id === onlySec);
+    if (one) return `<div class="list"><p class="tag" style="margin-top:14px">Showing ${esc(one.name)} only. <button type="button" class="lnk" id="allsec">Show every regulator</button></p>${sec(one)}</div>`;
     return `<div class="list">${B.map(sec).join("")}${hiddenNote(R, B, true)}</div>`;
   }
   function renderDeadlines(R){

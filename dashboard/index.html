@@ -83,28 +83,113 @@ a.kpi:hover{border-color:var(--accent)}
 .empty{padding:12px 16px;color:var(--ink-2);font-size:13.5px;margin:0}
 .pan .empty{padding:4px 0}
 #dmsg{width:100%}
+.sk{background:linear-gradient(90deg,var(--surface-2) 25%,var(--line) 50%,var(--surface-2) 75%);background-size:200% 100%;animation:skp 1.3s ease-in-out infinite;border-radius:8px;min-height:110px;border:0}
+.heads .sk{min-height:190px}
+@keyframes skp{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}}
+.fresh{font-size:12.5px;color:var(--muted);margin:4px 0 0;display:flex;gap:6px 14px;flex-wrap:wrap}
+.fresh .warn{color:var(--accent-text)}
+.hc .p-enf{background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent-text)}
+
+
+:root{--crit:#B93832;--rev:#A36B1E;--info:#236D87;--okc:#337456;--ref:#7C8796}
+:root[data-theme=dark]{--crit:#E0726B;--rev:#D9A35A;--info:#6FB3CC;--okc:#7FC0A0;--ref:#9AA5B4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--crit:#E0726B;--rev:#D9A35A;--info:#6FB3CC;--okc:#7FC0A0;--ref:#9AA5B4}}
+.x{max-width:1320px}
+.xh{display:grid;grid-template-columns:1fr auto;gap:10px 24px;align-items:end;padding:26px 0 10px;border-bottom:1px solid var(--line)}
+.xh .eb{font:600 11.5px/1 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--accent-text)}
+.xh .ent{display:flex;align-items:center;gap:8px;margin-top:8px;min-width:0}
+.xh select{font:600 26px/1.2 var(--f-b);color:var(--ink);background:none;border:0;padding:0 26px 0 0;appearance:none;max-width:100%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 12px) 55%,calc(100% - 6px) 55%;background-size:6px 6px;background-repeat:no-repeat}
+.xh .meta{font-size:12.5px;color:var(--muted);margin-top:6px;display:flex;gap:4px 14px;flex-wrap:wrap}
+.xh .meta b{font-weight:500;color:var(--ink-2)}
+.xh .acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.wb{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:16px 0 0;padding:12px 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:14px}
+.wb .d{font:500 11.5px var(--f-m);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.wb button{margin-left:auto}
+.g1{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:16px}
+.cd{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px;min-width:0}
+.cd h2{font:600 18px/1.3 var(--f-b);letter-spacing:0;margin:0 0 2px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.cd h2 .lnk{font:500 13px var(--f-b)}
+.lab{font:600 11px/1 var(--f-b);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);display:flex;gap:10px;align-items:center}
+.brief h1{font:500 clamp(24px,3vw,33px)/1.2 var(--f-d);margin:10px 0 6px}
+.brief .lede{color:var(--ink-2);font-size:15px;margin:0 0 14px;max-width:68ch}
+.bi{display:grid;grid-template-columns:34px 1fr;gap:4px 12px;padding:12px 0;border-top:1px solid var(--line)}
+.bi .no{font:500 13px var(--f-m);color:var(--muted);padding-top:2px}
+.bi b{font:600 15.5px/1.4 var(--f-b)}.bi b a{color:var(--ink)}.bi b a:hover{color:var(--accent-text)}
+.bi p{margin:2px 0 0;font-size:14px;color:var(--ink-2);line-height:1.5}
+.bi .mt{font-size:12px;color:var(--muted);display:flex;gap:4px 10px;flex-wrap:wrap;margin-top:4px;align-items:center}
+.sig{display:inline-flex;align-items:center;gap:6px;font:600 11px/1 var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:var(--s)}
+.sig::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--s)}
+.s-hi{--s:var(--crit)}.s-md{--s:var(--rev)}.s-lo{--s:var(--info)}.s-pr{--s:var(--ref)}.s-ok{--s:var(--okc)}
+.rg{font:600 11px/1 var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.clk .ci{display:grid;grid-template-columns:62px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);align-items:start}
+.clk .ci:first-of-type{border-top:0}
+.clk .n{font:600 30px/1 var(--f-b);color:var(--s,var(--ink));text-align:right}.clk .n small{display:block;font:500 11px var(--f-b);color:var(--muted);margin-top:4px}
+.clk a{font:500 14px/1.4 var(--f-b);color:var(--ink)}.clk a:hover{color:var(--accent-text)}
+.clk .w{font-size:12px;color:var(--muted);margin-top:2px}
+.clk .ft{display:flex;gap:14px;margin-top:10px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;flex-wrap:wrap}
+.k4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:16px}
+.k{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;text-align:left;font:inherit;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px;transition:border-color .15s}
+.k:hover,.k[aria-pressed=true]{border-color:var(--accent)}
+.k b{font:600 38px/1.05 var(--f-b);letter-spacing:-.02em}
+.k span{font-size:13.5px;font-weight:500}.k small{font-size:12px;color:var(--muted)}
+.g2{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:28px}
+.sh2{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:0 0 10px}
+.sh2 h2{font:600 19px var(--f-b);letter-spacing:0}.sh2 .lnk{white-space:nowrap}
+.pf{display:flex;flex-direction:column;gap:12px}
+.pc{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--s);border-radius:10px;padding:16px 20px}
+.pc .ptop{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.pc .ptop .dt{margin-left:auto;font-family:var(--f-m)}
+.pc h3{font:600 16.5px/1.4 var(--f-b);letter-spacing:0;margin:8px 0 8px}.pc h3 a{color:var(--ink)}.pc h3 a:hover{color:var(--accent-text)}
+.pc dl{display:grid;grid-template-columns:130px 1fr;gap:6px 14px;margin:0;font-size:14px;line-height:1.5}
+.pc dt{font:600 11px/1.9 var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pc dd{margin:0;color:var(--ink-2)}
+.pc .bt{display:flex;gap:6px 16px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;align-items:center}
+.pc .bt .src{margin-left:auto}
+.rad{width:100%;border-collapse:collapse;font-size:14px}
+.rad th{font:600 11px var(--f-b);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-align:right;padding:6px 4px;border-bottom:1px solid var(--line)}
+.rad th:first-child,.rad td:first-child{text-align:left}
+.rad td{padding:9px 4px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+.rad td button{font:600 14px var(--f-b);background:none;border:0;color:var(--ink);cursor:pointer;padding:2px 6px;border-radius:6px}
+.rad td button:hover{background:var(--surface-2);color:var(--accent-text)}
+.rad td button[disabled]{color:var(--muted);cursor:default;font-weight:400}
+.rad .hi{color:var(--crit)}
+.side2{display:flex;flex-direction:column;gap:16px}
+.jr{padding:10px 0;border-top:1px solid var(--line);font-size:14px}.jr:first-of-type{border-top:0}
+.jr a{color:var(--ink);font-weight:500}.jr small{display:block;font-size:12px;color:var(--muted)}
+.ref{margin-top:36px;padding-top:18px;border-top:1px solid var(--line)}
+.ref .lab{margin-bottom:10px}
+.rt{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.rt a{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:500;font-size:14px}
+.rt a b{font:600 20px var(--f-b)}.rt a small{display:block;font-size:12px;color:var(--muted);font-weight:400}
+.rt a:hover{border-color:var(--accent)}
+.fbn{font-size:13px;color:var(--muted);margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+@media (max-width:1000px){.g1,.g2{grid-template-columns:1fr}.k4{grid-template-columns:repeat(2,1fr)}.xh{grid-template-columns:1fr}.xh .acts{justify-content:flex-start}}
+@media (max-width:560px){.pc dl{grid-template-columns:1fr}.pc dt{line-height:1.2}.k b{font-size:30px}.xh select{font-size:21px}.cd{padding:16px}.wb button{margin-left:0}}
+
+.x .dsrch{margin:12px 0 4px}
+.wtch .jr .st{font:600 11px var(--f-b);letter-spacing:.06em;text-transform:uppercase;color:var(--rev);margin-right:6px}
+.pf .more{display:block;width:100%;text-align:center;padding:10px;font:600 13.5px var(--f-b);color:var(--accent-text);background:none;border:1px dashed var(--line);border-radius:10px;cursor:pointer}
+.xh .acts .btn{min-height:40px}
+.demo{margin:16px 0 0}
 </style></head>
 <body>
 <header id="top"></header>
-<main class="wrap">
+<main class="wrap x">
   <div id="demo"></div>
-  <section class="dh">
-    <div class="who"><div class="eyebrow">My dashboard</div>
-      <h1 id="eh"></h1>
-      <div class="attrs" id="attrs"></div></div>
-    <div class="dact"><a class="btn p sm" id="mapbtn" href="../entity/">Mind map</a><a class="btn g sm" id="editbtn" href="../entity/">Edit entity</a><a class="btn g sm" href="../entity/#start">+ Add entity</a></div>
-  </section>
-  <div class="dsrch"><form id="dform" role="search"><span id="sic"></span><label class="sr" for="dq">Search</label><input id="dq" type="search" autocomplete="off" placeholder="Search rules and changes for this entity"></form>
-    <div class="seg" role="group" aria-label="Search in"><button type="button" aria-pressed="true" data-sc="e">This entity</button><button type="button" aria-pressed="false" data-sc="a">Everything</button></div></div>
-  <div id="sres"></div>
-  <div class="kpis" id="kpis"></div>
-  <div class="sh"><h2>Headline changes for you</h2><span class="tag">Most important first</span></div>
-  <div class="heads" id="heads"></div>
-  <div class="sh"><h2>Recent updates and judgments</h2></div>
-  <div class="two"><section class="card feed" id="feed" aria-label="Recent updates and judgments"></section>
-    <div class="side"><section class="card pan" id="clock"></section><section class="card pan" id="juds"></section><section class="card pan" id="watch"></section></div></div>
-  <div class="sh"><h2 id="tilesh">Your rules by regulator</h2><a class="lnk" id="fullist" href="../entity/">Full list with reasons&nbsp;→</a></div>
-  <div class="tiles" id="tiles"></div>
+  <section class="xh"><div style="min-width:0"><div class="eb">Your regulatory intelligence</div><div class="ent" id="ent"></div><div class="meta" id="meta"></div></div>
+    <div class="acts"><a class="btn g sm" id="mapbtn" href="../entity/">Mind map</a><a class="btn g sm" id="editbtn" href="../entity/">Edit entity</a><a class="btn g sm" href="../entity/#start">+ Add entity</a></div></section>
+  <div id="wb"></div>
+  <div class="g1"><section class="cd brief" id="brief" aria-busy="true"><div class="sk" style="min-height:300px"></div></section><section class="cd clk" id="clock"><div class="sk" style="min-height:300px"></div></section></div>
+  <div class="k4" id="kpis"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div>
+  <div class="g2"><section aria-labelledby="pfh"><div class="sh2"><h2 id="pfh">Priority developments</h2><a class="lnk" href="../latest/">All latest changes&nbsp;→</a></div><p class="fbn" id="fbn"></p><div class="pf" id="pf"></div></section>
+    <div class="side2"><section class="cd"><h2>Regulatory radar <span class="lab">Last 30 days</span></h2><table class="rad" id="radar"></table></section>
+      <section class="cd" id="juds"></section><section class="cd wtch" id="watch"></section></div></div>
+  <section class="ref" id="refs"><div class="lab">Reference · the rules that apply to this entity</div>
+    <div class="dsrch"><form id="dform" role="search"><span id="sic"></span><label class="sr" for="dq">Search</label><input id="dq" type="search" autocomplete="off" placeholder="Search rules and changes for this entity"></form>
+      <div class="seg" role="group" aria-label="Search in"><button type="button" aria-pressed="true" data-sc="e">This entity</button><button type="button" aria-pressed="false" data-sc="a">Everything</button></div></div>
+    <div id="sres"></div>
+    <div class="rt" id="tiles" style="margin-top:12px"></div><p class="fbn" style="margin-top:10px"><a class="lnk" id="fullist" href="../entity/">Full list with the reason each rule applies&nbsp;→</a></p></section>
   <div class="dtools" id="dtools"></div>
 </main>
 <footer id="foot"></footer>
@@ -116,88 +201,110 @@ a.kpi:hover{border-color:var(--accent)}
   renderChrome(hub, { root: "../", active: "dashboard", sub: "My dashboard", crumb: `<a href="../">Home</a> / <b>My dashboard</b>` });
   const D = await getJSON("../entity/data/entity.json"), compute = entityEngine(D), A = new Map(D.attrs.map(a => [a.id, a]));
   const live = hub.sections.filter(s => s.status === "live"), SECH = Object.fromEntries(live.map(s => [s.id, s]));
-  const NAME = k => k === "jud" ? "Judgments" : k === "exchanges" ? "Stock exchanges" : k === "laws" ? "Other laws" : (SECH[k] || {}).short || k;
-  const UPD = {};
-  await Promise.all(live.filter(s => s.data && s.data.updates).map(async s => { UPD[s.id] = await getJSON("../" + s.data.updates).then(j => j.updates || []).catch(() => []); }));
-  $("#sic").innerHTML = I.search;
-  $("#asof").textContent = D.meta.as_of ? `Registers as on ${fmtDate(D.meta.as_of)}` : "";
-  const TIERS = { direct: "Applies directly", part: "Applies in part", cond: "If you take up an activity", event: "On a transaction or event", prop: "Proposed, not yet law" };
-  const TC = { direct: "var(--accent)", part: "var(--ok)", cond: "var(--misc)", event: "var(--companies)", prop: "var(--muted)" };
-  const today = new Date(Date.now() + 330 * 6e4).toISOString().slice(0, 10), mon = today.slice(0, 8) + "01";
-  const dayAdd = n => new Date(Date.parse(today) + n * 864e5).toISOString().slice(0, 10), in90 = dayAdd(90), since60 = dayAdd(-60);
-  const isProp = u => /draft|consult|propos|exposure|discussion paper/i.test(u.kind || "");
-  const isEnf = u => /enforce|penalt/i.test(u.kind || "");
+  const NAME = k => k === "exchanges" ? "Stock exchanges" : k === "laws" ? "Other laws" : (SECH[k] || {}).short || k;
+  const UPD = {}, FAIL = [];
+  await Promise.all(live.filter(s => s.data && s.data.updates).map(async s => { UPD[s.id] = await getJSON("../" + s.data.updates).then(j => j.updates || []).catch(() => { FAIL.push(s.id); return []; }); }));
+  const today = new Date(Date.now() + 330 * 6e4).toISOString().slice(0, 10), dayAdd = n => new Date(Date.parse(today) + n * 864e5).toISOString().slice(0, 10);
+  const in90 = dayAdd(90), in30 = dayAdd(30), since90 = dayAdd(-90), since30 = dayAdd(-30), since7 = dayAdd(-7), since60 = dayAdd(-60);
+  const isProp = u => /draft|consult|propos|exposure|discussion paper|bill/i.test(u.kind || ""), isEnf = u => /enforce|penalt/i.test(u.kind || "");
+  const isDate = s => /^\d{4}-\d{2}-\d{2}$/.test(s || "");
   const updHref = (k, u) => `../${SECH[k].href}#changes/${encodeURIComponent(u.id)}`;
+  const dn = e => Math.round((Date.parse(e) - Date.parse(today)) / 864e5);
+  const lastDate = Object.values(UPD).flat().map(u => String(u.date || "")).filter(d => d && d <= today).sort().pop();
+  /* which impact note in each section's change record speaks to this entity */
+  const LEND = ["icc", "hfc", "mfi", "factor", "ifc", "idf", "p2p", "cic"], INS = ["life", "health", "gen", "ica", "iwa"], SECM = ["amc", "brk", "aif", "arr"];
+  const has = (sel, xs) => xs.some(x => sel.has(x));
+  const impKeys = (k, sel) => ({
+    rbi: [has(sel, ["icc", "mfi", "factor", "ifc", "idf", "cic"]) && "UL NBFC", sel.has("hfc") && "HFC"],
+    sebi: [sel.has("brk") && "broker", sel.has("amc") && "amc", sel.has("aif") && "aif", sel.has("eq") && "equity", has(sel, ["debt", "cp"]) && "debt"],
+    exchanges: [sel.has("eq") && "eq", has(sel, ["debt", "cp"]) && "debt", sel.has("arr") && "arr", has(sel, LEND) && "lend"],
+    companies: [has(sel, LEND) && "nbfc", has(sel, LEND) && "lender"], dpdp: [has(sel, LEND) && "lender", has(sel, INS) && "insurer", has(sel, SECM) && "securities"],
+    fema: [has(sel, LEND) && "nbfc", has(sel, LEND) && "lender"], ibc: [has(sel, LEND) && "creditor", has(sel, LEND) && "fsp"],
+    ifsc: [sel.has("ibu") && "ibu", sel.has("gfc") && "fc", sel.has("fme") && "fme", sel.has("cmi") && "cmi", sel.has("gins") && "ins"],
+    irdai: [sel.has("life") && "life", has(sel, ["health", "gen"]) && "health", has(sel, ["ica", "ca"]) && "ca"],
+    nhb: [sel.has("hfc") && "hfc"], laws: [sel.has("mfi") && "mfi", sel.has("dl") && "digital", has(sel, LEND) && "lender"] }[k] || []).filter(Boolean);
+  /* an impact note is shown only when it says something on its own (not "Same." or a repeat of what changed) */
+  const impactFor = (k, u, sel) => { const m = u.impact || {}; for (const key of impKeys(k, sel)) if (m[key] && m[key].text) { const t = String(m[key].text).trim(); return t.length < 20 || /^(same|as above|see above)/i.test(t) || t === String((u.changes || [])[0] || "").trim() ? { level: m[key].level, text: "" } : m[key]; } return null; };
+  const lvl = (u, im) => { const l = String((im && im.level) || "").toLowerCase(); if (isProp(u)) return "pr"; if (l.startsWith("high")) return "hi"; if (l.startsWith("medium")) return "md"; if (l.startsWith("low") || l.startsWith("none")) return "lo"; return (u.weight || 1) >= 3 ? "hi" : (u.weight || 1) >= 2 ? "md" : "lo"; };
+  const LV = { hi: "High impact", md: "Review", lo: "For information", pr: "Proposal" };
+  let cur = store.get("dash.profile", ""), ff = "";
+  /* "since your last visit": the previous day this browser opened the dashboard (kept in this browser only) */
+  const thisVisit = store.get("dash.thisVisit", ""); if (thisVisit !== today) { if (thisVisit) store.set("dash.lastVisit", thisVisit); store.set("dash.thisVisit", today); }
+  const lastVisit = store.get("dash.lastVisit", "");
+  $("#sic").innerHTML = I.search; $("#asof").textContent = D.meta.as_of ? `Registers as on ${fmtDate(D.meta.as_of)}` : "";
+  const TIERS = { direct: "Applies directly", part: "Applies in part", cond: "Only on an activity", event: "On a transaction", prop: "Proposed", new: "In your regulators" };
   const instHref = (k, id) => `../${SECH[k].href}#d/${encodeURIComponent(id)}`;
-  const tierPill = t => `<span class="pill tier ${t === "direct" ? "td" : ""}">${TIERS[t] || t}</span>`;
-  const regPill = k => `<span class="pill rp" style="--c:var(--${k})">${esc(NAME(k))}</span>`;
-  const days = e => { const n = Math.round((Date.parse(e) - Date.parse(today)) / 864e5); return n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`; };
-  const CAR = `<svg width="18" height="18" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>`;
-  let cur = store.get("dash.profile", ""), ff = "", feedAll = false, sc = "e";
-  let ctx = null;
+  const regTxt = k => `<span class="rg">${esc(NAME(k))}</span>`;
+  let ctx = null, sc = "e", lim = 8;
 
   function draw(){
-    const mine = Profiles.all();
-    if (cur && !mine.some(p => p.id === cur)) cur = "";
-    if (!cur && mine.length) cur = mine[0].id;
-    const P = mine.find(p => p.id === cur);
-    /* no saved entity: show the dashboard for an example entity, clearly marked */
-    const demo = !P, ex = D.presets[0];
-    const name = demo ? "Example: " + ex.label.split(" · ")[0] : P.name, selArr = (demo ? ex.sel : P.sel).filter(x => A.has(x));
+    const mine = Profiles.all(); if (cur && !mine.some(p => p.id === cur)) cur = ""; if (!cur && mine.length) cur = mine[0].id;
+    const P = mine.find(p => p.id === cur) || { name: "Example: " + D.presets[0].label.split(" · ")[0], sel: D.presets[0].sel }, demo = !mine.length;
     $("#demo").innerHTML = demo ? `<div class="card demo"><b>This is an example dashboard</b><span>Set up your own entity in five quick steps and this page shows the changes, dates, judgments and rules for it. Nothing leaves your browser.</span><a class="btn p sm" href="../entity/#start">Set up your entity&nbsp;→</a></div>` : "";
-    $("#eh").innerHTML = demo ? esc(name) : `<span class="esw"><label class="sr" for="dprof">Showing entity</label><select id="dprof">${mine.map(p => `<option value="${esc(p.id)}"${p.id === cur ? " selected" : ""}>${esc(p.name)}</option>`).join("")}<option value="+add">+ Add another entity…</option></select>${CAR}</span>`;
-    const sel = new Set(selArr), R = compute(sel), elink = "../entity/#e=" + selArr.join(",");
-    $("#attrs").innerHTML = selArr.map(x => `<span class="chip">${esc(A.get(x).short || A.get(x).label)}</span>`).join("");
-    $("#mapbtn").href = $("#editbtn").href = elink; $("#fullist").href = elink;
+    const selArr = P.sel.filter(x => A.has(x)), sel = new Set(selArr), R = compute(sel), elink = "../entity/#e=" + selArr.join(",");
+    $("#mapbtn").href = $("#editbtn").href = $("#fullist").href = elink; $("#brief").removeAttribute("aria-busy");
+    $("#ent").innerHTML = mine.length ? `<label class="sr" for="dprof">Entity</label><select id="dprof">${mine.map(p => `<option value="${esc(p.id)}"${p.id === cur ? " selected" : ""}>${esc(p.name)}</option>`).join("")}<option value="+add">+ Add another entity…</option></select>` : `<b style="font:600 26px var(--f-b)">${esc(P.name)}</b>`;
+    const dl = new Date(Date.parse(today)).toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    $("#meta").innerHTML = `<span><b>${dl}</b></span><span>${selArr.map(x => esc(A.get(x).short || A.get(x).label)).join(" · ")}</span>${lastDate ? `<span>Changes recorded to ${fmtDate(lastDate)}</span>` : ""}${D.meta.as_of ? `<span>Rule registers as on ${fmtDate(D.meta.as_of)}</span>` : ""}${FAIL.length ? `<span style="color:var(--crit)">Could not load the latest changes for ${FAIL.map(k => esc(NAME(k))).join(", ")}. Reload to try again.</span>` : ""}`;
     const its = R.items.filter(i => !i.via), byKey = new Map(its.map(i => [i.home + "/" + i.id, i])), secsOf = new Set(its.map(i => i.home));
-    /* changes to rules mapped to the entity, plus new items in its regulators not tied to one rule (last 60 days) */
     const hits = [];
     Object.entries(UPD).forEach(([k, us]) => us.forEach(u => { if (String(u.date) > today) return; const it = u.instrument && byKey.get(k + "/" + u.instrument);
-      if (it) hits.push({ k, u, it, t: it.tier }); else if (!u.instrument && secsOf.has(k) && u.date >= since60) hits.push({ k, u, it: null, t: "new" }); }));
-    hits.sort((a, b) => String(b.u.date).localeCompare(String(a.u.date)));
-    const mapped = hits.filter(h => h.it);
+      const im = impactFor(k, u, sel);
+      if (it || (secsOf.has(k) && im && !/^none/i.test(im.level || "")) || (!u.instrument && secsOf.has(k) && u.date >= since60)) hits.push({ k, u, it, im, t: it ? it.tier : "new", lv: !it && !im && !isProp(u) ? (isEnf(u) && (u.weight || 1) >= 2 ? "md" : "lo") : lvl(u, im) }); }));
+    const TS = { direct: 10, part: 6, cond: 3, event: 3, prop: 0, new: 2 }, LS = { hi: 30, md: 20, lo: 8, pr: 6 };
+    const score = h => { const e = isDate(h.u.effective) && !isProp(h.u) ? h.u.effective : ""; const soon = e && e >= today ? (dn(e) <= 30 ? 8 : e <= in90 ? 4 : 0) : 0;
+      return LS[h.lv] + (TS[h.t] || 0) + Math.max(0, 10 - (Date.parse(today) - Date.parse(h.u.date)) / 864e5 / 9) + soon; };
+    const inWin = h => String(h.u.date) >= since90 || (isDate(h.u.effective) && h.u.effective >= since30 && h.u.effective <= in90);
+    const ranked = hits.filter(inWin).map(h => [score(h), h]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+    const material = ranked.filter(h => h.lv === "hi" || h.lv === "md");
+    const newer = lastVisit && lastVisit < today ? hits.filter(h => h.u.date > lastVisit) : [];
+    const clock = hits.filter(h => isDate(h.u.effective) && h.u.effective >= today && h.u.effective <= in90 && !isProp(h.u) && !isEnf(h.u)).sort((a, b) => a.u.effective.localeCompare(b.u.effective));
+    const clock30 = clock.filter(h => h.u.effective <= in30);
     const rulings = [...R.rulings].sort((a, b) => String(b.date).localeCompare(String(a.date)));
-    ctx = { its, byKey, secsOf, hits, rulings, selArr };
-    const counts = {}; its.forEach(i => counts[i.tier] = (counts[i.tier] || 0) + 1);
-    const bar = (o, tot) => Object.keys(TIERS).filter(t => o[t]).map(t => `<i style="width:${100 * o[t] / tot}%;background:${TC[t]}"></i>`).join("");
-    const month = mapped.filter(h => h.u.date >= mon), clock = mapped.filter(h => /^\d{4}-\d{2}-\d{2}$/.test(h.u.effective || "") && h.u.effective >= today && h.u.effective <= in90 && !isProp(h.u) && !isEnf(h.u)).sort((a, b) => a.u.effective.localeCompare(b.u.effective));
-    const w = Watch.all(), wk = Object.keys(w);
-    $("#kpis").innerHTML = `
-      <a class="card kpi" href="#tilesh"><b>${its.length}</b><span>rules apply, across ${secsOf.size} regulators and laws</span><div class="bar">${bar(counts, its.length || 1)}</div><small>${Object.keys(TIERS).filter(t => counts[t]).map(t => `${counts[t]} ${t === "direct" ? "directly" : t === "part" ? "in part" : t === "event" ? "on a transaction" : t === "cond" ? "if you take up an activity" : "proposed"}`).join(" · ")}</small></a>
-      <a class="card kpi" href="#feed"><b>${month.length}</b><span>changes this month touch your rules</span><small>${month.filter(h => h.t === "direct").length} to rules that apply directly</small></a>
-      <a class="card kpi" href="#clock"><b>${clock.length}</b><span>come into force in the next 90 days</span><small>${clock[0] ? "Next: " + fmtDate(clock[0].u.effective) : "Nothing due"}</small></a>
-      <a class="card kpi" href="#watch" id="kwatch"><b>…</b><span>watched rules changed since you looked</span><small>of ${wk.length} you watch</small></a>`;
-    const hl = mapped.filter(h => (h.u.weight || 1) >= 2 && !isEnf(h.u)).sort((a, b) => ((b.t === "direct") - (a.t === "direct")) || (b.u.weight || 1) - (a.u.weight || 1) || String(b.u.date).localeCompare(String(a.u.date))).slice(0, 3);
-    $("#heads").innerHTML = hl.map(h => `<article class="card hc" style="--c:var(--${h.k})"><div class="m">${regPill(h.k)}${(h.u.weight || 1) >= 3 ? `<span class="pill p-new">High impact</span>` : `<span class="pill p-grey">Medium impact</span>`}${tierPill(h.t)}${isProp(h.u) ? `<span class="pill p-grey">Proposal</span>` : ""}</div>
-      <h3><a href="${updHref(h.k, h.u)}">${esc(trunc(h.u.title, 110))}</a></h3><p>${esc(trunc((h.u.changes || [])[0] || h.u.applies || "", 190))}</p>
-      <div class="f"><span>Issued ${fmtDate(h.u.date)}</span>${h.u.effective ? `<span>In force <b>${fmtDate(h.u.effective)}</b></span>` : ""}</div></article>`).join("") || `<p class="tag">No medium- or high-impact change has touched these rules yet.</p>`;
-    drawFeed();
-    $("#clock").innerHTML = `<h3>Coming into force for you <a class="lnk" href="../calendar/">Regulatory Clock</a></h3>` + (clock.slice(0, 5).map(h => `<div class="crow"><span class="dd">${fmtDate(h.u.effective, false)}</span><span><a href="${updHref(h.k, h.u)}">${esc(trunc(h.u.title, 90))}</a><small>${esc(NAME(h.k))} · ${days(h.u.effective)}</small></span></div>`).join("") || `<p class="empty">Nothing recorded for the next 90 days.</p>`);
-    $("#juds").innerHTML = `<h3>Recent judgments for you <a class="lnk" href="../judgments/">Financial Law Reporter</a></h3>` + (rulings.slice(0, 3).map(j => `<div class="crow"><span class="dd">${fmtDate(j.date, false)}</span><span><a href="../judgments/#j/${encodeURIComponent(j.id)}">${esc(trunc(j.title, 85))}</a><small>${esc(j.court)} · ${esc(trunc(j.topic, 80))}</small></span></div>`).join("") || `<p class="empty">No ruling is mapped to this entity's sectors yet.</p>`);
-    hubChanges().then(ch => {
-      const changed = wk.filter(k => ch[k] && ch[k] > (w[k].seen || w[k].added || ""));
-      $("#kwatch b").textContent = changed.length;
-      const rows = (changed.length ? changed : wk).slice(0, 4);
-      $("#watch").innerHTML = `<h3>Rules you watch <a class="lnk" href="../watchlist/">Watchlist</a></h3>` + (wk.length ? rows.map(k => `<div class="crow"><span class="dd">${ch[k] && ch[k] > (w[k].seen || w[k].added || "") ? "Changed" : "Watching"}</span><span><a href="../${esc(w[k].h || "")}">${esc(trunc(w[k].t || k, 85))}</a><small>${esc(w[k].s || "")}${ch[k] ? " · changed " + fmtDate(ch[k]) : ""}</small></span></div>`).join("") : `<p class="empty">Press <b>Watch</b> on any instrument or judgment to follow it here.</p>`);
-    });
-    const order = ["rbi", "nhb", "sebi", "exchanges", "irdai", "companies", "fema", "dpdp", "ibc", "ifsc", "laws"];
-    const secs = [...order.filter(k => secsOf.has(k)), ...[...secsOf].filter(k => !order.includes(k))];
-    $("#tiles").innerHTML = secs.map(k => { const s = its.filter(i => i.home === k), c = {}; s.forEach(i => c[i.tier] = (c[i.tier] || 0) + 1); const th = {}; s.forEach(i => th[i.theme] = (th[i.theme] || 0) + 1);
-      return `<a class="card tile" style="--c:var(--${k})" href="${elink}" data-list><span class="t"><span class="ic">${I[k] || I.misc}</span><b>${esc(NAME(k))}</b><span class="n">${s.length}</span></span><span class="bar">${bar(c, s.length)}</span><span class="lg">${Object.keys(TIERS).filter(t => c[t]).map(t => `${c[t]} ${TIERS[t].toLowerCase()}`).join(" · ")}</span><ul>${Object.entries(th).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([t, n]) => `<li>${esc(t)} (${n})</li>`).join("")}</ul><span class="go">See the ${s.length} rules&nbsp;→</span></a>`; }).join("");
+    const w = Watch.all(), wAll = Object.keys(w), rul = new Set(rulings.map(j => "jud/" + j.id)), wk = Object.keys(w).filter(k => byKey.has(k) || rul.has(k));
+    /* welcome back */
+    $("#wb").innerHTML = newer.length && !demo ? `<div class="wb"><span class="d">Welcome back</span><span>Since your last visit on ${fmtDate(lastVisit)}, ${newer.length} ${newer.length === 1 ? "change was" : "changes were"} recorded for this entity${newer.filter(h => h.lv === "hi").length ? `, ${newer.filter(h => h.lv === "hi").length} of them high impact` : ""}.</span><button class="btn g sm" type="button" data-ff="new">Catch up&nbsp;→</button></div>` : "";
+    /* the brief: the top three, each with what changed, why it matters for this entity and the source */
+    const top = []; for (const h of ranked) { if (top.length >= 3) break; if (top.some(t => isDate(h.u.effective) && t.u.effective === h.u.effective && Math.abs(Date.parse(t.u.date) - Date.parse(h.u.date)) <= 5 * 864e5)) continue; top.push(h); }
+    const hiN = material.filter(h => h.lv === "hi").length;
+    const head = top.length ? `${["No", "One", "Two", "Three"][Math.min(top.length, 3)]} ${top.length === 1 ? "development needs" : "developments need"} your attention.` : "Nothing material in the last 90 days.";
+    $("#brief").innerHTML = `<div class="lab">The brief · ${dl.split(",")[0]}</div><h1>${head}</h1><p class="lede">${material.length} material ${material.length === 1 ? "change" : "changes"} in the last 90 days touch this entity${hiN ? `, ${hiN} of them high impact` : ""}. ${clock30.length ? `${clock30.length} ${clock30.length === 1 ? "takes" : "take"} effect in the next 30 days.` : clock[0] ? `The next date is ${fmtDate(clock[0].u.effective)}.` : ""}</p>` +
+      top.map((h, i) => `<div class="bi"><span class="no">0${i + 1}</span><div><b><a href="${updHref(h.k, h.u)}">${esc(trunc(h.u.title, 120))}</a></b><p>${esc(trunc(h.im && h.im.text ? h.im.text : (h.u.changes || [])[0] || "", 220))}</p><div class="mt"><span class="sig s-${h.lv}">${LV[h.lv]}</span><span class="rg">${esc(NAME(h.k))}</span><span>${fmtDate(h.u.date)}</span>${h.u.url ? `<a class="lnk" href="${esc(h.u.url)}" target="_blank" rel="noopener">Official source&nbsp;↗</a>` : ""}</div></div></div>`).join("");
+    /* clock */
+    $("#clock").innerHTML = `<h2>Regulatory clock <span class="lab">Next 90 days</span></h2>` + (clock.slice(0, 4).map(h => { const n = dn(h.u.effective); return `<div class="ci"><span class="n" style="--s:${n <= 7 ? "var(--crit)" : n <= 30 ? "var(--rev)" : "var(--ink)"}">${n}<small>${n ? (n === 1 ? "day" : "days") : "today"}</small></span><div><a href="${updHref(h.k, h.u)}">${esc(trunc(h.u.title, 80))}</a><div class="w">${fmtDate(h.u.effective)} · ${esc(NAME(h.k))} · in force</div></div></div>`; }).join("") || `<p class="w" style="padding:12px 0">No date recorded in the next 90 days.</p>`) +
+      `<div class="ft"><a class="lnk" href="../calendar/">Full calendar&nbsp;→</a><a class="lnk" href="${elink}" data-dl>Time limits in your rules&nbsp;→</a></div>`;
+    /* KPIs that change between visits; each filters the list below */
+    const K = (id, n, t, s) => `<button type="button" class="k" data-ff="${id}" aria-pressed="${ff === id}"><b>${n}</b><span>${t}</span><small>${s}</small></button>`;
+    $("#kpis").innerHTML = K("mat", material.length, "Material developments", `${material.filter(h => h.u.date >= since7).length} new this week · last 90 days`) +
+      K("new", lastVisit && lastVisit < today ? newer.length : "–", "New since your last visit", lastVisit && lastVisit < today ? `${newer.filter(h => h.t === "direct").length} apply directly` : "Counts from your next visit") +
+      K("clk", clock30.length, "Take effect in 30 days", clock[0] ? `Next: ${fmtDate(clock[0].u.effective)} (${dn(clock[0].u.effective) ? dn(clock[0].u.effective) + " days" : "today"})` : "Nothing recorded") +
+      K("wat", wk.length, "Rules you watch", `for this entity${wAll.length > wk.length ? ` · ${wAll.length} in your whole watchlist` : ""}`);
+    /* priority list */
+    const pick = { mat: material, new: newer, clk: clock30.length ? clock30 : clock, "": ranked.slice(0, 8) };
+    const reg = ff.startsWith("r:") ? ff.slice(2).split(":") : null;
+    const all = [...hits].sort((a, b) => String(b.u.date).localeCompare(String(a.u.date)));
+    const rows = ff === "all" ? all : reg ? hits.filter(h => h.k === reg[0] && h.u.date >= since30 && (reg[1] !== "hi" || h.lv === "hi")) : ff === "wat" ? hits.filter(h => h.it && wk.includes(h.k + "/" + h.it.id)) : (pick[ff] || ranked);
+    $("#pfh").textContent = { mat: "Material developments", new: "New since your last visit", clk: "Taking effect soon", wat: "Changes to rules you watch", all: "Every change for this entity" }[ff] || (reg ? `${NAME(reg[0])} · last 30 days` : "Priority developments");
+    $("#fbn").innerHTML = ff ? `<span>${rows.length} shown</span><button class="lnk" type="button" data-ff="">Back to priorities</button>` : `<span>Ranked by impact, how directly it applies, how recent it is and how soon it takes effect.</span><button class="lnk" type="button" data-ff="all">See every change (${all.length})</button>`;
+    $("#pf").innerHTML = rows.slice(0, lim).map(h => `<article class="pc s-${h.lv}"><div class="ptop"><span class="sig">${LV[h.lv]}</span><span class="rg">${esc(NAME(h.k))}</span><span>${esc(h.u.kind || "")}</span><span class="dt">${fmtDate(h.u.date, false)}</span></div>
+      <h3><a href="${updHref(h.k, h.u)}">${esc(trunc(h.u.title, 140))}</a></h3>
+      <dl><dt>What changed</dt><dd>${esc(trunc((h.u.changes || [])[0] || "", 260))}</dd>${h.im && h.im.text ? `<dt>Why it matters</dt><dd>${esc(trunc(h.im.text, 240))}</dd>` : ""}${(h.u.actions || [])[0] ? `<dt>Points to review</dt><dd>${esc(trunc(h.u.actions[0], 220))}</dd>` : ""}</dl>
+      <div class="bt">${isDate(h.u.effective) ? `<span>${isProp(h.u) ? "Proposed start" : h.u.effective > today ? "In force from" : "In force"} <b>${fmtDate(h.u.effective)}</b></span>` : ""}<span>${TIERS[h.t] || ""}</span>${h.u.url ? `<a class="lnk src" href="${esc(h.u.url)}" target="_blank" rel="noopener">Official source&nbsp;↗</a>` : ""}</div></article>`).join("") + (rows.length > lim ? `<button type="button" class="more" id="pmore">Show ${Math.min(rows.length - lim, 20)} more of ${rows.length - lim}</button>` : "") || `<p class="fbn">Nothing recorded here.</p>`;
+    /* radar */
+    const secs = ["rbi", "nhb", "sebi", "exchanges", "irdai", "companies", "fema", "dpdp", "ibc", "ifsc", "laws"].filter(k => secsOf.has(k));
+    const cell = (k, n, f, c) => `<td><button type="button" data-ff="${f}"${n ? "" : " disabled"} class="${c || ""}">${n || "–"}</button></td>`;
+    $("#radar").innerHTML = `<tr><th>Regulator</th><th>Changes</th><th>High impact</th><th>Next 90 days</th></tr>` + secs.map(k => { const r = hits.filter(h => h.k === k && h.u.date >= since30);
+      return `<tr><td>${esc(NAME(k))}</td>${cell(k, r.length, "r:" + k)}${cell(k, r.filter(h => h.lv === "hi").length, "r:" + k + ":hi", "hi")}<td>${clock.filter(h => h.k === k).length || "–"}</td></tr>`; }).join("");
+    $("#juds").innerHTML = `<h2>Recent judgments <a class="lnk" href="../judgments/">All&nbsp;→</a></h2>` + rulings.slice(0, 3).map(j => `<div class="jr"><a href="../judgments/#j/${encodeURIComponent(j.id)}">${esc(trunc(j.title, 80))}</a><small>${esc(j.court)} · ${fmtDate(j.date)} · ${esc(trunc(j.topic, 70))}</small></div>`).join("");
+    $("#watch").innerHTML = `<h2>Rules you watch <a class="lnk" href="../watchlist/">Watchlist&nbsp;→</a></h2><div id="wl"><p class="fbn">Press <b>Watch</b> on any rule or judgment that applies to this entity to follow it here.</p></div>`;
+    if (wk.length) hubChanges().then(ch => { const seen = k => w[k].seen || w[k].added || "", chg = wk.filter(k => ch[k] && ch[k] > seen(k));
+      $("#wl").innerHTML = (chg.length ? chg : wk).slice(0, 4).map(k => `<div class="jr">${ch[k] && ch[k] > seen(k) ? `<span class="st">Changed</span>` : ""}<a href="../${esc(w[k].h || "")}">${esc(trunc(w[k].t || k, 80))}</a><small>${esc(w[k].s || "")}${ch[k] ? " · changed " + fmtDate(ch[k]) : ""}</small></div>`).join("") + (wAll.length > wk.length ? `<p class="fbn"><a class="lnk" href="../watchlist/">${wAll.length - wk.length} more in your watchlist</a> for other rules.</p>` : "");
+      const kb = $('[data-ff="wat"] small'); if (kb && chg.length) kb.textContent = `${chg.length} changed since you looked`; });
+    else if (wAll.length) $("#wl").innerHTML += `<p class="fbn"><a class="lnk" href="../watchlist/">${wAll.length} in your watchlist</a> for other rules.</p>`;
+    ctx = { byKey, secsOf };
     $("#dtools").innerHTML = `${demo ? "" : `<button type="button" class="btn g sm" id="pdel">Remove this entity</button>`}<button type="button" class="btn g sm" id="dexp">Save a copy</button><label class="btn g sm" style="cursor:pointer">Load a saved copy<input type="file" accept="application/json,.json" id="dimp" hidden></label><button type="button" class="lnk" id="ddel" style="margin-left:auto;font-size:13px">Delete all my data on this browser</button><span class="priv">Your entities, watchlist and collections are kept only in this browser, on this device, unencrypted, and are not sent anywhere. Clearing your browser data removes them, so save a copy to keep them or move them to another device.</span><span class="tag" id="dmsg" aria-live="polite"></span>`;
     runSearch();
-  }
-  function drawFeed(){
-    const { hits, rulings } = ctx;
-    const fc = {}; hits.forEach(h => fc[h.t] = (fc[h.t] || 0) + 1);
-    const rows = ff === "jud" ? rulings.map(j => ({ j })) : hits.filter(h => ff ? h.t === ff : h.it);
-    const lim = feedAll ? rows.length : 10;
-    const chip = (v, t, n) => `<button type="button" class="chip" data-ff="${v}" aria-pressed="${ff === v}">${t} ${n}</button>`;
-    $("#feed").innerHTML = `<div class="fbar" role="group" aria-label="Show">${chip("", "Changes to your rules", hits.filter(h => h.it).length)}${Object.keys(TIERS).filter(t => fc[t]).map(t => chip(t, TIERS[t], fc[t])).join("")}${fc.new ? chip("new", "New in your regulators", fc.new) : ""}${rulings.length ? chip("jud", "Judgments", rulings.length) : ""}</div>` +
-      (rows.slice(0, lim).map(r => r.j
-        ? `<a class="fr" href="../judgments/#j/${encodeURIComponent(r.j.id)}"><span class="dd">${fmtDate(r.j.date, false)}</span><span><b>${esc(trunc(r.j.title, 120))}</b><span class="mm">${regPill("jud")}${esc(r.j.court)} · ${esc(trunc(r.j.topic, 80))}</span></span></a>`
-        : `<a class="fr" href="${updHref(r.k, r.u)}"><span class="dd">${fmtDate(r.u.date, false)}</span><span><b>${esc(trunc(r.u.title, 120))}</b><span class="mm">${regPill(r.k)}${esc(r.u.kind || "")}${r.it ? tierPill(r.t) : `<span class="pill tier">New in your regulators</span>`}${isProp(r.u) ? `<span class="pill p-grey">Proposal</span>` : ""}</span></span></a>`).join("") || `<p class="empty">Nothing recorded here yet.</p>`)
-      + (rows.length > lim ? `<button type="button" class="fr more" id="fmore">Show all ${rows.length}&nbsp;→</button>` : "");
+    $("#tiles").innerHTML = secs.map(k => { const s = its.filter(i => i.home === k), now = s.filter(i => i.tier === "direct" || i.tier === "part").length; return `<a href="${elink}&s=${k}" data-list><span>${esc(NAME(k))}<small>${now} apply now${s.length > now ? ` · ${s.length - now} may apply` : ""}</small></span><b>${s.length}</b></a>`; }).join("");
   }
   /* search: rules and changes for this entity first; "Everything" widens it to the whole site */
   function runSearch(){
@@ -208,8 +315,8 @@ a.kpi:hover{border-color:var(--accent)}
     const inI = inst.filter(x => ctx.byKey.has(x.k + "/" + x.id)), inU = upd.filter(x => (x.u.instrument && ctx.byKey.has(x.k + "/" + x.u.instrument)) || (!x.u.instrument && ctx.secsOf.has(x.k)));
     const I2 = sc === "e" ? inI : inst, U2 = (sc === "e" ? inU : upd).sort((a, b) => String(b.u.date).localeCompare(String(a.u.date)));
     const out = inst.length - inI.length + upd.length - inU.length;
-    const ir = x => { const it = ctx.byKey.get(x.k + "/" + x.id); return `<a class="fr" href="${instHref(x.k, x.id)}"><span class="dd">${esc(NAME(x.k))}</span><span><b>${esc(x.name)}</b><span class="mm">${esc(x.theme)}${it ? tierPill(it.tier) : `<span class="pill tier">Not mapped to this entity</span>`}</span></span></a>`; };
-    const ur = x => `<a class="fr" href="${updHref(x.k, x.u)}"><span class="dd">${fmtDate(x.u.date, false)}</span><span><b>${esc(trunc(x.u.title, 120))}</b><span class="mm">${regPill(x.k)}Change · ${esc(x.u.kind || "")}</span></span></a>`;
+    const ir = x => { const it = ctx.byKey.get(x.k + "/" + x.id); return `<a class="fr" href="${instHref(x.k, x.id)}"><span class="dd">${esc(NAME(x.k))}</span><span><b>${esc(x.name)}</b><span class="mm">${esc(x.theme)}${it ? `<span class="pill tier">${esc(TIERS[it.tier] || "")}</span>` : `<span class="pill tier">Not mapped to this entity</span>`}</span></span></a>`; };
+    const ur = x => `<a class="fr" href="${updHref(x.k, x.u)}"><span class="dd">${fmtDate(x.u.date, false)}</span><span><b>${esc(trunc(x.u.title, 120))}</b><span class="mm">${regTxt(x.k)} · Change · ${esc(x.u.kind || "")}</span></span></a>`;
     const body = I2.slice(0, 6).map(ir).join("") + U2.slice(0, 3).map(ur).join("");
     $("#sres").innerHTML = `<div class="card sres">${body || `<p class="empty">No rule or change ${sc === "e" ? "for this entity " : ""}matches “${esc(raw)}”.</p>`}
       <div class="more">${sc === "e" && out ? `${out} more ${out === 1 ? "result" : "results"} outside this entity. <button class="lnk" type="button" data-sc="a">Search everything</button> · ` : ""}<a class="lnk" href="../results/?q=${encodeURIComponent(raw)}">Full results, with the text of every rule&nbsp;→</a></div></div>`;
@@ -218,7 +325,7 @@ a.kpi:hover{border-color:var(--accent)}
   $("#dq").addEventListener("input", () => { clearTimeout(tmr); tmr = setTimeout(runSearch, 150); });
   $("#dform").addEventListener("submit", e => { e.preventDefault(); runSearch(); });
   document.addEventListener("change", async e => {
-    if (e.target.id === "dprof") { if (e.target.value === "+add") { location.href = "../entity/#start"; return; } cur = e.target.value; store.set("dash.profile", cur); ff = ""; feedAll = false; draw(); }
+    if (e.target.id === "dprof") { if (e.target.value === "+add") { location.href = "../entity/#start"; return; } cur = e.target.value; store.set("dash.profile", cur); ff = ""; lim = 8; draw(); }
     if (e.target.id === "dimp") {
       const f = e.target.files[0]; if (!f) return;
       try { const j = JSON.parse(await f.text());
@@ -231,9 +338,9 @@ a.kpi:hover{border-color:var(--accent)}
   });
   document.addEventListener("click", e => {
     const s = e.target.closest("[data-sc]"); if (s) { sc = s.dataset.sc; $$(".seg [data-sc]").forEach(x => x.setAttribute("aria-pressed", x.dataset.sc === sc)); $("#dq").placeholder = sc === "e" ? "Search rules and changes for this entity" : "Search every rule and change on the site"; runSearch(); return; }
-    const f = e.target.closest("[data-ff]"); if (f) { ff = f.dataset.ff; feedAll = false; drawFeed(); return; }
-    if (e.target.closest("#fmore")) { feedAll = true; drawFeed(); return; }
-    if (e.target.closest("[data-list]")) store.set("entity.view", "list");
+    const f = e.target.closest("[data-ff]"); if (f) { ff = ff === f.dataset.ff ? "" : f.dataset.ff; lim = 8; draw(); if (ff) $("#pfh").scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (e.target.closest("#pmore")) { lim += 20; draw(); return; }
+    if (e.target.closest("[data-list]")) store.set("entity.view", "list"); if (e.target.closest("[data-dl]")) store.set("entity.view", "dl");
     const pd = e.target.closest("#pdel");
     if (pd) { if (pd.dataset.sure !== "1") { pd.dataset.sure = "1"; pd.textContent = "Press again to remove it"; return; } Profiles.drop(cur); cur = ""; store.set("dash.profile", ""); draw(); return; }
     if (e.target.closest("#dexp")) {
