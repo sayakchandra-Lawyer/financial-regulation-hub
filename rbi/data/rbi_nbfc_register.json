@@ -1650,7 +1650,7 @@
       "issue_date": "2025-11-28",
       "updated_as_on": "2026-07-01",
       "effective_date": "2025-11-28",
-      "status": "In force (amended; updated as on 2026-07-01)",
+      "status": "In force (amended; updated as on 2026-07-01). Chapter IIIA on advertising, marketing and sale, inserted by the Second Amendment Directions of 15-06-2026, takes effect on 01-01-2027",
       "official_url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12942",
       "official_pdf": "https://rbidocs.rbi.org.in/rdocs/notification/PDFs/362MD26CA543937BA439A97E1BCFC08CF5808.PDF",
       "statutory_powers": [
@@ -1674,7 +1674,10 @@
         "Floating-rate reset on EMI loans",
         "Recovery agents and DSAs",
         "Release of documents and collateral",
-        "Gold loan conduct"
+        "Gold loan conduct",
+        "Advertising, marketing and sale of financial products (Chapter IIIA, from 01-01-2027)",
+        "Mis-selling, explicit consent and compulsory bundling",
+        "Dark patterns in digital interfaces"
       ],
       "core_obligations": [
         "para 13: loan terms incl. annualised rate in vernacular; penalties in bold",
@@ -1688,17 +1691,34 @@
         "para 29: KFS for retail and MSME term loans",
         "para 33-34: no pre-payment charges on floating-rate loans to individuals for non-business purposes; for loans sanctioned or renewed from 01-01-2026, none on floating-rate business loans to individuals and MSEs by UL NBFCs, or by ML NBFCs up to ₹50 lakh; charges must be disclosed in the sanction letter, agreement and KFS",
         "para 43-75: gold and silver loan conduct: assay in the borrower's presence, storage only in the NBFC's own branches, auction reserve price at least 90% of current value (85% after two failed auctions), first auction in the same district, no participation by the NBFC or related parties, unclaimed collateral after 2 years reported half-yearly",
-        "para 102: at least three months' public notice in a national and a local vernacular newspaper before closing a branch or office"
+        "para 102: at least three months' public notice in a national and a local vernacular newspaper before closing a branch or office",
+        "From 01-01-2027 (Second Amendment Directions, 15-06-2026; RBI/2026-27/123): new Chapter IIIA (paras 101A to 101ZA) on advertising, marketing and sale of own and third-party products and services; Chapter IIIA also applies to NBFC-P2P, mortgage guarantee companies and standalone primary dealers (para 4A)",
+        "para 101A-101B: comprehensive policy on advertising, marketing and sale, covering suitability, customer feedback, compensation for mis-selling, and DSA/DMA eligibility, due diligence, training, audit and penal action",
+        "para 101C: list of empanelled DSAs/DMAs displayed on the website and kept up to date",
+        "para 101F, 101N-101O: code of conduct for employees, DSAs/DMAs, sub-agents and third-party product representatives, with an undertaking before sales work and display on the website; calls or visits normally between 09:00 and 19:00 hours; DND preferences respected; no residence or office visits without explicit consent; no misrepresentation of identity",
+        "para 101G-101I: explicit consent for each product (separate choices on a multi-product form); default choice must be 'No' / 'I do not agree'; consent only after the customer has gone through the terms",
+        "para 101H, 101J-101M: key features disclosed prominently (KFS or MITC where prescribed); advertising must be clear and factual and disclose the interest rate and fees; a third-party product must not be advertised as the NBFC's own; promotional communications only with explicit consent, with an easy and simple way to unsubscribe",
+        "para 101P: suitability and appropriateness assessment before selling a product not determined as suitable for all customers",
+        "para 101U-101W: no incentives that encourage mis-selling; no compulsory bundling of third-party products (where a third-party product is a risk mitigant, the customer may buy it from any provider); a purchase may be funded from the loan only with explicit consent",
+        "para 101X and Annex III: no dark patterns in user interfaces; user testing and periodic internal audit; follow the CCPA Guidelines for Prevention and Regulation of Dark Patterns, 2023",
+        "para 6(9A): mis-selling includes an unsuitable sale even with explicit consent, incorrect, incomplete or misleading information, sale without explicit consent, and compulsory bundling",
+        "para 101ZA: comply with the TRAI Telecom Commercial Communications Customer Preference Regulations, 2018 and with SEBI, IRDAI and PFRDA rules for products in their domains"
       ],
       "timelines": [
         "para 19: respond to transfer request within 21 days",
         "para 29(2): KFS validity of at least three working days for loans with tenor of 7 days or more, and one working day for tenor below 7 days; the NBFC is bound by the KFS terms if the borrower agrees within that period",
         "para 35: release all original property documents and remove registered charges within 30 days of full repayment or settlement",
         "para 58: release pledged gold / silver collateral on the same day, and in any case within 7 working days of full repayment or settlement",
-        "para 34: pre-payment charge rules for loans sanctioned or renewed from 01-01-2026"
+        "para 34: pre-payment charge rules for loans sanctioned or renewed from 01-01-2026",
+        "Second Amendment Directions of 15-06-2026: Chapter IIIA (advertising, marketing and sale) takes effect on 01-01-2027",
+        "para 101C: update the website list of DSAs/DMAs within seven calendar days of any change",
+        "para 101G: keep consent records until one year after the contract ends",
+        "para 101Y: seek customer feedback within 30 days of the sale; half-yearly report on findings",
+        "para 101Z: a mis-selling complaint may be made within the timeline set by the relevant regulator or, if none, within 30 days of receiving the signed terms or agreement"
       ],
       "consequences_stated": [
-        "para 39, 69: ₹5,000 per day of delay to the borrower where the NBFC is responsible for delay in releasing property documents or filing charge satisfaction (beyond 30 days) or in releasing pledged gold / silver (beyond 7 working days); reasons for delay must be communicated"
+        "para 39, 69: ₹5,000 per day of delay to the borrower where the NBFC is responsible for delay in releasing property documents or filing charge satisfaction (beyond 30 days) or in releasing pledged gold / silver (beyond 7 working days); reasons for delay must be communicated",
+        "para 101Z: where mis-selling is established, refund of the entire amount paid, notice of cancellation where applicable, and compensation for loss under the NBFC's policy"
       ],
       "consequences_general": "Statutory consequences under the RBI Act 1934: RBI may impose a monetary penalty under s.58G: up to ₹25,000, or, for NBFI business without a CoR (s.58B(4A)) or for accepting deposits or not complying with a Chapter IIIB direction or order (s.58B(5)(a), (aa)), up to ₹10 lakh or twice the amount involved, whichever is more, plus up to ₹1 lakh a day while the default continues; a show-cause notice and hearing come first, and penalty and prosecution are alternatives (s.58G(2), (5)-(6)). As offences, s.58B(5) carries up to 3 years and fine, and s.58B(6) a fine up to ₹1 lakh plus ₹10,000 a day. RBI may also cancel the CoR (s.45-IA(6)), prohibit deposits or bar asset transfers (s.45MB), remove a director (s.45-ID), supersede the Board (s.45-IE) and petition for winding up (s.45MC). For HFCs the parallel provisions are NHB Act ss.29A(6), 49 and 52A (NHB or RBI may impose penalties, e.g. up to ₹10 lakh or twice the amount involved plus ₹1 lakh a day for not complying with a direction or order under Chapter V, s.52A(1C)).",
       "cross_references": [
@@ -1706,7 +1726,10 @@
         "Microfinance Institution Directions 2025",
         "Outsourcing Directions 2025",
         "Integrated Ombudsman Scheme 2026",
-        "Internal Ombudsman Directions 2026"
+        "Internal Ombudsman Directions 2026",
+        "Undertaking of Financial Services Directions 2025 (Second Amendment, 15-06-2026)",
+        "CCPA Guidelines for Prevention and Regulation of Dark Patterns 2023",
+        "TRAI TCCCPR 2018"
       ],
       "repeals": "",
       "has_unverified_items": false

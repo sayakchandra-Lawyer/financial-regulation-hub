@@ -153,7 +153,7 @@ ATTRS = [
     {"id": "dsa", "fams": LENDF + ["secm"], "group": "role", "label": "DSA / DMA for a lender", "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}],
      "via": [
         {"sec": "rbi", "id": "MD-RBC", "paras": [98, 101], "scope": "Paras 98-101",
-         "note": "Trained staff, an undertaking to follow the lender's code of conduct, and DoT telemarketer registration where you make calls."},
+         "note": "Trained staff, an undertaking to follow the lender's code of conduct, and DoT telemarketer registration where you make calls. From 1 January 2027 these rules move to Chapter IIIA (paras 101A to 101ZA): calling hours of 09:00 to 19:00, DND preferences, no visits without consent, and your name on the lender's published DSA/DMA list."},
         {"sec": "rbi", "id": "MD-HFC", "paras": [155, 157], "scope": "Paras 155-157, if the lender is an HFC",
          "note": "Model code of conduct for DSAs / DMAs of HFCs, with inspection of your work by the HFC."}]},
     {"id": "rec", "fams": LENDF, "group": "role", "label": "Recovery agent", "feeds": [{"sec": "dpdp", "lens": "ENT-PROC"}],
@@ -213,6 +213,28 @@ ATTRS = [
               {"sec": "fema", "id": "RULES-NDI", "scope": "Foreign investment in e-commerce: marketplace model"},
               {"sec": "rbi", "id": "MD-PA", "scope": "Only if it collects or settles payments for sellers"},
               {"sec": "dpdp", "id": "T-CONSENT", "scope": "Notice and consent for customer data"}]},
+
+    # advertising, marketing and influencers (topic page: topics/advertising/)
+    {"id": "advr", "fams": ["lender"], "group": "act", "label": "Advertises or markets to retail customers", "rbi_only": True,
+     "tip": "Ads, social media, calls and messages, sales through staff or DSAs, and app journeys. The Advertising, marketing and selling page (Research tools) lists every rule in one place.",
+     "adds": [{"sec": "rbi", "id": "MD-RBC", "scope": "Chapter IIIA, advertising, marketing and sale, in force from 1 January 2027 (Second Amendment of 15 June 2026)"},
+              {"sec": "laws", "id": "ACT-CPA", "scope": "Misleading advertisements, endorsements and CCPA penalties"},
+              {"sec": "dpdp", "id": "T-CONSENT", "scope": "Consent for using customer data in marketing"}]},
+    {"id": "advs", "fams": ["secm"], "group": "act", "label": "Advertises, uses social media or works with influencers",
+     "tip": "No association with unregistered persons who advise or claim returns, registration details on social media, and exchange approval for broker ads. The Advertising, marketing and selling page (Research tools) lists every rule in one place.",
+     "adds": [{"sec": "sebi", "id": "REG-INTERMED", "scope": "Chapter on association with persons engaged in prohibited activities (August 2024 amendment)"},
+              {"sec": "laws", "id": "ACT-CPA", "scope": "Misleading advertisements and endorsements"}]},
+    {"id": "advi", "fams": ["ins"], "group": "act", "label": "Advertises insurance products",
+     "tip": "Insurer approval of distributors' ads, advertising rules in the 2024 Master Circular, and 1600-series numbers for service calls. The Advertising, marketing and selling page (Research tools) lists every rule in one place.",
+     "adds": [{"sec": "irdai", "id": "REG-PPHI", "scope": "Advertisements by insurers and distributors"},
+              {"sec": "irdai", "id": "MC-OPS", "scope": "Detailed advertising rules"},
+              {"sec": "irdai", "id": "CIR-20260107-19", "scope": "1600-series numbers for service and transactional calls"},
+              {"sec": "laws", "id": "ACT-CPA", "scope": "Misleading advertisements and endorsements"}]},
+    {"id": "advf", "fams": ["fin", "other"], "group": "act", "label": "Markets financial products to customers (ads, social media, calls)",
+     "tip": "Consumer law on misleading ads and endorsements, consent for customer data, and the regulated firm's own advertising rules passed to you by contract. The Advertising, marketing and selling page (Research tools) lists every rule in one place.",
+     "adds": [{"sec": "laws", "id": "ACT-CPA", "scope": "Misleading advertisements, endorsements and CCPA penalties"},
+              {"sec": "dpdp", "id": "T-CONSENT", "scope": "Consent for using customer data in marketing"},
+              {"sec": "rbi", "id": "MD-RBC", "scope": "If you market for an NBFC: Chapter IIIA conduct rules for DSAs, DMAs and sub-agents, from 1 January 2027"}]},
 
     # activities for the other families ("types" narrows a choice to some entity types)
     {"id": "fdi", "fams": ["lender", "secm", "ins", "fin", "other"], "group": "act", "label": "Has foreign shareholders (FDI)",

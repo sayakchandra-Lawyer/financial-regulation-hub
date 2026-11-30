@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Advertising, marketing and selling · Financial Regulation Hub</title>
+<meta name="description" content="Rules on advertising, influencers, social media, telemarketing, dark patterns and mis-selling for Indian financial institutions, across RBI, SEBI, IRDAI, IFSCA, the exchanges, consumer law and ASCI, each linked to the official text.">
+<link rel="canonical" href="https://sayakchandra-lawyer.github.io/financial-regulation-hub/topics/advertising/">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="../../assets/hub.css?v=20261130f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+.tbar{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 10px}
+.tchip{font:inherit;font-size:13.5px;padding:6px 13px;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink-2);cursor:pointer}
+.tchip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.trow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0 18px}
+.trow input{flex:1 1 240px;min-width:0;font:inherit;font-size:14px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.trow select{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.tcount{font-size:13px;color:var(--muted)}
+.tgrp{margin-top:28px}
+.tgrp>h2{font-size:22px;margin:0 0 10px}
+.titem{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.titem h3{font-size:17px;margin:4px 0 6px;line-height:1.35}
+.titem .tm{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.titem .ta{font-size:14px;color:var(--ink-2);margin:4px 0 8px}
+.titem ul{margin:6px 0 10px;padding-left:20px}
+.titem li{font-size:14.5px;margin:3px 0}
+.titem .tl{display:flex;flex-wrap:wrap;gap:14px;font-size:14px}
+.tbadge{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--ink-2)}
+.tbadge.fut{border-color:var(--accent);color:var(--accent)}
+.tbadge.sr{border-style:dashed}
+.tnote{border-left:3px solid var(--accent);padding:10px 14px;background:var(--surface);border-radius:0 10px 10px 0;font-size:14.5px;color:var(--ink-2);margin-top:26px}
+.tempty{color:var(--muted);padding:20px 0}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main class="wrap">
+  <div class="pg" style="max-width:920px;margin:0 auto;padding:30px 0 60px">
+    <div class="eyebrow">Topic · across regulators</div>
+    <h1 style="font-size:clamp(28px,4vw,40px);margin-top:8px" id="main">Advertising, marketing and selling</h1>
+    <p style="color:var(--ink-2);max-width:760px">What a bank, NBFC, HFC, broker, fund house or insurer may say in an advertisement, how it may use influencers, social media, calls and messages, and how it must sell. The rules come from each financial regulator, consumer protection law, telecom rules and the advertising industry's own code. Pick a question to narrow the list. Each item links to the official text, which governs.</p>
+    <div class="tbar" id="tags" role="group" aria-label="Filter by question"></div>
+    <div class="trow">
+      <label class="sr" for="tq">Filter the list</label><input id="tq" type="search" placeholder="Filter, e.g. consent, DSA, SEBI registration" autocomplete="off">
+      <label class="sr" for="tg">Regulator or source</label><select id="tg"><option value="">All regulators and sources</option></select>
+      <span class="tcount" id="tcount" aria-live="polite"></span>
+    </div>
+    <div id="list"></div>
+    <div id="notes"></div>
+  </div>
+</main>
+<footer id="foot"></footer>
+<script src="../../assets/hub.js?v=20261130f"></script>
+<script>
+(async function(){
+  const hub = await getJSON("../../hub.json");
+  renderChrome(hub, { root: "../../", active: "topic-ads", sub: "Advertising, marketing and selling", crumb: `<a href="../../">Home</a> / <b>Advertising, marketing and selling</b>` });
+  const D = await getJSON("data/topic.json");
+  const tags = D.meta.tags, today = new Date().toISOString().slice(0, 10);
+  const st = { tag: "", q: "", g: "" };
+  const h = new URLSearchParams(location.hash.slice(1)); st.tag = tags[h.get("q")] ? h.get("q") : "";
+  $("#tags").innerHTML = `<button type="button" class="tchip" data-t="">All</button>` + Object.entries(tags).map(([k, v]) => `<button type="button" class="tchip" data-t="${k}">${esc(v)}</button>`).join("");
+  $("#tg").insertAdjacentHTML("beforeend", D.meta.groups.map(g => `<option>${esc(g)}</option>`).join(""));
+  $("#notes").innerHTML = (D.meta.notes || []).map(n => `<div class="tnote">${esc(n)}</div>`).join("");
+  const card = it => {
+    const fut = it.effective && it.effective > today;
+    const meta = [esc(it.issuer), esc(it.kind), it.date ? "Issued " + fmtDate(it.date) : ""].filter(Boolean).join(" · ");
+    const badges = (fut ? `<span class="tbadge fut">In force from ${fmtDate(it.effective)}</span>` : "") + (it.selfreg ? `<span class="tbadge sr">Self-regulatory code, not law</span>` : "");
+    return `<article class="titem" id="${esc(it.id)}"><div class="tm"><span>${meta}</span>${badges}</div>
+      <h3><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a></h3>
+      <div class="ta"><b>Applies to:</b> ${esc(it.applies)}</div>
+      <ul>${it.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
+      <div class="tl"><a href="${esc(it.url)}" target="_blank" rel="noopener">Official text ↗</a>${it.home ? `<a href="../../${esc(it.home)}">Full entry on this site</a>` : ""}<span class="tag">${it.tags.map(t => esc(tags[t])).join(" · ")}</span></div></article>`;
+  };
+  const draw = () => {
+    document.querySelectorAll(".tchip").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === st.tag ? "true" : "false"));
+    const q = st.q.toLowerCase().trim();
+    const hit = D.items.filter(it => (!st.tag || it.tags.includes(st.tag)) && (!st.g || it.group === st.g) &&
+      (!q || [it.title, it.issuer, it.applies, ...it.points].join(" ").toLowerCase().includes(q)));
+    $("#tcount").textContent = `${hit.length} of ${D.items.length}`;
+    $("#list").innerHTML = hit.length ? D.meta.groups.map(g => { const xs = hit.filter(it => it.group === g); return xs.length ? `<section class="tgrp"><h2>${esc(g)}</h2>${xs.map(card).join("")}</section>` : ""; }).join("")
+      : `<p class="tempty">Nothing matches. Clear the filter or pick another question.</p>`;
+  };
+  $("#tags").addEventListener("click", e => { const b = e.target.closest(".tchip"); if (!b) return; st.tag = b.dataset.t; history.replaceState(null, "", st.tag ? "#q=" + st.tag : location.pathname); draw(); });
+  $("#tq").addEventListener("input", e => { st.q = e.target.value; draw(); });
+  $("#tg").addEventListener("change", e => { st.g = e.target.value; draw(); });
+  draw();
+  const a = document.getElementById("asof"); if (a) a.textContent = "As on " + fmtDate(D.meta.as_of);
+})();
+</script>
+</body>
+</html>

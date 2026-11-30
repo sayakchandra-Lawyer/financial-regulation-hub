@@ -1,0 +1,581 @@
+{
+  "meta": {
+    "title": "Advertising, marketing and selling",
+    "as_of": "2026-11-30",
+    "notes": [
+      "Pension products: PFRDA's Point of Presence rules on marketing and sale apply to firms registered as Points of Presence. They are not covered on this site yet."
+    ],
+    "tags": {
+      "ads": "Advertisement content",
+      "influencers": "Influencers and endorsements",
+      "social": "Social media",
+      "calls": "Calls, messages and consent",
+      "digital": "Apps, websites and dark patterns",
+      "selling": "Selling and mis-selling",
+      "fundraising": "Deposits and fundraising"
+    },
+    "groups": [
+      "RBI",
+      "SEBI",
+      "Stock exchanges",
+      "IRDAI",
+      "NHB / HFCs",
+      "IFSCA",
+      "Consumer law",
+      "Self-regulation and media",
+      "Calls, messages and data",
+      "Deposits and fundraising"
+    ]
+  },
+  "items": [
+    {
+      "id": "RBI-RBC-2026",
+      "group": "RBI",
+      "issuer": "RBI",
+      "kind": "Directions",
+      "title": "RBI (NBFCs – Responsible Business Conduct) Second Amendment Directions, 2026",
+      "date": "2026-06-15",
+      "effective": "2027-01-01",
+      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13493&Mode=0",
+      "home": "rbi/i/MD-RBC/",
+      "applies": "All NBFCs including HFCs, except CICs, NBFC-AAs, NOFHCs and NBFCs with no customer interface. The new chapter also applies to NBFC-P2P, mortgage guarantee companies and standalone primary dealers.",
+      "tags": [
+        "ads",
+        "selling",
+        "digital",
+        "calls",
+        "influencers"
+      ],
+      "points": [
+        "New Chapter IIIA (paras 101A to 101ZA) on advertising, marketing and sale of own and third-party products, in force from 1 January 2027.",
+        "Advertising must be clear and factual and disclose the interest rate and fees; a third-party product must not be advertised as the NBFC's own (paras 101J, 101K).",
+        "Promotional messages only with explicit consent, and unsubscribing must be easy (paras 101L, 101M).",
+        "Code of conduct for staff, DSAs, DMAs and sub-agents; calls or visits normally between 09:00 and 19:00 hours; DND preferences respected; DSA/DMA list on the website, updated within seven calendar days (paras 101C, 101F, 101N).",
+        "Explicit consent for each product, with 'No' as the default choice; suitability check for products not suitable for all customers; no compulsory bundling (paras 101G, 101I, 101P, 101V).",
+        "No dark patterns in apps or websites; user testing and periodic audit; follow the CCPA dark patterns guidelines (para 101X, Annex III).",
+        "Feedback within 30 days of sale; full refund and compensation where mis-selling is established (paras 101Y, 101Z)."
+      ]
+    },
+    {
+      "id": "RBI-FINSVC",
+      "group": "RBI",
+      "issuer": "RBI",
+      "kind": "Directions",
+      "title": "RBI (NBFCs – Undertaking of Financial Services) Directions, 2025",
+      "date": "2025-11-28",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12961",
+      "home": "rbi/i/MD-FINSVC/",
+      "applies": "NBFCs that distribute insurance, mutual funds or other third-party financial products.",
+      "tags": [
+        "selling"
+      ],
+      "points": [
+        "Board-approved policy for mutual fund distribution covering appropriateness, suitability and grievance redressal (para 6).",
+        "In mutual fund distribution the NBFC acts only as agent, offers no assured returns and follows SEBI rules (para 50).",
+        "RBI issued a companion amendment on 15 June 2026 alongside the conduct chapter above."
+      ]
+    },
+    {
+      "id": "RBI-CREDIT",
+      "group": "RBI",
+      "issuer": "RBI",
+      "kind": "Directions",
+      "title": "RBI (NBFCs – Credit Facilities) Directions, 2025: digital lending",
+      "date": "2025-11-28",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12957",
+      "home": "rbi/i/MD-CREDIT/",
+      "applies": "NBFCs lending through digital channels, lending service providers (LSPs) or digital lending apps (DLAs).",
+      "tags": [
+        "digital",
+        "selling"
+      ],
+      "points": [
+        "Website must list products, LSPs, DLAs and the grievance officer (para 9(4)).",
+        "Data collection by a DLA must be need-based, with explicit consent and an audit trail (para 13(1)).",
+        "All DLAs must be reported on RBI's CIMS portal (para 18(1))."
+      ]
+    },
+    {
+      "id": "RBI-CARDS",
+      "group": "RBI",
+      "issuer": "RBI",
+      "kind": "Directions",
+      "title": "RBI (NBFCs – Credit Cards: Issuance and Conduct) Directions, 2025",
+      "date": "2025-11-28",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12956",
+      "home": "rbi/i/MD-CARDS/",
+      "applies": "NBFCs issuing credit cards, including co-branded cards.",
+      "tags": [
+        "selling",
+        "ads"
+      ],
+      "points": [
+        "No unsolicited cards or upgrades (para 12(4)).",
+        "A co-branding partner's role is limited to marketing and distribution, and the issuer is liable for it (paras 48 to 57)."
+      ]
+    },
+    {
+      "id": "SEBI-ASSOC-2024",
+      "group": "SEBI",
+      "issuer": "SEBI",
+      "kind": "Regulations",
+      "title": "SEBI (Intermediaries) (Amendment) Regulations, 2024: association with persons in prohibited activities",
+      "date": "2024-08-29",
+      "url": "https://www.sebi.gov.in/legal/regulations/aug-2024/securities-and-exchange-board-of-india-intermediaries-amendment-regulations-2024_86338.html",
+      "home": "sebi/i/REG-INTERMED/",
+      "applies": "SEBI-regulated persons, market infrastructure institutions and their agents.",
+      "tags": [
+        "influencers",
+        "social"
+      ],
+      "points": [
+        "Bars regulated persons and their agents from associating, directly or indirectly, with anyone who gives securities advice or recommendations, or claims returns or performance, without being registered or permitted by SEBI.",
+        "This is the rule usually described as the curb on finfluencers."
+      ]
+    },
+    {
+      "id": "SEBI-ASSOC-CIR",
+      "group": "SEBI",
+      "issuer": "SEBI",
+      "kind": "Circular",
+      "title": "SEBI circular: Association of persons regulated by the Board and their agents with certain persons",
+      "date": "2024-10-22",
+      "url": "https://www.sebi.gov.in/legal/circulars/oct-2024/association-of-persons-regulated-by-the-board-and-their-agents-with-certain-persons_87837.html",
+      "home": "",
+      "applies": "SEBI-regulated persons and their agents.",
+      "tags": [
+        "influencers",
+        "social"
+      ],
+      "points": [
+        "Implements the August 2024 amendment: what counts as association, and the steps regulated persons must take to end existing arrangements."
+      ]
+    },
+    {
+      "id": "SEBI-ASSOC-CLAR",
+      "group": "SEBI",
+      "issuer": "SEBI",
+      "kind": "Circular",
+      "title": "SEBI circular: Details and clarifications on association with persons engaged in prohibited activities",
+      "date": "2025-01-29",
+      "url": "https://www.sebi.gov.in/legal/circulars/jan-2025/details-clarifications-on-provisions-related-to-association-of-persons-regulated-by-the-board-miis-and-their-agents-with-persons-engaged-in-prohibited-activities_91356.html",
+      "home": "",
+      "applies": "SEBI-regulated persons, market infrastructure institutions and their agents.",
+      "tags": [
+        "influencers",
+        "social"
+      ],
+      "points": [
+        "Clarifies the scope of the prohibition, including when investor education content is permitted and the limits on using recent market prices in it."
+      ]
+    },
+    {
+      "id": "SEBI-SMP-2026",
+      "group": "SEBI",
+      "issuer": "SEBI",
+      "kind": "Circular",
+      "title": "SEBI circular: Disclosure of registered name and registration number by regulated entities and their agents on social media platforms",
+      "date": "2026-02-26",
+      "url": "https://www.sebi.gov.in/legal/circulars/feb-2026/ease-of-doing-investment-eodi-disclosure-of-registered-name-and-registration-number-by-sebi-regulated-entities-and-their-agents-on-social-media-platforms-smps-_100005.html",
+      "home": "",
+      "applies": "SEBI-regulated entities and their agents with a social media presence.",
+      "tags": [
+        "social",
+        "ads"
+      ],
+      "points": [
+        "Requires the registered name and SEBI registration number to be shown on social media accounts and content of regulated entities and their agents."
+      ]
+    },
+    {
+      "id": "SEBI-IARA-ADV",
+      "group": "SEBI",
+      "issuer": "SEBI",
+      "kind": "Circular",
+      "title": "SEBI circular: Advertisement code for Investment Advisers (IA) and Research Analysts (RA)",
+      "date": "2023-04-05",
+      "url": "https://www.sebi.gov.in/legal/circulars/apr-2023/advertisement-code-for-investment-advisers-ia-and-research-analysts-ra-_69798.html",
+      "home": "sebi/i/REG-IA/",
+      "applies": "Registered investment advisers and research analysts.",
+      "tags": [
+        "ads",
+        "social"
+      ],
+      "points": [
+        "Sets the advertisement code for investment advisers and research analysts. Read it with the current IA and RA Regulations, which have since been amended."
+      ]
+    },
+    {
+      "id": "SEBI-MF",
+      "group": "SEBI",
+      "issuer": "SEBI",
+      "kind": "Master Circular",
+      "title": "Master Circular for Mutual Funds (advertisements by mutual funds)",
+      "date": "2026-03-20",
+      "url": "https://www.sebi.gov.in/legal/master-circulars/mar-2026/master-circular-for-mutual-funds_100491.html",
+      "home": "sebi/i/MC-MF/",
+      "applies": "Asset management companies; distributors through the AMC and AMFI.",
+      "tags": [
+        "ads"
+      ],
+      "points": [
+        "Mutual fund advertisements follow the advertisement code under the Mutual Funds Regulations and the advertising provisions of the Master Circular."
+      ]
+    },
+    {
+      "id": "NSE-ADV",
+      "group": "Stock exchanges",
+      "issuer": "NSE",
+      "kind": "Exchange FAQ",
+      "title": "NSE: FAQs on Advertisements by Member (updated 19 October 2026)",
+      "date": "2026-10-19",
+      "url": "https://nsearchives.nseindia.com//web/mediaattachment/2026-10/FAQ-ADVERTISEMENT_20261019183013.pdf",
+      "home": "",
+      "applies": "NSE trading members (stock brokers).",
+      "tags": [
+        "ads",
+        "social",
+        "influencers"
+      ],
+      "points": [
+        "Prior exchange approval for member websites and social media content that promotes products or brokerage plans or solicits account opening, including third-party and influencer content linking to the broker.",
+        "Influencer videos linking to a broker's site must carry the standard warning, shown for at least five seconds.",
+        "Exemptions include approved ads reused within 180 days and educational content; disciplinary action follows NSE circular NSE/INSP/73792 of 17 April 2026."
+      ]
+    },
+    {
+      "id": "BSE-ADV",
+      "group": "Stock exchanges",
+      "issuer": "BSE",
+      "kind": "Exchange FAQ",
+      "title": "BSE: FAQs on advertisements by stock brokers",
+      "date": "",
+      "url": "https://bseindia.com/downloads1/Advertisement_FAQ.pdf",
+      "home": "",
+      "applies": "BSE trading members (stock brokers).",
+      "tags": [
+        "ads",
+        "social"
+      ],
+      "points": [
+        "BSE's guidance on the advertisement code for stock brokers, including when an advertisement needs the exchange's prior approval."
+      ]
+    },
+    {
+      "id": "IRDAI-PPHI",
+      "group": "IRDAI",
+      "issuer": "IRDAI",
+      "kind": "Regulations",
+      "title": "IRDAI (Protection of Policyholders' Interests, Operations and Allied Matters of Insurers) Regulations, 2024",
+      "date": "2024-03-20",
+      "url": "https://irdai.gov.in/documents/37343/366405/%E0%A4%86%E0%A4%88%E0%A4%86%E0%A4%B0%E0%A4%A1%E0%A5%80%E0%A4%8F%E0%A4%86%E0%A4%88+%28%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A4%BF%E0%A4%B8%E0%A5%80%E0%A4%A7%E0%A4%BE%E0%A4%B0%E0%A4%95%E0%A5%8B%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%8B%E0%A4%82+%E0%A4%95%E0%A4%BE+%E0%A4%B8%E0%A4%82%E0%A4%B0%E0%A4%95%E0%A5%8D%E0%A4%B7%E0%A4%A3%2C+%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%A8+%E0%A4%94%E0%A4%B0+%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%A6%E0%A5%8D%E0%A4%A7+%E0%A4%95%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%AF%29+%E0%A4%B5%E0%A4%BF%E0%A4%A8%E0%A4%BF%E0%A4%AF%E0%A4%AE%2C+2024+_+IRDAI+%28Protection+of+Policyholder%27s+Interests%2C+operations+and+allied+matters+of+insurers%29+Regulations%2C+2024.pdf/330674c5-0adb-4eb7-a399-95d779246ff8?version=1.2&t=1712320815911&download=true",
+      "home": "irdai/i/REG-PPHI/",
+      "applies": "Insurers, and distributors (including NBFCs acting as corporate agents) advertising insurance.",
+      "tags": [
+        "ads",
+        "selling"
+      ],
+      "points": [
+        "Replaced the IRDAI (Insurance Advertisements and Disclosure) Regulations, 2021.",
+        "A distributor's advertisement needs the insurer's prior written approval (regulations 27 to 29)."
+      ]
+    },
+    {
+      "id": "IRDAI-MCOPS",
+      "group": "IRDAI",
+      "issuer": "IRDAI",
+      "kind": "Master Circular",
+      "title": "IRDAI Master Circular on Operations and Allied Matters of Insurers (June 2024)",
+      "date": "2024-06-19",
+      "url": "https://irdai.gov.in/documents/37343/365525/%E0%A4%AC%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%95%E0%A4%B0%E0%A5%8D%E0%A4%A4%E0%A4%BE%E0%A4%93%E0%A4%82+%E0%A4%95%E0%A5%87+%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%9A%E0%A4%BE%E0%A4%B2%E0%A4%A8%E0%A5%8B%E0%A4%82+%E0%A4%94%E0%A4%B0+%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%A6%E0%A5%8D%E0%A4%A7+%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%E0%A5%8B%E0%A4%82+%E0%A4%B8%E0%A4%82%E0%A4%AC%E0%A4%82%E0%A4%A7%E0%A5%80+%E0%A4%AE%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A4%B0+%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A4%A4%E0%A5%8D%E0%A4%B0+_+Master+Circular+on+Operations+and+Allied+Matters+of+Insurers.pdf/c4054914-a999-6bff-630e-2b4bc201f857?version=2.0&t=1723108314217&download=true",
+      "home": "irdai/i/MC-OPS/",
+      "applies": "Insurers and their distribution channels.",
+      "tags": [
+        "ads"
+      ],
+      "points": [
+        "Carries the detailed advertising rules for insurers under the 2024 Regulations."
+      ]
+    },
+    {
+      "id": "NHB-MISSELL",
+      "group": "NHB / HFCs",
+      "issuer": "NHB",
+      "kind": "Advisory",
+      "title": "NHB: Advisory on Mis-selling of Insurance with Housing Loans/Other Loans",
+      "date": "2026-09-24",
+      "url": "https://www.nhb.org.in/wp-content/uploads/2026/09/Advisory-on-Mis-Selling-of-Insurance-with-Housing-Loans-Other-Loans-English-Version-1.pdf",
+      "home": "nhb/i/ADV-INS-2026/",
+      "applies": "Housing finance companies.",
+      "tags": [
+        "selling"
+      ],
+      "points": [
+        "Repeats NHB's concern about insurance being sold with home loans without informed consent (earlier advisories of December 2024 and March 2025)."
+      ]
+    },
+    {
+      "id": "IFSCA-COB",
+      "group": "IFSCA",
+      "issuer": "IFSCA",
+      "kind": "Directions",
+      "title": "IFSCA Banking Handbook: Conduct of Business Directions",
+      "date": "",
+      "url": "https://ifsca.gov.in/Legal/Index/wF6kttc1JR8=",
+      "home": "ifsc/i/HB-BANK/",
+      "applies": "Banking units in GIFT IFSC. Capital market, fund management and insurance units follow their own IFSCA regulations.",
+      "tags": [
+        "ads",
+        "selling"
+      ],
+      "points": [
+        "Conduct of business rules for IFSC banking units, including how they communicate with and promote products to clients."
+      ]
+    },
+    {
+      "id": "CPA-2019",
+      "group": "Consumer law",
+      "issuer": "Parliament",
+      "kind": "Act",
+      "title": "Consumer Protection Act, 2019",
+      "date": "2019-08-09",
+      "url": "https://www.indiacode.nic.in/handle/123456789/15256",
+      "home": "other-laws/i/ACT-CPA/",
+      "applies": "Every advertiser, endorser and service provider, including banks, NBFCs and insurers (financing is a 'service').",
+      "tags": [
+        "ads",
+        "influencers",
+        "selling"
+      ],
+      "points": [
+        "Defines misleading advertisement (s. 2(28)) and unfair trade practice (s. 2(47)).",
+        "The CCPA can order an advertisement withdrawn or modified, and impose a penalty of up to ₹10 lakh, or ₹50 lakh for a repeat contravention, on a manufacturer or endorser (s. 21).",
+        "False or misleading advertisement is also an offence (s. 89)."
+      ]
+    },
+    {
+      "id": "CCPA-ADS-2022",
+      "group": "Consumer law",
+      "issuer": "CCPA",
+      "kind": "Guidelines",
+      "title": "Guidelines for Prevention of Misleading Advertisements and Endorsements for Misleading Advertisements, 2022",
+      "date": "2022-06-09",
+      "url": "https://pib.gov.in/PressReleasePage.aspx?PRID=1832906",
+      "home": "",
+      "applies": "Manufacturers, service providers, advertisers, advertising agencies and endorsers.",
+      "tags": [
+        "ads",
+        "influencers"
+      ],
+      "points": [
+        "Conditions for a valid advertisement; rules on bait advertising, surrogate advertising and free claims.",
+        "Disclaimers must not hide material information and must be in the same language as the claim.",
+        "Endorsers must disclose material connections; penalties under s. 21 of the Act, and endorsers can be barred for up to one year (three for a repeat)."
+      ]
+    },
+    {
+      "id": "DOCA-ENDORSE-2023",
+      "group": "Consumer law",
+      "issuer": "Department of Consumer Affairs",
+      "kind": "Guidance",
+      "title": "Endorsements Know-hows! Guidelines for celebrities, influencers and virtual influencers",
+      "date": "2023-03-06",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=1904528",
+      "home": "",
+      "applies": "Celebrities, influencers and virtual influencers endorsing products or services.",
+      "tags": [
+        "influencers",
+        "social"
+      ],
+      "points": [
+        "Paid or barter endorsements must be disclosed with words such as 'advertisement', 'ad', 'sponsored', 'collaboration' or 'partnership'.",
+        "Disclosures must be clear and prominent, and endorsers should have used the product and check that claims can be substantiated."
+      ]
+    },
+    {
+      "id": "CCPA-DARK-2023",
+      "group": "Consumer law",
+      "issuer": "CCPA",
+      "kind": "Guidelines",
+      "title": "Guidelines for Prevention and Regulation of Dark Patterns, 2023",
+      "date": "2023-11-30",
+      "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13493&Mode=0",
+      "home": "",
+      "applies": "All platforms, advertisers and sellers. For NBFCs, RBI makes them binding from 1 January 2027.",
+      "tags": [
+        "digital"
+      ],
+      "points": [
+        "Lists dark patterns such as false urgency, basket sneaking, confirm shaming, forced action, subscription traps, interface interference, drip pricing, disguised ads and nagging.",
+        "The link is to RBI's 2026 amendment, which adopts these guidelines for NBFCs and lists the patterns most relevant to lending in its Annex III."
+      ]
+    },
+    {
+      "id": "ASCI-CODE",
+      "group": "Self-regulation and media",
+      "issuer": "ASCI",
+      "kind": "Self-regulatory code",
+      "selfreg": true,
+      "title": "ASCI Code for Self-Regulation of Advertising Content",
+      "date": "",
+      "url": "https://www.ascionline.in/the-asci-code",
+      "home": "",
+      "applies": "ASCI members by agreement; all advertisers on cable TV through the Cable Television Networks Rules.",
+      "tags": [
+        "ads"
+      ],
+      "points": [
+        "Advertisements must be truthful and honest, not offensive, not harmful, and fair in competition.",
+        "The code is self-regulatory: ASCI complaints lead to modification or withdrawal requests, and non-compliance can be referred to regulators."
+      ]
+    },
+    {
+      "id": "ASCI-INFL",
+      "group": "Self-regulation and media",
+      "issuer": "ASCI",
+      "kind": "Self-regulatory guidelines",
+      "selfreg": true,
+      "title": "ASCI Guidelines for Influencer Advertising in Digital Media (with the 2023 finance and health addendum)",
+      "date": "2023-08-17",
+      "url": "https://www.ascionline.in/social/wp-content/uploads/2025/04/ASCI-Influencer-Guidelines.pdf",
+      "home": "",
+      "applies": "Influencers and the brands that engage them.",
+      "tags": [
+        "influencers",
+        "social"
+      ],
+      "points": [
+        "Promotional content must carry a clear disclosure label.",
+        "Influencers giving advice on stocks or investments must be registered with SEBI and show their registration number with their name and qualifications; other financial advice needs a relevant qualification (for example an IRDAI licence, CA or CS).",
+        "Influencers without these qualifications may share generic information that is not technical advice."
+      ]
+    },
+    {
+      "id": "CABLE-ADCODE",
+      "group": "Self-regulation and media",
+      "issuer": "Ministry of Information and Broadcasting",
+      "kind": "Rules",
+      "title": "Cable Television Networks Rules, 1994: Advertising Code (rule 7)",
+      "date": "2025-01-02",
+      "url": "https://www.mib.gov.in/sites/default/files/2025-01/programme-and-advertising-code-as-on-02.01.2025.pdf",
+      "home": "",
+      "applies": "Advertisements carried on cable television.",
+      "tags": [
+        "ads"
+      ],
+      "points": [
+        "Rule 7(9) bars any advertisement that violates the ASCI code, which makes the code binding for television advertising."
+      ]
+    },
+    {
+      "id": "TRAI-TCCCPR",
+      "group": "Calls, messages and data",
+      "issuer": "TRAI",
+      "kind": "Regulations",
+      "title": "Telecom Commercial Communications Customer Preference Regulations, 2018 (consolidated to the Third Amendment, 2026)",
+      "date": "2026-11-10",
+      "url": "https://www.trai.gov.in/sites/default/files/2026-11/CR_10112026.pdf",
+      "home": "",
+      "applies": "Every business that sends promotional, service or transactional calls or messages, through registered senders and telemarketers.",
+      "tags": [
+        "calls"
+      ],
+      "points": [
+        "A commercial communication includes an advertisement for a business or investment opportunity.",
+        "Senders and headers must be registered; promotional messages need consent or must respect the customer's preference, and must offer an opt-out.",
+        "The Fourth Amendment of 4 November 2026 defers regulation 35A, inserted by the Third Amendment, to a date TRAI will notify."
+      ]
+    },
+    {
+      "id": "TRAI-1600",
+      "group": "Calls, messages and data",
+      "issuer": "IRDAI and NHB",
+      "kind": "Circulars",
+      "title": "1600-series numbers for service and transactional calls (IRDAI circular of 7 January 2026; NHB advisory of 7 July 2026)",
+      "date": "2026-07-07",
+      "url": "https://www.nhb.org.in/wp-content/uploads/2026/07/Advisory_English-Version-1.pdf",
+      "home": "nhb/i/ADV-CALLS-2026/",
+      "applies": "Insurers and HFCs (and, under TRAI and DoT directions, other financial institutions).",
+      "tags": [
+        "calls"
+      ],
+      "points": [
+        "Service and transactional calls must come from the designated 1600-series numbers, and promotional calls from the 140-series, so customers can tell them apart."
+      ]
+    },
+    {
+      "id": "DPDP",
+      "group": "Calls, messages and data",
+      "issuer": "Parliament / MeitY",
+      "kind": "Act and Rules",
+      "title": "Digital Personal Data Protection Act, 2023 and Rules, 2025",
+      "date": "2023-08-11",
+      "url": "https://www.indiacode.nic.in/handle/123456789/19939",
+      "home": "dpdp/i/ACT-DPDP/",
+      "applies": "Anyone processing digital personal data, including for marketing.",
+      "tags": [
+        "calls",
+        "digital"
+      ],
+      "points": [
+        "Using customer data for marketing needs a lawful basis, normally consent given after a clear notice.",
+        "Most obligations on data fiduciaries are notified but come into force later; see the DPDP section for dates."
+      ]
+    },
+    {
+      "id": "BUDS",
+      "group": "Deposits and fundraising",
+      "issuer": "Parliament",
+      "kind": "Act",
+      "title": "Banning of Unregulated Deposit Schemes Act, 2019",
+      "date": "2019-07-31",
+      "url": "https://indiacode.gov.in/handle/123456789/496446",
+      "home": "other-laws/i/ACT-BUDS/",
+      "applies": "Anyone soliciting or promoting deposit schemes.",
+      "tags": [
+        "ads",
+        "fundraising"
+      ],
+      "points": [
+        "Bans unregulated deposit schemes and their promotion.",
+        "Bars false, deceptive or misleading statements made to induce people to invest in an unregulated scheme (s. 5)."
+      ]
+    },
+    {
+      "id": "CA-42-7",
+      "group": "Deposits and fundraising",
+      "issuer": "Parliament",
+      "kind": "Act",
+      "title": "Companies Act, 2013, s. 42(7): no public advertisement of a private placement",
+      "date": "",
+      "url": "https://www.indiacode.nic.in/handle/123456789/2114",
+      "home": "companies/i/CA-DEB/",
+      "applies": "Every company, including NBFCs, issuing securities on private placement (for example NCDs).",
+      "tags": [
+        "ads",
+        "fundraising"
+      ],
+      "points": [
+        "A private placement must not be publicly advertised, and no media, marketing or distribution channels or agents may be used to tell the public at large about it."
+      ]
+    },
+    {
+      "id": "RBI-DEP",
+      "group": "Deposits and fundraising",
+      "issuer": "RBI",
+      "kind": "Directions",
+      "title": "RBI (NBFCs – Acceptance of Public Deposits) Directions, 2025",
+      "date": "2025-11-28",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12958",
+      "home": "rbi/i/MD-DEP/",
+      "applies": "Deposit-taking NBFCs.",
+      "tags": [
+        "ads",
+        "fundraising"
+      ],
+      "points": [
+        "Sets what a deposit-taking NBFC must state when it invites or advertises for public deposits."
+      ]
+    }
+  ]
+}

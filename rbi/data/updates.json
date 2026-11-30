@@ -401,6 +401,38 @@
    },
    "actions": [],
    "weight": 1
+  },
+  {
+   "id": "U-2026-06-15-RBC-ADV",
+   "date": "2026-06-15",
+   "kind": "Amendment Directions",
+   "title": "Responsible Business Conduct: new chapter on advertising, marketing and sale of financial products, mis-selling and dark patterns (in force 01-01-2027)",
+   "ref": "RBI/2026-27/123; DOR.MCS.REC.No.102/01-01-039/2026-27",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13493&Mode=0",
+   "effective": "2027-01-01",
+   "instrument": "MD-RBC",
+   "applies": "All NBFCs including HFCs, except CICs, NBFC-AAs, NOFHCs and NBFCs with no customer interface; Chapter IIIA also applies to NBFC-P2P, mortgage guarantee companies and standalone primary dealers.",
+   "changes": [
+    "Inserts Chapter IIIA (paras 101A to 101ZA) and Annex III (illustrative dark patterns) into the Responsible Business Conduct Directions, 2025.",
+    "Requires a policy on advertising, marketing and sale; a code of conduct for staff, DSAs/DMAs and sub-agents; explicit consent with a default of 'No'; suitability checks; no compulsory bundling; feedback within 30 days of sale; and refund plus compensation where mis-selling is established.",
+    "Bars dark patterns and requires compliance with the CCPA dark patterns guidelines and the TRAI commercial communication regulations."
+   ],
+   "impact": {
+    "UL NBFC": {
+     "level": "High",
+     "text": "Policy, sales scripts, digital journeys, consent screens and DSA arrangements need review before 01-01-2027."
+    },
+    "HFC": {
+     "level": "High",
+     "text": "Same."
+    }
+   },
+   "actions": [
+    "Adopt the advertising, marketing and sale policy and the code of conduct.",
+    "Audit app and web journeys for dark patterns and default consent settings.",
+    "Publish the DSA/DMA list and set up the post-sale feedback and mis-selling refund process."
+   ],
+   "weight": 3
   }
  ]
 }
