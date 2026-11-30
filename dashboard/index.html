@@ -16,8 +16,8 @@
 .dh .who{flex:1;min-width:280px}
 .dh .who .eyebrow{display:flex;gap:8px;align-items:center}
 .dh h1{margin:6px 0 0;font-size:clamp(28px,4vw,40px)}
-.esw{position:relative;display:inline-flex;align-items:center;max-width:100%}
-.esw select{appearance:none;-webkit-appearance:none;font:500 clamp(28px,4vw,40px)/1.15 var(--f-d);color:var(--ink);background:none;border:0;border-bottom:2px dashed var(--line);padding:0 34px 2px 0;cursor:pointer;max-width:100%;text-overflow:ellipsis}
+.dh .who{min-width:0}.esw{position:relative;display:inline-flex;align-items:center;max-width:100%;min-width:0}
+.esw select{appearance:none;-webkit-appearance:none;font:500 clamp(28px,4vw,40px)/1.15 var(--f-d);color:var(--ink);background:none;border:0;border-bottom:2px dashed var(--line);padding:0 34px 2px 0;cursor:pointer;max-width:100%;min-width:0;text-overflow:ellipsis;white-space:nowrap;overflow:hidden}
 .esw select:hover,.esw select:focus-visible{border-bottom-color:var(--accent);outline:0}
 .esw svg{position:absolute;right:4px;pointer-events:none;color:var(--muted)}
 .esw select option{font:15px var(--f-b)}
