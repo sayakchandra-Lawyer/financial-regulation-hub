@@ -246,4 +246,25 @@ These are the rows with a blank `file` column in `_catalogue.tsv`. The notes on 
 | PID-BR-AMD2013 | fetched | Fetched 27-11-2026 from the new India Code (indiacode.gov.in REST API; item found by search, file link taken from the item's bundle). State: Bihar. Hindi Gazette text. |
 | PID-BR-AMD2017 | fetched | Fetched 27-11-2026 from the new India Code (indiacode.gov.in REST API; item found by search, file link taken from the item's bundle). State: Bihar. Hindi Gazette text. |
 
-Fetched: 78 of 85 rows.
+| ECOM-RULES-2020 | fetched | Batch4 30-11-2026. Principal rules as notified (consumeraffairs.gov.in; consumeraffairs.nic.in redirects here) |
+| ECOM-RULES-2020-CORRIGENDUM | fetched | Batch4 30-11-2026.  |
+| ECOM-AMD-2021 | fetched | Batch4 30-11-2026. Final notified amendment |
+| ECOM-AMD-2026 | fetched | Batch4 30-11-2026. Final notified amendment; G.S.R. number not legible in PDF text layer - check PDF. No consolidated version of E-Commerce Rules on DoCA site; June 2021 draft amendments never notified (not downloaded) |
+| ITR-2021-UPDATED-20260210-CORR | fetched | Batch4 30-11-2026. LATEST MeitY consolidated version (unofficial consolidation by MeitY) |
+| ITR-2021-UPDATED-20260210 | fetched | Batch4 30-11-2026. Superseded by -CORR version |
+| ITR-2021-UPDATED-20251022 | fetched | Batch4 30-11-2026. Historical consolidation |
+| ITR-2021-UPDATED-20230406 | fetched | Batch4 30-11-2026. Historical consolidation |
+| ITR-2021-UPDATED-20221028 | fetched | Batch4 30-11-2026. Historical consolidation |
+| ITR-AMD-2022-GSR794 | fetched | Batch4 30-11-2026. Gazette of India (MeitY site has no standalone copy); GAC rule 3A |
+| ITR-AMD-2023-GSR275 | fetched | Batch4 30-11-2026. Gazette of India; online gaming. Fact-check-unit part of rule 3(1)(b)(v) struck down by Bombay HC (Kunal Kamra, 2024) - not reflected here |
+| ITR-AMD-2025-R3-1-d | fetched | Batch4 30-11-2026.  |
+| ITR-AMD-2026-SGI | fetched | Batch4 30-11-2026.  |
+| ITR-AMD-2026-SGI-CORRIGENDA | fetched | Batch4 30-11-2026.  |
+| ITR-FAQ-2026-SGI | fetched | Batch4 30-11-2026. Guidance, not law |
+| ITR-GAC-20260206 | fetched | Batch4 30-11-2026. GAC membership notification, not an amendment to the Rules |
+| IRDAI-REG-WA | fetched | Batch4 30-11-2026. Copied from IRDAI-Hub (REG-WA) |
+| IRDAI-REG-WA-AMD2020 | fetched | Batch4 30-11-2026. Copied from IRDAI-Hub |
+| IRDAI-REG-INTERMED-AMD2026 | fetched | Batch4 30-11-2026. Copied from IRDAI-Hub; omnibus, also amends CA/broker/IMF regs |
+| IRDAI-ISNP-GDL-2017 | fetched | Batch4 30-11-2026. Still listed on irdai.gov.in Guidelines page (not archived); not in repeal lists of 2024 master circulars checked in IRDAI-Hub |
+
+Fetched: 98 of 105 rows (incl. 20 batch4 rows added 30-11-2026).
