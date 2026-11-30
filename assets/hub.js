@@ -120,7 +120,7 @@ function renderChrome(hub, opts) {
   const L = (id, label) => byId[id] ? [root + byId[id].href, label || byId[id].short, id] : null;
   const MENU = [
     ["research", "Research", [["By regulator or law", live.filter(s => s.id !== "jud").map(s => L(s.id, s.id === "exchanges" ? "Stock exchanges" : s.id === "laws" ? "Other relevant laws" : s.short))],
-      ["Research tools", [[root + "results/", "Search everything", "results"], [root + "#defs", "Defined terms across regulators", "defs"], L("jud", "Financial Law Reporter"), L("guides", "Task guides")]]]],
+      ["Research tools", [[root + "results/", "Search everything", "results"], [root + "#defs", "Defined terms across regulators", "defs"], L("jud", "Financial Law Reporter"), L("guides", "Task guides"), L("topic-ads", "Advertising and marketing rules")]]]],
     ["entity", "My Entity", [["Your business", [L("entity", "My Regulatory Universe"), L("dashboard", "My dashboard")]], ["Your workspace", [[root + "watchlist/", "Watchlist", "watchlist"], L("collections", "Collections")]]]],
     ["monitor", "Monitor", [["What is changing", [[root + "#nb", "Latest changes", "latest"], [root + "#updh", "What changed this month", "month"], L("calendar", "Regulatory Clock"), [root + "diff/", "Regulatory Diff", "diff"]]], ["Stay informed", [[root + "follow/", "Follow updates (RSS)", "follow"]]]]],
     ["intel", "Intelligence", [["Analysis", [hub.ai_endpoint ? [root + "#clerk", "Counsel’s Clerk", "clerk"] : null, L("newsletter", "Monthly newsletter"), L("faq", "Common questions")]]]]

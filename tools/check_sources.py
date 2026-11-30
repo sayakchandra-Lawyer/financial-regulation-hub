@@ -51,6 +51,18 @@ for f in sorted(glob.glob(os.path.join(ROOT, "newsletter", "data", "*.json"))):
         if not url: problems.append(f"{name}: {label} has no source link")
         elif bad_url(url): problems.append(f"{name}: {label} source link is not a plain https URL: {url}")
         elif not official(url): problems.append(f"{name}: {label} source link is not an official site: {url}")
+# Topic pages (topics/<slug>/data/topic.json): every item links to its issuer. ASCI is self-regulatory and
+# must be labelled as such; TRAI, MIB and the Department of Consumer Affairs are added for these pages.
+TOPIC_EXTRA = ("trai.gov.in", "mib.gov.in", "consumeraffairs.nic.in", "consumeraffairs.gov.in", "ascionline.in")
+for f in sorted(glob.glob(os.path.join(ROOT, "topics", "*", "data", "topic.json"))):
+    name = os.path.relpath(f, ROOT)
+    for it in json.load(open(f, encoding="utf-8")).get("items", []):
+        url, h = it.get("url"), urlparse(it.get("url") or "").netloc.lower()
+        if not url or bad_url(url): problems.append(f"{name}: {it.get('id')} has no plain https source link")
+        elif not (official(url) or any(h == d or h.endswith("." + d) for d in TOPIC_EXTRA)):
+            problems.append(f"{name}: {it.get('id')} source link is not the issuer's site: {url}")
+        elif "ascionline.in" in h and not it.get("selfreg"):
+            problems.append(f"{name}: {it.get('id')} links to ASCI but is not labelled self-regulatory")
 nf = os.path.join(ROOT, "news.json")
 if os.path.exists(nf):
     for n in json.load(open(nf, encoding="utf-8")).get("items", []):
