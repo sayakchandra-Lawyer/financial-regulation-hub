@@ -2,8 +2,8 @@
  "meta": {
   "title": "IRDAI rules for insurers and insurance distributors",
   "as_of": "2026-11-25",
-  "count": 49,
-  "in_force": 41,
+  "count": 51,
+  "in_force": 43,
   "lenses": [
    {
     "id": "ENT-LIFE",
@@ -342,6 +342,28 @@
    "url": "https://irdai.gov.in/faqs-on-insurance-intermediaries-amendment-regulations-2026",
    "issue_date": "2026-08-01",
    "updated_as_on": "not stated"
+  },
+  {
+   "id": "REG-WA",
+   "label": "Insurance web aggregators",
+   "title": "IRDAI (Insurance Web Aggregators) Regulations, 2017 (as amended in 2019 and 2026)",
+   "group": "Distribution: agents and corporate agents",
+   "type": "Regulation",
+   "status": "In force (amended 31-07-2026)",
+   "url": "https://irdai.gov.in/documents/37343/366405/Amendment+of+Insurance+Web+Aggregator+Regulations%2C+2017.pdf/88250a58-e00f-2443-a7e7-90d5b73f64f3?version=1.1&t=1665122365434&download=true",
+   "issue_date": "2017-04-13",
+   "updated_as_on": "2026-07-31"
+  },
+  {
+   "id": "GDL-ISNP",
+   "label": "Insurance e-commerce (ISNP)",
+   "title": "Guidelines on Insurance e-commerce (Insurance Self-Network Platforms), 2017",
+   "group": "Distribution: agents and corporate agents",
+   "type": "Guidelines",
+   "status": "In force",
+   "url": "https://irdai.gov.in/documents/37343/366029/Guidelines+on+insurance+e-commerce.pdf/c04acf6f-14aa-d9f6-f768-74eb5a2b8d85?version=1.1&t=1665039626102&download=true",
+   "issue_date": "2017-03-09",
+   "updated_as_on": "2017-03-09"
   },
   {
    "id": "REG-AGENT",
@@ -1290,6 +1312,90 @@
   {
    "source": "FAQ-INTERMED-2026",
    "target": "REG-INTERMED-AMD2026",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "REG-WA",
+   "target": "ENT-CA",
+   "relation": "applies_to",
+   "basis": "Insurance web aggregators: companies or LLPs registered with IRDAI that run a website or app comparing insurance products and selling them online or by telemarketing; Insurers that engage web aggregators"
+  },
+  {
+   "source": "REG-WA",
+   "target": "ACT-INS",
+   "relation": "issued_under",
+   "basis": "Insurance Act, 1938 and IRDA Act, 1999"
+  },
+  {
+   "source": "REG-WA",
+   "target": "REG-INTERMED-AMD2026",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "REG-WA",
+   "target": "FAQ-INTERMED-2026",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "REG-WA",
+   "target": "GDL-ISNP",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "REG-WA",
+   "target": "REG-EOM",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "GDL-ISNP",
+   "target": "ENT-LIFE",
+   "relation": "applies_to",
+   "basis": "Insurers and insurance intermediaries that sell or service insurance through their own website or app (an Insurance Self-Network Platform)"
+  },
+  {
+   "source": "GDL-ISNP",
+   "target": "ENT-HEALTH",
+   "relation": "applies_to",
+   "basis": "Insurers and insurance intermediaries that sell or service insurance through their own website or app (an Insurance Self-Network Platform)"
+  },
+  {
+   "source": "GDL-ISNP",
+   "target": "ENT-CA",
+   "relation": "applies_to",
+   "basis": "Insurers and insurance intermediaries that sell or service insurance through their own website or app (an Insurance Self-Network Platform)"
+  },
+  {
+   "source": "GDL-ISNP",
+   "target": "ACT-INS",
+   "relation": "issued_under",
+   "basis": "Insurance Act, 1938 and IRDA Act, 1999"
+  },
+  {
+   "source": "GDL-ISNP",
+   "target": "REG-WA",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "GDL-ISNP",
+   "target": "REG-CA",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "GDL-ISNP",
+   "target": "MC-PPHI",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "GDL-ISNP",
+   "target": "MC-CYBER",
    "relation": "cross_references",
    "basis": "Named in the instrument"
   },
