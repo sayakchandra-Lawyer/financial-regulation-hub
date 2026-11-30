@@ -236,6 +236,29 @@ deadlines: 2 years: complaint to be filed within two years of the cause of actio
 refs: AMD-RDB-20260813; PMB-LS39-2025-CPA
 defined terms (wording is in the full text): advertisement (s. 2(1)); appropriate laboratory (s. 2(2)); branch office (s. 2(3)); Central Authority (s. 2(4)); complainant (s. 2(5)); complaint (s. 2(6)); consumer (s. 2(7)); consumer dispute (s. 2(8)); consumer rights (s. 2(9)); defect (s. 2(10)); deficiency (s. 2(11)); direct selling (s. 2(13)); Director-General (s. 2(14)); District Commission (s. 2(15)); e-commerce (s. 2(16)); electronic service provider (s. 2(17)); establishment (s. 2(19)); express warranty (s. 2(20)); goods (s. 2(21)); injury (s. 2(23)); manufacturer (s. 2(24)); mediation (s. 2(25)); mediator (s. 2(26)); member (s. 2(27)); National Commission (s. 2(29)); notification (s. 2(30)); person (s. 2(31)); prescribed (s. 2(32)); product (s. 2(33)); product liability (s. 2(34)); product liability action (s. 2(35)); product manufacturer (s. 2(36)); regulations (s. 2(39)); Regulator (s. 2(40)); restrictive trade practice (s. 2(41)); service (s. 2(42)); spurious goods (s. 2(43)); State Commission (s. 2(44)); unfair contract (s. 2(46)); unfair trade practice (s. 2(47)); adulterant (s. 2)
 
+[RULES-ECOM] E-Commerce Rules: online marketplaces | Consumer Protection (E-Commerce) Rules, 2020 (as amended in 2021 and 2026): duties of e-commerce entities, marketplaces and sellers | G.S.R. 462(E); amended by G.S.R. 328(E) of 2021 and G.S.R. 789(E) of 2026 | Rules | In force (2026 amendments apply from 01-01-2027) | issued 2020-07-23 | subject: Consumer protection and State lending laws
+powers: Consumer Protection Act, 2019 s. 101(2)(zg)
+applies: E-commerce entities that own or run a digital platform for selling goods or services, including financial services sold online (rules 2, 3(1)(b)); Marketplace platforms that connect buyers with sellers, and inventory platforms that sell their own products (rule 3(1)(f), (g)); Sellers offering goods or services through a marketplace (rule 6); E-commerce entities outside India that systematically offer goods or services to consumers in India (rule 2(2))
+excluded: Activity of an individual in a personal capacity that is not part of a regular professional or commercial activity (rule 2(1), proviso)
+concepts: Marketplace e-commerce entity: provides a platform to facilitate transactions between buyers and sellers (rule 3(1)(g))
+concepts: Ranking: the prominence given to goods, services or sellers on the platform; the main parameters must be explained (rules 3(1)(j), 5(3)(f))
+concepts: Consent to a purchase must come from an explicit, affirmative action; no pre-ticked boxes (rule 4(9))
+concepts: A marketplace that wants the IT Act s. 79 safe harbour must meet s. 79(2) and (3) and the intermediary rules (rule 5(1))
+duties: rule 4(1): a company or foreign company running a platform appoints a nodal officer or senior functionary resident in India (as substituted in 2021)
+duties: rule 4(2): show the legal name, addresses, website and customer care and grievance officer contacts prominently
+duties: rule 4(3), (11): no unfair trade practices, no unjustified price manipulation and no discrimination between consumers of the same class
+duties: rule 4(4), (5): grievance officer named on the platform; acknowledge complaints within 48 hours and resolve within one month
+duties: rule 5(3): marketplaces show seller details, a complaint ticket number, return, refund and grievance terms, and payment methods with their charges and charge-back options
+duties: rule 5(4): marketplaces disclose in seller terms any differentiated treatment of goods, services or sellers
+duties: rule 6: sellers on a marketplace sign a written contract with it, appoint a grievance officer and give the platform complete price, contract and grievance details
+duties: From 01-01-2027 (G.S.R. 789(E)): label sponsored listings, show the prior price (lowest in the last 30 days) with any price cut, do not manipulate search results, put the seller's name on invoices in the same font size, follow the Dark Patterns Guidelines 2023 with a yearly self-audit certificate, give complainants a copy of the complaint as recorded, and join the National Consumer Helpline convergence process
+duties: From 01-01-2027: a marketplace may not use data it collects to sell goods under its own brand or name, or to promote a seller as associated with it without the consumer's express consent, and may not collect bundled fees for unrelated services (loyalty programmes excepted)
+deadlines: rule 4(5): acknowledge a consumer complaint within 48 hours and resolve it within one month
+deadlines: G.S.R. 789(E): the 2026 amendments apply from 01-01-2027
+breach: rule 8: a breach of the rules is dealt with under the Consumer Protection Act, 2019
+refs: ACT-CPA; RULES-ITINT; ACT-IT
+defined terms (wording is in the full text): Act (rule 2); e-commerce entity (rule 2); grievance (rule 2); GSTIN (rule 2); marketplace e-commerce entity (rule 2); platform (rule 2); ranking (rule 2); user (rule 2)
+
 [MF-TN] Tamil Nadu coercive-recovery law (2025) | Tamil Nadu Money Lending Entities (Prevention of Coercive Actions) Act, 2025, with the 2025 Rules and notifications under ss. 4 and 31 | Tamil Nadu Act 40 of 2025 | State Act | In force | issued 2025-06-09 | subject: Consumer protection and State lending laws
 applies: All money lending entities in Tamil Nadu (microfinance institutions, money lending agencies, firms, persons and digital lending platforms), except banks, RBI-registered NBFCs, co-operative banks and co-operative societies (s. 2); RBI-registered NBFCs, co-operative banks and co-operative societies for the coercive-action provisions only (s. 2 proviso)
 concepts: Micro loan: a loan to a household with annual income up to Rs 3 lakh, or a notified limit (s. 3(g))
@@ -453,6 +476,28 @@ breach: s. 66C: fraudulent or dishonest use of another person's electronic signa
 refs: ACT-BSA; ACT-ICA; ACT-NI; ACT-STAMP
 defined terms (wording is in the full text): addressee (s. 2); adjudicating officer (s. 2); Appellate Tribunal (s. 2); appropriate Government (s. 2); asymmetric crypto system (s. 2); Certifying Authority (s. 2); certification practice statement (s. 2); computer network (s. 2); computer resource (s. 2); computer system (s. 2); Controller (s. 2); cyber cafe (s. 2); data (s. 2); digital signature (s. 2); Digital Signature Certificate (s. 2); Electronic Gazette (s. 2); electronic record (s. 2); information (s. 2); law (s. 2); licence (s. 2); originator (s. 2); prescribed (s. 2); private key (s. 2); public key (s. 2); secure system (s. 2); security procedure (s. 2); subscriber (s. 2); computer data-base (s. 2); computer virus (s. 2); damage (s. 2); computer source code (s. 2); body corporate (s. 2); reasonable security practices and procedures (s. 2); sensitive personal data or information (s. 2); transmit (s. 2); private area (s. 2); publishes (s. 2); under circumstances violating privacy (s. 2); traffic data (s. 2); company (s. 2)
 
+[RULES-ITINT] IT Intermediary Rules: platform due diligence | Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended up to 2026): due diligence and grievance redress by intermediaries | G.S.R. 139(E); amended by G.S.R. 794(E) of 2022, G.S.R. 275(E) of 2023, G.S.R. 775(E) of 2025 and G.S.R. 120(E) of 2026 | Rules | In force (as amended) | issued 2021-02-25 | subject: Electronic contracts and evidence
+powers: Information Technology Act, 2000 ss. 79, 87
+applies: Intermediaries, including online marketplaces and platforms that host or transmit information from users or third parties; Intermediaries that offer tools to create or alter content with AI (synthetically generated information) (rule 3(3))
+concepts: An intermediary that fails to follow these rules loses the IT Act s. 79(1) safe harbour and can be liable under the IT Act and the Bharatiya Nyaya Sanhita (rule 7)
+concepts: Actual knowledge for takedown arises only from a court order or a reasoned written intimation from an authorised government officer (rule 3(1)(d), as substituted from 15-11-2025)
+concepts: Grievance Appellate Committees hear appeals against an intermediary's grievance decisions (rule 3A)
+duties: rule 3(1)(a), (b): publish rules, privacy policy and user agreement, and make reasonable efforts that users do not host or share unlawful content
+duties: rule 3(1)(c): tell users at least once every three months that breaches can lead to suspension, removal of content and penalties (from 20-02-2026)
+duties: rule 3(1)(d): remove or disable unlawful content within three hours of actual knowledge (from 20-02-2026)
+duties: rule 3(1)(i), (l): follow the 2011 reasonable security practices rules and report cyber security incidents to CERT-In
+duties: rule 3(1)(j): give information or assistance to an authorised agency within 72 hours of a written order
+duties: rule 3(2): name a Grievance Officer on the website or app; acknowledge complaints within 24 hours and resolve within 7 days
+duties: rule 3(3): if it offers AI tools, block unlawful synthetic content and label other synthetic content with visible labels and embedded metadata (from 20-02-2026)
+deadlines: rule 3(1)(d): three hours to act on a court order or government intimation
+deadlines: rule 3(2)(a): complaints acknowledged in 24 hours and resolved in 7 days; requests to remove unlawful content resolved in 36 hours
+deadlines: rule 3(2)(b): two hours for content showing nudity or sexual acts of, or impersonating, the complainant
+deadlines: rule 3(1)(g), (h): keep removed content and related records for 180 days, and a user's registration data for 180 days after the account is closed
+deadlines: rule 3A: appeal to the Grievance Appellate Committee within 30 days
+breach: rule 7: non-compliance removes the s. 79(1) exemption from liability for third-party information
+refs: ACT-IT; RULES-ECOM
+defined terms (wording is in the full text): access control mechanism (rule 2); access services (rule 2); Act (rule 2); audio, visual or audio-visual information (rule 2); child (rule 2); committee (rule 2); communication link (rule 2); content (rule 2); content descriptor (rule 2); digital media (rule 2); grievance (rule 2); Grievance Officer (rule 2); Grievance Appellate Committee (rule 2); Ministry (rule 2); news and current affairs content (rule 2); newspaper (rule 2); news aggregator (rule 2); on demand (rule 2); online curated content (rule 2); online game (rule 2); online gaming intermediary (rule 2); online gaming self-regulatory body (rule 2); online real money game (rule 2); permissible online game (rule 2); permissible online real money game (rule 2); person (rule 2); publisher (rule 2); publisher of news and current affairs content (rule 2); publisher of online curated content (rule 2); significant social media intermediary (rule 2); social media intermediary (rule 2); synthetically generated information (rule 2); user (rule 2); user account (rule 2); systematic activity (rule 2)
+
 [ACT-BUDS] BUDS Act: ban on unregulated deposit schemes | Banning of Unregulated Deposit Schemes Act, 2019: ban on unregulated deposit schemes, fraudulent default in regulated schemes, and information to the central database | Act 21 of 2019 | Act | In force | issued 2019-07-31 | subject: Deposits and chit funds
 applies: Deposit takers: individuals, firms, LLPs, companies, associations, trusts, co-operative societies and any other arrangement receiving or soliciting deposits (s. 2(6)); Promoters and persons inducing investment in unregulated schemes
 excluded: Statutory corporations, banking companies, SBI, regional rural banks and co-operative banks are not deposit takers (s. 2(6)); Loans received from banks, public financial institutions, RBI-registered NBFCs, regional financial institutions and insurers, Government and statutory authorities, and partners' capital, are not deposits (s. 2(4))
@@ -484,8 +529,17 @@ duties: Rule 9(1), as substituted in 2016: no first sale of immovable property b
 duties: Rule 9(3)-(4), as amended in 2016: the purchaser pays a 25% deposit, including any earnest money, on the same day or by the next working day, and the balance by the fifteenth day of confirmation or a longer period agreed in writing with the secured creditor, never more than three months; a sale certificate issues on confirmation and payment (rule 9(6))
 duties: Notices may also be served by hand delivery and by electronic mode (rules 3(1), 4(2B) and 8(2A), inserted in 2016); public auction includes e-auction (rules 6(1)(c) and 8(5)(c))
 breach: Rule 9(5): if the purchaser defaults on the balance, the deposit is forfeited and the property is resold
-refs: ACT-SARFAESI; RULES-CERSAI; AMD-SIE-2016
+refs: ACT-SARFAESI; RULES-CERSAI; AMD-SIE-2007; AMD-SIE-2016
 defined terms (wording is in the full text): authorised officer (rule 2); Ordinance (rule 2); Act (rule 2)
+
+[AMD-SIE-2007] Security Interest (Enforcement) Amendment Rules 2007 (S.O. 1837(E)) | Security Interest (Enforcement) Amendment Rules, 2007 (S.O. 1837(E)): seven days to publish the possession notice, approved valuer, refund of surplus to the purchaser | S.O. 1837(E) dated 26-10-2007 | Amendment rules | In force | issued 2007-10-26 | subject: Enforcement and recovery
+applies: Secured creditors and their authorised officers enforcing security under SARFAESI s. 13
+concepts: Approved valuer: a valuer registered under s. 34AB of the Wealth Tax Act, 1957 and approved by the secured creditor's board (rule 2(d))
+duties: Rule 8(2): publish the possession notice in two leading newspapers, one in the vernacular, as soon as possible and not later than seven days from the date of taking possession
+duties: Rule 9(7): pay any surplus of the purchaser's money left after removing encumbrances back to the purchaser within fifteen days of finalising the sale
+duties: Rule 9(8): the authorised officer shall (earlier may) deliver the property to the purchaser free from encumbrances known to the secured creditor
+duties: Rule 10(1): a manager appointed to take over the business must not be an insolvent or a person convicted of an offence involving moral turpitude
+refs: RULES-SIE; ACT-SARFAESI
 
 [AMD-SIE-2016] Security Interest (Enforcement) Amendment Rules 2016 | Security Interest (Enforcement) Amendment Rules, 2016 (G.S.R. 1046(E)): e-service and e-auction, fifteen-day re-sale notice, deposit and balance timelines, lessee applications to the DRT | G.S.R. 1046(E) dated 03-11-2016 | Amendment rules | In force | issued 2016-11-03 | subject: Enforcement and recovery
 applies: Secured creditors and their authorised officers enforcing security under SARFAESI s. 13; Borrowers, and lessees or tenants of secured assets

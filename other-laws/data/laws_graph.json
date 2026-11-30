@@ -81,8 +81,8 @@
    }
   ],
   "as_of": "2026-11-26",
-  "count": 58,
-  "in_force": 53,
+  "count": 60,
+  "in_force": 55,
   "lenses": [
    {
     "id": "ENT-LNDR",
@@ -304,6 +304,17 @@
    "url": "https://www.indiacode.nic.in/handle/123456789/15256",
    "issue_date": "2019-08-09",
    "updated_as_on": "not stated"
+  },
+  {
+   "id": "RULES-ECOM",
+   "label": "E-Commerce Rules: online marketplaces",
+   "title": "Consumer Protection (E-Commerce) Rules, 2020 (as amended in 2021 and 2026): duties of e-commerce entities, marketplaces and sellers",
+   "group": "Consumer protection and State lending laws",
+   "type": "Rules",
+   "status": "In force (2026 amendments apply from 01-01-2027)",
+   "url": "https://consumeraffairs.gov.in/public/upload/files/E%20commerce%20rules_1732703966.pdf",
+   "issue_date": "2020-07-23",
+   "updated_as_on": "2026-09-09"
   },
   {
    "id": "MF-TN",
@@ -568,6 +579,17 @@
    "url": "https://indiacode.gov.in/handle/123456789/496511",
    "issue_date": "2000-06-09",
    "updated_as_on": "2025-06-27"
+  },
+  {
+   "id": "RULES-ITINT",
+   "label": "IT Intermediary Rules: platform due diligence",
+   "title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended up to 2026): due diligence and grievance redress by intermediaries",
+   "group": "Electronic contracts and evidence",
+   "type": "Rules",
+   "status": "In force (as amended)",
+   "url": "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
+   "issue_date": "2021-02-25",
+   "updated_as_on": "2026-02-26"
   },
   {
    "id": "ACT-BUDS",
@@ -1439,6 +1461,36 @@
    "basis": "Named in the instrument"
   },
   {
+   "source": "RULES-ECOM",
+   "target": "ENT-DIG",
+   "relation": "applies_to",
+   "basis": "E-commerce entities that own or run a digital platform for selling goods or services, including financial services sold online (rules 2, 3(1)(b)); Marketplace platforms that connect buyers with sellers, and inventory platforms that sell their own products (rule 3(1)(f), (g)); Sellers offering goods "
+  },
+  {
+   "source": "RULES-ECOM",
+   "target": "ACT-CPA",
+   "relation": "issued_under",
+   "basis": "Made under the parent Act"
+  },
+  {
+   "source": "RULES-ECOM",
+   "target": "ACT-CPA",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "RULES-ECOM",
+   "target": "RULES-ITINT",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "RULES-ECOM",
+   "target": "ACT-IT",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
    "source": "MF-TN",
    "target": "ENT-LNDR",
    "relation": "applies_to",
@@ -2059,6 +2111,30 @@
   {
    "source": "ACT-IT",
    "target": "ACT-STAMP",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "RULES-ITINT",
+   "target": "ENT-DIG",
+   "relation": "applies_to",
+   "basis": "Intermediaries, including online marketplaces and platforms that host or transmit information from users or third parties; Intermediaries that offer tools to create or alter content with AI (synthetically generated information) (rule 3(3))"
+  },
+  {
+   "source": "RULES-ITINT",
+   "target": "ACT-IT",
+   "relation": "issued_under",
+   "basis": "Made under the parent Act"
+  },
+  {
+   "source": "RULES-ITINT",
+   "target": "ACT-IT",
+   "relation": "cross_references",
+   "basis": "Named in the instrument"
+  },
+  {
+   "source": "RULES-ITINT",
+   "target": "RULES-ECOM",
    "relation": "cross_references",
    "basis": "Named in the instrument"
   },

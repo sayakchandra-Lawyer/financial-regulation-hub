@@ -1362,6 +1362,56 @@
     "scope": ""
    }
   ],
+  "RULES-ECOM": [
+   {
+    "term": "Act",
+    "para": "rule 2",
+    "def": "means the Consumer Protection Act, 2019 (35 of 2019);",
+    "scope": ""
+   },
+   {
+    "term": "e-commerce entity",
+    "para": "rule 2",
+    "def": "means any person who owns, operates or manages digital or electronic facility or platform for electronic commerce, but does not include a seller offering his goods or services for sale on a marketplace e-commerce entity;",
+    "scope": ""
+   },
+   {
+    "term": "grievance",
+    "para": "rule 2",
+    "def": "includes any complaints to an e-commerce entity regarding violations of the provisions of the Act and the rules made thereunder;",
+    "scope": ""
+   },
+   {
+    "term": "GSTIN",
+    "para": "rule 2",
+    "def": "means the Goods and Services Tax Identification Number as under the Central Goods and Services Tax Act, 2017 (12 of 2017);",
+    "scope": ""
+   },
+   {
+    "term": "marketplace e-commerce entity",
+    "para": "rule 2",
+    "def": "means an e-commerce entity which provides an information technology platform on a digital or electronic network to facilitate transactions between buyers and sellers;",
+    "scope": ""
+   },
+   {
+    "term": "platform",
+    "para": "rule 2",
+    "def": "means an online interface in the form of any software including a website or a part thereof and applications including mobile applications;",
+    "scope": ""
+   },
+   {
+    "term": "ranking",
+    "para": "rule 2",
+    "def": "means the relative prominence or relevance given to the goods or services offered through a marketplace e-commerce entity as presented, organised or communicated by such entity, irrespective of the technological means used for such presentation, organisation or communication;",
+    "scope": ""
+   },
+   {
+    "term": "user",
+    "para": "rule 2",
+    "def": "means any person who accesses or avails any computer resource of an e-commerce entity.",
+    "scope": ""
+   }
+  ],
   "MF-TN": [
    {
     "term": "borrower",
@@ -2857,6 +2907,218 @@
     "term": "company",
     "para": "s. 2",
     "def": "means any body corporate and includes a firm or other association of individuals;",
+    "scope": ""
+   }
+  ],
+  "RULES-ITINT": [
+   {
+    "term": "access control mechanism",
+    "para": "rule 2",
+    "def": "means any measure, including a technical measure, through which access to online curated content may be restricted based on verification of the identity or age of a user;",
+    "scope": ""
+   },
+   {
+    "term": "access services",
+    "para": "rule 2",
+    "def": "means any measure, including technical measure such as closed captioning, subtitles and audio descriptions, through which the accessibility of online curated content may be improved for persons with disabilities;",
+    "scope": ""
+   },
+   {
+    "term": "Act",
+    "para": "rule 2",
+    "def": "means the Information Technology Act, 2000 (21 of 2000);",
+    "scope": ""
+   },
+   {
+    "term": "audio, visual or audio-visual information",
+    "para": "rule 2",
+    "def": "means any audio, image, photograph, graphic, video, moving visual recording, sound recording or any other audio, visual or audio-visual content, with or without accompanying audio, whether created, generated, modified or altered through any computer resource;",
+    "scope": ""
+   },
+   {
+    "term": "child",
+    "para": "rule 2",
+    "def": "means any person below the age of eighteen years;",
+    "scope": ""
+   },
+   {
+    "term": "committee",
+    "para": "rule 2",
+    "def": "means the Inter-Departmental Committee constituted under rule 14;",
+    "scope": ""
+   },
+   {
+    "term": "communication link",
+    "para": "rule 2",
+    "def": "means a connection between a hypertext or graphical element, and one or more items in the same or different electronic document wherein upon clicking on a hyperlinked item, the user is automatically transferred to the other end of the hyperlink which can be another electronic record or another website or application or graphical element;",
+    "scope": ""
+   },
+   {
+    "term": "content",
+    "para": "rule 2",
+    "def": "means the electronic record defined in clause (t) of section 2 of the Act;",
+    "scope": ""
+   },
+   {
+    "term": "content descriptor",
+    "para": "rule 2",
+    "def": "means the issues and concerns which are relevant to the classification of any online curated content, including discrimination, depiction of illegal or harmful substances, imitable behaviour, nudity, language, sex, violence, fear, threat, horror and other such concerns as specified in the Schedule annexed to the rules; 1 Vide G.S.R. 139(E), dated 25.2.2021, published in the Gazette of India, Extra., Pt. II, Sec.…",
+    "scope": ""
+   },
+   {
+    "term": "digital media",
+    "para": "rule 2",
+    "def": "means digitized content that can be transmitted over the internet or computer networks and includes content received, stored, transmitted, edited or processed by-",
+    "scope": ""
+   },
+   {
+    "term": "grievance",
+    "para": "rule 2",
+    "def": "includes any complaint, whether regarding any content, any duties of an intermediary or publisher under the Act, or other matters pertaining to the computer resource of an intermediary or publisher, as the case may be;",
+    "scope": ""
+   },
+   {
+    "term": "Grievance Officer",
+    "para": "rule 2",
+    "def": "means an officer appointed by the intermediary or the online gaming self-regulatory body or the publisher, as the case may be, for the purposes of these rules;",
+    "scope": ""
+   },
+   {
+    "term": "Grievance Appellate Committee",
+    "para": "rule 2",
+    "def": "means a grievance appellate committee constituted under rule 3A;",
+    "scope": ""
+   },
+   {
+    "term": "Ministry",
+    "para": "rule 2",
+    "def": "means, for the purpose of Part II of these rules unless specified otherwise, the Ministry of Electronics and Information Technology, Government of India, and for the purpose of Part III of these rules, the Ministry of Information and Broadcasting, Government of India;",
+    "scope": ""
+   },
+   {
+    "term": "news and current affairs content",
+    "para": "rule 2",
+    "def": "includes newly received or noteworthy content, including analysis, especially about recent events primarily of socio-political, economic or cultural nature, made available over the internet or computer networks, and any digital media shall be news and current affairs content where the context, substance, purpose, import and meaning of such information is in the nature of news and current affairs content.",
+    "scope": ""
+   },
+   {
+    "term": "newspaper",
+    "para": "rule 2",
+    "def": "means a periodical of loosely folded sheets usually printed on newsprint and brought out daily or at least once in a week, containing information on current events, public news or comments on public news;",
+    "scope": ""
+   },
+   {
+    "term": "news aggregator",
+    "para": "rule 2",
+    "def": "means an entity who, performing a significant role in determining the news and current affairs content being made available, makes available to users a computer resource that enable such users to access the news and current affairs content which is aggregated, curated and presented by such entity.",
+    "scope": ""
+   },
+   {
+    "term": "on demand",
+    "para": "rule 2",
+    "def": "means a system where a user, subscriber or viewer is enabled to access, at a time chosen by such user, any content in electronic form, which is transmitted over a computer resource and is selected by the user;",
+    "scope": ""
+   },
+   {
+    "term": "online curated content",
+    "para": "rule 2",
+    "def": "means any curated catalogue of audio-visual content, other than news and current affairs content, which is owned by, licensed to or contracted to be transmitted by a publisher of online curated content, and made available on demand, including but not limited through subscription, over the internet or computer networks, and includes films, audio visual programmes, documentaries, television programmes, serials,…",
+    "scope": ""
+   },
+   {
+    "term": "online game",
+    "para": "rule 2",
+    "def": "means a game that is offered on the Internet and is accessible by a user through a computer resource or an intermediary.",
+    "scope": ""
+   },
+   {
+    "term": "online gaming intermediary",
+    "para": "rule 2",
+    "def": "means any intermediary that enables the users of its computer resource to access one or more online games;",
+    "scope": ""
+   },
+   {
+    "term": "online gaming self-regulatory body",
+    "para": "rule 2",
+    "def": "means an entity designated as such under rule 4A;",
+    "scope": ""
+   },
+   {
+    "term": "online real money game",
+    "para": "rule 2",
+    "def": "means an online game where a user makes a deposit in cash or kind with the expectation of earning winnings on that deposit.",
+    "scope": ""
+   },
+   {
+    "term": "permissible online game",
+    "para": "rule 2",
+    "def": "means a permissible online real money game or any other online game that is not an online real money game;",
+    "scope": ""
+   },
+   {
+    "term": "permissible online real money game",
+    "para": "rule 2",
+    "def": "means an online real money game verified by an online gaming self-regulatory body under rule 4A;",
+    "scope": ""
+   },
+   {
+    "term": "person",
+    "para": "rule 2",
+    "def": "means a person as defined in sub-section (31) of section 2 of the Income tax",
+    "scope": ""
+   },
+   {
+    "term": "publisher",
+    "para": "rule 2",
+    "def": "means a publisher of news and current affairs content or a publisher of online curated content;",
+    "scope": ""
+   },
+   {
+    "term": "publisher of news and current affairs content",
+    "para": "rule 2",
+    "def": "means an online paper, news portal, news aggregator, news agency and such other entity called by whatever name, which is functionally similar to publishers of news and current affairs content but shall not include newspapers, replica e-papers of the newspaper and any individual or user who is not transmitting content in the course of systematic business, professional or commercial activity;",
+    "scope": ""
+   },
+   {
+    "term": "publisher of online curated content",
+    "para": "rule 2",
+    "def": "means a publisher who, performing a significant role in determining the online curated content being made available, makes available to users a computer resource that enables such users to access online curated content over the internet or computer networks, and such other entity called by whatever name, which is functionally similar to publishers of online curated content but does not include any individual or…",
+    "scope": ""
+   },
+   {
+    "term": "significant social media intermediary",
+    "para": "rule 2",
+    "def": "means a social media intermediary having number of registered users in India above such threshold as notified by the Central Government;",
+    "scope": ""
+   },
+   {
+    "term": "social media intermediary",
+    "para": "rule 2",
+    "def": "means an intermediary which primarily or solely enables online interaction between two or more users and allows them to create, upload, share, disseminate, modify or access information using its services;",
+    "scope": ""
+   },
+   {
+    "term": "synthetically generated information",
+    "para": "rule 2",
+    "def": "means audio, visual or audio-visual information which is artificially or algorithmically created, generated, modified or altered using a computer resource, in a manner that such information appears to be real, authentic or true and depicts or portrays any individual or event in a manner that is, or is likely to be perceived as indistinguishable from a natural person or real-world event; Provided that the purposes…",
+    "scope": ""
+   },
+   {
+    "term": "user",
+    "para": "rule 2",
+    "def": "means any person who accesses or avails any computer resource of an intermediary or a publisher for the purpose of hosting, publishing, sharing, transacting, viewing, displaying, downloading or uploading information and includes other persons jointly participating in using such computer resource and addressee and originator;",
+    "scope": ""
+   },
+   {
+    "term": "user account",
+    "para": "rule 2",
+    "def": "means the account registration of a user with an intermediary or publisher and includes profiles, accounts, pages, handles and other similar presences by means of which a user is able to access the services offered by the intermediary or publisher. (1A) For the purposes of these rules, any reference to `information' in the context of information being used to commit an unlawful act, including under clauses (b)…",
+    "scope": ""
+   },
+   {
+    "term": "systematic activity",
+    "para": "rule 2",
+    "def": "shall mean any structured or organised activity that involves an element of planning, method, continuity or persistence.",
     "scope": ""
    }
   ],
