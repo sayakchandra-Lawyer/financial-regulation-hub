@@ -80,6 +80,9 @@ def main():
         w = f"attr {a['id']}"
         if a["group"] == "type" and a.get("fam") not in fams:
             errors.append(f"{w}: type needs a family")
+        for x in a.get("types", []):
+            if x not in {b["id"] for b in R.ATTRS if b["group"] == "type"}:
+                errors.append(f"{w}: unknown type {x}")
         for x in a.get("fams", []):
             if x not in fams:
                 errors.append(f"{w}: unknown family {x}")
