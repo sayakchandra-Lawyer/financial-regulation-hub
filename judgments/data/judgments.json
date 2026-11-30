@@ -1,8 +1,8 @@
 {
  "meta": {
   "title": "Key judgments for financial services",
-  "as_of": "2026-11-27",
-  "count": 143,
+  "as_of": "2026-11-30",
+  "count": 145,
   "sectors": [
    {
     "key": "lending",
@@ -6250,6 +6250,100 @@
    "facts": "Indian Bank obtained a mortgage decree (giving time to pay before sale) against a company. The mortgage had not been registered with the Registrar of Companies. When the company was wound up, the official liquidator asked the court to declare the decree void.",
    "forum": "sc",
    "area": "security"
+  },
+  {
+   "id": "STAR-LAKSHMI-R",
+   "title": "Star Health and Allied Insurance Co. Ltd. v. Lakshmi Ramakrishnan",
+   "court": "Madras High Court",
+   "date": "2026-02-03",
+   "neutral_citation": "",
+   "report_citation": "",
+   "case_no": "W.P. No. 18187 of 2025",
+   "bench": "P.T. Asha J.",
+   "topic": "A benign finding on an old scan is not a pre-existing disease",
+   "sectors": [
+    "health"
+   ],
+   "issue": "Can a health insurer reject a cancer claim, and cancel the policy, because the proposal did not mention an earlier mammogram that showed only benign findings?",
+   "holding": [
+    "No. The earlier mammogram recorded only benign calcifications and gave no indication of cancer, so the insured had no symptom of the disease when the policy was taken. The rejection had no basis.",
+    "The Ombudsman's award directing the insurer to reinstate the policy and settle the claim with interest was upheld, and the insurer's writ petition was dismissed."
+   ],
+   "impact": [
+    "Before rejecting a claim for non-disclosure, a health insurer should check that the undisclosed finding is actually connected to the illness claimed. A benign or unrelated finding will not support a rejection.",
+    "Ombudsman awards on health claims are being upheld when the insurer challenges them in the High Court, so a weak rejection usually ends in paying the claim with interest and reinstating the policy."
+   ],
+   "statutes": [
+    "Insurance Ombudsman Rules, 2017",
+    "Constitution of India, art. 226"
+   ],
+   "links": [
+    {
+     "section": "irdai",
+     "id": "RULES-OMB",
+     "label": "Insurance Ombudsman Rules, 2017",
+     "href": "../irdai/#d/RULES-OMB"
+    },
+    {
+     "section": "irdai",
+     "id": "MC-HEALTH",
+     "label": "Master Circular on health insurance",
+     "href": "../irdai/#d/MC-HEALTH"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011072272025_1_2026-02-03.pdf",
+   "facts": "The insured took a women's health policy in March 2024. Mammograms in 2022 and 2023 had shown benign fibroadenomas. In July 2024 a new lesion was found and diagnosed as breast cancer. The insurer rejected the cashless claim and cancelled the policy for non-disclosure. The Insurance Ombudsman ordered reinstatement and payment, and the insurer challenged the award.",
+   "forum": "hc",
+   "area": "insurance"
+  },
+  {
+   "id": "STAR-SLAKSHMI",
+   "title": "Star Health and Allied Insurance Co. Ltd. v. S. Lakshmi",
+   "court": "Madras High Court",
+   "date": "2026-01-20",
+   "neutral_citation": "",
+   "report_citation": "",
+   "case_no": "W.P. No. 18272 of 2025",
+   "bench": "P.T. Asha J.",
+   "topic": "An illness cured decades ago and unrelated to the claim",
+   "sectors": [
+    "health"
+   ],
+   "issue": "Can a health insurer reject a claim in the sixth year of a senior citizen policy because the proposal did not mention cancer that was treated and cured about 27 years earlier?",
+   "holding": [
+    "No. The insured had been fully cured of the earlier illness, had made no claim in six years of cover, and the illness now treated had nothing to do with her past history. There was no deliberate suppression.",
+    "The Ombudsman's award directing the insurer to reinstate the policy and settle the claim, with a permanent exclusion endorsed for malignant neoplasms, was upheld."
+   ],
+   "impact": [
+    "A long-cured condition that has no link to the claim is not a ground to reject it or to cancel the policy. Where the insurer is concerned about the old condition, the Ombudsman's approach was to endorse a specific exclusion rather than cancel cover.",
+    "Claims teams should record why an undisclosed condition is material to the illness claimed before rejecting, especially for senior citizen and long-running policies."
+   ],
+   "statutes": [
+    "Insurance Ombudsman Rules, 2017",
+    "Constitution of India, art. 226"
+   ],
+   "links": [
+    {
+     "section": "irdai",
+     "id": "RULES-OMB",
+     "label": "Insurance Ombudsman Rules, 2017",
+     "href": "../irdai/#d/RULES-OMB"
+    },
+    {
+     "section": "irdai",
+     "id": "MC-HEALTH",
+     "label": "Master Circular on health insurance",
+     "href": "../irdai/#d/MC-HEALTH"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-high-court-judgments.s3.ap-south-1.amazonaws.com/data/pdf/year=2026/court=33_10/bench=hc_cis_mas/HCMA011072472025_1_2026-01-20.pdf",
+   "facts": "An 80-year-old insured under a senior citizen floater policy, first taken in 2018, was admitted in May 2024 for a bladder growth. The discharge summary recorded cervical cancer treated about 30 years earlier. The insurer rejected the cashless claim for non-disclosure. The Insurance Ombudsman ordered reinstatement and payment, and the insurer challenged the award.",
+   "forum": "hc",
+   "area": "insurance"
   }
  ]
 }
