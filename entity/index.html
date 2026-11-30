@@ -20,12 +20,12 @@
 <!-- og:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="../assets/hub.css?v=20261130f">
+<link rel="stylesheet" href="../assets/hub.css?v=20261130g">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 .hero{padding:36px 0 6px}.hero h1{font-size:clamp(30px,4.4vw,42px);margin-top:8px}.hero p{color:var(--ink-2);margin:10px 0 0;max-width:720px}
 .presets{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:18px 0 22px}
-.presets .chip{cursor:pointer}
+.presets .chip{cursor:pointer;max-width:100%;white-space:normal;text-align:left}
 .eb{display:grid;grid-template-columns:320px minmax(0,1fr);gap:22px;align-items:start}
 .bld{padding:18px 18px 6px;position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto}
 .bld h3{font:600 12.5px/1.35 var(--f-b);color:var(--ink-2);margin:0 0 8px}.bld h3 i{font-style:normal;color:var(--muted);font-weight:500;margin-left:6px}
@@ -110,6 +110,15 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
 .wsum .big{font:500 38px/1.1 var(--f-d);color:var(--accent-text);margin:10px 0 2px}
 .wsum .who{margin:8px 0 0;font-size:14px}
 .wsum .regs{font-size:13px;color:var(--muted);margin-top:10px;line-height:1.5}
+.psv{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:12px 20px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--accent-soft) 55%,var(--surface));font-size:14px}
+.psv .sp{flex:1}.psv .ok{color:var(--ok);font-weight:700}
+.psv input,.wsave input{flex:1;min-width:180px;font:14px var(--f-b);padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.psv input:focus,.wsave input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.wsave{margin:18px 0 4px;padding:16px 18px;max-width:620px}
+.wsave .wsrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:6px}
+.wsave .tag{margin:8px 0 0}
+.wprof{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 18px;padding:12px 14px;border:1px dashed var(--line);border-radius:10px}
+.wprof .chip{cursor:pointer}
 .wiz-on .eb,.wiz-on .presets,.wiz-on #wizgo{display:none}
 @media (max-width:800px){.wgrid{grid-template-columns:1fr}.wsum{position:static;order:-1}.wsteps li span{display:none}.wsteps li{justify-content:center}}
 </style>
@@ -127,6 +136,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   <div class="eb">
     <aside class="card bld" id="bld" aria-label="Build your entity"></aside>
     <section class="card res" aria-label="What applies">
+      <div class="psv" id="psv" hidden></div>
       <div class="rhead" id="rhead"></div>
       <div class="ebar" id="ebar"></div>
       <div id="out"></div>
@@ -134,8 +144,8 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   </div>
 </main>
 <footer id="foot"></footer>
-<script src="../assets/entity-engine.js?v=20261130f"></script>
-<script src="../assets/hub.js?v=20261130f"></script>
+<script src="../assets/entity-engine.js?v=20261130g"></script>
+<script src="../assets/hub.js?v=20261130g"></script>
 <script>
 (async function(){
   const hub = await getJSON("../hub.json");
@@ -203,7 +213,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
       return `<div class="grp" role="group" aria-label="${esc(g.label)}"><h3>${esc(g.label)}${g.hint ? `<i>${esc(g.hint)}</i>` : ""}</h3><div class="chips">${opts.map(a => {
         const dis = g.id === "layer" && !t.layers.includes(a.id);
         return `<button type="button" class="chip ${g.id === "role" ? "role" : ""} ${sel.has(a.id) ? "on" : ""}" data-a="${a.id}" aria-pressed="${sel.has(a.id)}" ${dis ? 'aria-disabled="true"' : ""}${a.tip ? ` title="${esc(a.tip)}"` : ""}>${esc(a.label)}</button>`; }).join("")}</div>${TIPDEF[g.id] ? `<p class="help tip" data-g="${g.id}" aria-live="polite">${esc(tipFor(g.id))}</p>` : ""}${g.help ? `<p class="help">${esc(g.help)}</p>` : ""}</div>`;
-    }).join("") + `<div class="bfoot">${sel.size ? `<button type="button" class="btn g" id="psave" style="font-size:13px">Save this entity</button><button type="button" class="btn g" id="xcsv" style="font-size:13px">Download checklist</button><button type="button" class="btn g" id="xprint" style="font-size:13px">Print checklist</button>` : ""}<button type="button" class="btn g" id="copy" style="font-size:13px">Copy link to this entity</button><button type="button" class="lnk" id="clear" style="font-size:13px">Clear</button><span class="tag" id="copied" aria-live="polite"></span></div>`;
+    }).join("") + `<div class="bfoot">${sel.size ? `<button type="button" class="btn g" id="xcsv" style="font-size:13px">Download checklist</button><button type="button" class="btn g" id="xprint" style="font-size:13px">Print checklist</button>` : ""}<button type="button" class="btn g" id="copy" style="font-size:13px">Copy link to this entity</button><button type="button" class="lnk" id="clear" style="font-size:13px">Clear</button><span class="tag" id="copied" aria-live="polite"></span></div>`;
     renderPresets();
   }
   $("#bld").addEventListener("mouseover", e => showTip(e.target.closest(".chip[data-a]")));
@@ -220,15 +230,6 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
       tidy(); panel = null; update(); return;
     }
     if (e.target.closest("#clear")) { sel.clear(); open.clear(); panel = null; update(); }
-    if (e.target.closest("#psave")) {
-      const f = $("#bld .bfoot"), guess = [...sel].map(x => A.get(x).short || A.get(x).label).slice(0, 3).join(" · ");
-      f.innerHTML = `<label class="sr" for="pname">Name for this entity</label><input id="pname" class="chip" style="flex:1;min-width:180px;font-size:13px;padding:7px 12px;cursor:text" maxlength="60" value="${esc(guess)}" placeholder="e.g. Housing finance arm"><button type="button" class="btn p" id="pok" style="font-size:13px">Save</button><button type="button" class="lnk" id="pcancel" style="font-size:13px">Cancel</button><span class="tag" style="width:100%">Saved only in this browser, on this device. The dashboard can save a copy to a file.</span>`;
-      const i = $("#pname"); i.focus(); i.select();
-      i.addEventListener("keydown", ev => { if (ev.key === "Enter") $("#pok").click(); if (ev.key === "Escape") $("#pcancel").click(); });
-      return;
-    }
-    if (e.target.closest("#pok")) { const n = $("#pname").value.trim(); if (n) { Profiles.add(n, [...sel]); update(); } return; }
-    if (e.target.closest("#pcancel")) { renderBuilder(); return; }
     if (e.target.closest("#xcsv")) { checklistCsv(); return; }
     if (e.target.closest("#xprint")) { checklistPrint(); return; }
     if (e.target.closest("#copy")) { const u = location.href; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => $("#copied").textContent = "Link copied", () => $("#copied").textContent = u); }
@@ -238,6 +239,31 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     const pr = e.target.closest("[data-prof]"); if (pr) { const p = Profiles.get(pr.dataset.prof); if (p) { sel = new Set(p.sel.filter(x => A.has(x))); tidy(); open.clear(); panel = null; update(); } return; }
     const b = e.target.closest("[data-preset]"); if (!b) return; sel = new Set(D.presets[+b.dataset.preset].sel); tidy(); open.clear(); panel = null; update(); });
   $("#ebar").addEventListener("click", e => { if (e.target.closest("#editent")) { $("#bld").classList.toggle("fold"); if (!$("#bld").classList.contains("fold")) $("#bld").scrollIntoView({ behavior: "smooth" }); } });
+
+  /* ---------- saving: one place above the results, and the last step of the guided setup ---------- */
+  const guessName = set => [...set].map(x => A.get(x)).filter(Boolean).sort((a, b) => D.groups.findIndex(g => g.id === a.group) - D.groups.findIndex(g => g.id === b.group)).map(a => a.short || a.label).slice(0, 3).join(" · ");
+  const savedAs = set => { const k = [...set].sort().join(); return Profiles.all().find(p => [...p.sel].sort().join() === k); };
+  const FULL_MSG = "You already have 10 saved entities, the most this browser keeps. Delete one first (press × beside it at the top of this page, or on My dashboard).";
+  let naming = false;
+  function renderSave(){
+    const el = $("#psv"); el.hidden = !sel.size; if (!sel.size) { naming = false; return; }
+    const P = savedAs(sel);
+    if (P && !naming) { el.innerHTML = `<span class="ok" aria-hidden="true">✓</span><span>Saved as <b>${esc(P.name)}</b> in this browser.</span><span class="sp"></span><a class="btn p sm" href="../dashboard/">Open my dashboard&nbsp;→</a>`; return; }
+    if (naming) { el.innerHTML = `<label class="sr" for="pname">Name for this entity</label><input id="pname" maxlength="60" value="${esc(guessName(sel))}" placeholder="e.g. Housing finance arm"><button type="button" class="btn p sm" id="pok">Save</button><button type="button" class="lnk" id="pcancel" style="font-size:13px">Cancel</button><span class="tag" id="pmsg" style="width:100%">Kept only in this browser, on this device. Your dashboard then shows the changes that touch it.</span>`;
+      const i = $("#pname"); i.focus(); i.select(); return; }
+    el.innerHTML = `<span>Save this entity to follow the changes that touch its rules on <a class="lnk" href="../dashboard/">My dashboard</a>.</span><span class="sp"></span><button type="button" class="btn p sm" id="psave">Save this entity</button>`;
+  }
+  function doSave(name, set, msgEl){
+    name = String(name || "").trim(); if (!name) { if (msgEl) msgEl.textContent = "Give it a name first."; return false; }
+    if (!Profiles.add(name, [...set])) { if (msgEl) msgEl.textContent = FULL_MSG; return false; }
+    return true;
+  }
+  $("#psv").addEventListener("click", e => {
+    if (e.target.closest("#psave")) { naming = true; renderSave(); return; }
+    if (e.target.closest("#pcancel")) { naming = false; renderSave(); return; }
+    if (e.target.closest("#pok")) { if (doSave($("#pname").value, sel, $("#pmsg"))) { naming = false; renderSave(); renderPresets(); } }
+  });
+  $("#psv").addEventListener("keydown", e => { if (e.target.id !== "pname") return; if (e.key === "Enter") $("#pok").click(); if (e.key === "Escape") $("#pcancel").click(); });
 
   /* ---------- result shape: branches for the map and the list ---------- */
   function branches(R){
@@ -462,7 +488,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     const R = compute(), B = branches(R);
     const key = [...sel].join();
     if (key !== lastSel) { vb = null; open.clear(); const first = B.find(b => b.id === "combo") || B.find(b => b.id === "lender"); if (first) open.add(first.id); lastSel = key; }
-    renderHead(R, B);
+    renderHead(R, B); renderSave();
     $("#out").innerHTML = view === "list" ? renderList(R, B) : view === "dl" ? renderDeadlines(R) : renderMap(R, B);
     if (view === "map" && sel.size) { drawMap(R, B); if (!!panel !== !!lastPanel) T.fit(); }
     lastPanel = panel;
@@ -479,15 +505,18 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   function renderWiz(){
     const t = wtype(), c = wcount(draft);
     let body = "";
-    if (wstep === 0) body = `<p class="wq">What is its primary registration?</p><p class="wqs">The main regulator that registered or licensed it. You choose the exact type next, and can add other registrations, such as an IRDAI corporate agent licence, in step 3.</p><div class="wopts">${FAM.map(f => `<button type="button" class="wopt" data-wf="${f.id}" role="radio" aria-pressed="${wfam === f.id}"><b>${esc(f.label)}</b><span>${esc(f.tip)}</span></button>`).join("")}</div>`;
+    const mine = Profiles.all();
+    if (wstep === 0) body = (mine.length ? `<div class="wprof"><span class="tag">Open a saved entity:</span>${mine.map(p => `<button type="button" class="chip" data-wprof="${esc(p.id)}">${esc(p.name)}</button>`).join("")}<a class="lnk" style="font-size:13px;margin-left:auto" href="../dashboard/">My dashboard&nbsp;→</a></div>` : "") + `<p class="wq">What is its primary registration?</p><p class="wqs">The main regulator that registered or licensed it. You choose the exact type next, and can add other registrations, such as an IRDAI corporate agent licence, in step 3.</p><div class="wopts">${FAM.map(f => `<button type="button" class="wopt" data-wf="${f.id}" role="radio" aria-pressed="${wfam === f.id}"><b>${esc(f.label)}</b><span>${esc(f.tip)}</span></button>`).join("")}</div>`;
     if (wstep === 1) { const f = FAM.find(x => x.id === wfam); body = `<p class="wq">${f ? `${esc(f.label)}: what kind of entity is it?` : "Pick a regulator first"}</p><p class="wqs">Pick the one closest to it. Point at an option to see what it covers.</p><div class="wopts">${D.attrs.filter(a => a.group === "type" && a.fam === wfam).map(a => wopt(a)).join("")}</div>`; }
     if (wstep === 2) body = (t && t.layers.length ? `<p class="wq">Which RBI layer is it in?</p><p class="wqs">Under Scale Based Regulation. ${esc(TIPDEF.layer)}</p><div class="wopts">${grp("layer").filter(a => t.layers.includes(a.id)).map(a => wopt(Object.assign({}, a, { label: a.short || a.label }))).join("")}</div>` : "")
       + `<p class="wq">Is anything listed on a stock exchange?</p><p class="wqs">Pick all that apply, or none.</p><div class="wopts">${grp("listed").map(a => wopt(a, true)).join("")}</div>` + `${grp("lic").length ? `<p class="wq">Does it hold any other registration or licence?</p><p class="wqs">On top of its primary registration. Pick all that apply, or none.</p><div class="wopts">${grp("lic").map(a => wopt(a, true)).join("")}</div>` : ""}`;
     if (wstep === 3) body = `
       <p class="wq">What does it do?</p><p class="wqs">Activities that bring in rules of their own.</p><div class="wopts">${grp("act").map(a => wopt(a, true)).join("") || '<p class="wqs">No activity for this type brings in extra rules. Go on to your rules.</p>'}</div>
       ${grp("role").length ? `<p class="wq">Does it source, sell or recover loans for a lender?</p><p class="wqs">${esc((D.groups.find(g => g.id === "role") || {}).help || "")}</p><div class="wopts">${grp("role").map(a => wopt(a, true)).join("")}</div>` : ""}`;
-    if (wstep === 4) body = `<p class="wq">${c ? `${c.n} rules apply to this entity` : "Pick an entity type first"}</p><p class="wqs">See them as a mind map, a list or a deadline calendar, each with the reason it applies. You can change any answer in the full builder, save the entity in this browser, or download a checklist.</p>
-      <div class="wnav" style="justify-content:flex-start"><button type="button" class="btn p" id="wdone"${c ? "" : " disabled"}>See your rules&nbsp;→</button></div>`;
+    if (wstep === 4) { const P = c && savedAs(draft);
+      body = `<p class="wq">${c ? `${c.n} rules apply to this entity` : "Pick an entity type first"}</p><p class="wqs">See them as a mind map, a list or a deadline calendar, each with the reason it applies. You can change any answer in the full builder or download a checklist.</p>
+      ${c ? `<div class="card wsave"><b>Save this entity</b>${P ? `<p class="tag" id="wsmsg"><span style="color:var(--ok);font-weight:700">✓</span> Saved as <b>${esc(P.name)}</b>. <a class="lnk" href="../dashboard/">Open my dashboard&nbsp;→</a></p>` : `<div class="wsrow"><label class="sr" for="wname">Name for this entity</label><input id="wname" maxlength="60" value="${esc(guessName(draft))}" placeholder="e.g. Housing finance arm"><button type="button" class="btn g" id="wsave">Save this entity</button></div><p class="tag" id="wsmsg">Optional. Kept only in this browser, on this device. My dashboard then shows the changes that touch its rules.</p>`}</div>` : ""}
+      <div class="wnav" style="justify-content:flex-start"><button type="button" class="btn p" id="wdone"${c ? "" : " disabled"}>See your rules&nbsp;→</button></div>`; }
     const who = [...draft].map(x => A.get(x)).sort((a, b) => D.groups.findIndex(g => g.id === a.group) - D.groups.findIndex(g => g.id === b.group)).map(a => a.short || a.label).join(" · ");
     const NM = Object.fromEntries(hub.sections.map(x => [x.id, x.short]));
     $("#wiz").innerHTML = `<ol class="wsteps">${WSTEPS.map((x, i) => `<li class="${i < wstep ? "d" : i === wstep ? "on" : ""}"><span>${x}</span></li>`).join("")}</ol>
@@ -512,13 +541,16 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     if (e.target.closest("#wnext")) { wstep = Math.min(WLAST, wstep + 1); renderWiz(); $("#wiz").scrollIntoView({ block: "start" }); return; }
     if (e.target.closest("#wback")) { if (wstep) { wstep--; renderWiz(); } else wizClose(false); return; }
     if (e.target.closest("#wdone")) { wizClose(true); return; }
+    if (e.target.closest("#wsave")) { if (doSave($("#wname").value, draft, $("#wsmsg"))) { renderWiz(); renderPresets(); } return; }
+    const wp = e.target.closest("[data-wprof]"); if (wp) { const p = Profiles.get(wp.dataset.wprof); if (p) { draft = new Set(p.sel.filter(x => A.has(x))); wizClose(true); } return; }
   });
+  $("#wiz").addEventListener("keydown", e => { if (e.target.id === "wname" && e.key === "Enter") $("#wsave").click(); });
   $("#wizgo").addEventListener("click", () => wizOpen(true));
   readHash(); if (phone()) $("#bld").classList.add("fold");
   if (!sel.size && phone()) $("#bld").classList.remove("fold");
   update();
-  /* first visit with nothing picked, or a link to #start: open the guided setup */
-  if (WANT_START || (!sel.size && !Profiles.all().length && store.get("entity.wiz", "") !== "done")) wizOpen();
+  /* nothing picked (no entity in the link), or a link to #start: open the guided setup; "Skip to the full builder" leaves it */
+  if (WANT_START || !sel.size) wizOpen();
   addEventListener("hashchange", () => { if (location.hash === "#start") { wizOpen(); return; } panel = null; readHash(); update(); });
   addEventListener("resize", () => { if (view === "map" && T) T.fit(); });
 

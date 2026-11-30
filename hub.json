@@ -1220,6 +1220,12 @@
    "href": "calendar/"
   },
   {
+   "id": "latest",
+   "short": "Latest changes",
+   "name": "Latest changes across regulators",
+   "href": "latest/"
+  },
+  {
    "id": "diff",
    "short": "Regulatory Diff",
    "name": "Regulatory Diff: compare versions of the rules",

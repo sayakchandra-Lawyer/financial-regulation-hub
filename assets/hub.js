@@ -100,7 +100,7 @@ function hubRail(hub, opts) {
   const el = document.createElement("aside"); el.id = "hrail"; el.className = "hrail"; el.setAttribute("aria-label", "Research");
   el.innerHTML = `<div class="rin"><b>Regulators and laws</b>${live.filter(s => s.id !== "jud").map(s => a(root + s.href, name(s), s.id === opts.active)).join("")}
     <b>Research</b>${a(root + "results/", "Search everything")}${a(root + "judgments/", "Financial Law Reporter", opts.active === "jud")}${a(root + "calendar/", "Regulatory Clock")}${a(root + "diff/", "Regulatory Diff")}
-    <b>Your workspace</b>${a(root + "watchlist/", "Watchlist", false, n(() => Object.keys(Watch.all()).length))}${a(root + "collections/", "Collections", false, n(() => Coll.all().length))}${a(root + "entity/", "Saved entities", false, n(() => Profiles.all().length))}
+    <b>Your workspace</b>${a(root + "watchlist/", "Watchlist", false, n(() => Object.keys(Watch.all()).length))}${a(root + "collections/", "Collections", false, n(() => Coll.all().length))}${a(root + "dashboard/", "Saved entities", false, n(() => Profiles.all().length))}
     <button type="button" class="rtog" id="rtog" aria-expanded="true" aria-controls="hrail">« Hide sidebar</button></div>
     <button type="button" class="ropen" id="ropen" aria-label="Show sidebar" title="Show sidebar">»</button>`;
   document.body.appendChild(el);
@@ -122,7 +122,7 @@ function renderChrome(hub, opts) {
     ["research", "Research", [["By regulator or law", live.filter(s => s.id !== "jud").map(s => L(s.id, s.id === "exchanges" ? "Stock exchanges" : s.id === "laws" ? "Other relevant laws" : s.short))],
       ["Research tools", [[root + "results/", "Search everything", "results"], [root + "#defs", "Defined terms across regulators", "defs"], L("jud", "Financial Law Reporter"), L("guides", "Task guides"), L("topic-ads", "Advertising and marketing rules")]]]],
     ["entity", "My Entity", [["Your business", [L("entity", "My Regulatory Universe"), L("dashboard", "My dashboard")]], ["Your workspace", [[root + "watchlist/", "Watchlist", "watchlist"], L("collections", "Collections")]]]],
-    ["monitor", "Monitor", [["What is changing", [[root + "#nb", "Latest changes", "latest"], [root + "#updh", "What changed this month", "month"], L("calendar", "Regulatory Clock"), [root + "diff/", "Regulatory Diff", "diff"]]], ["Stay informed", [[root + "follow/", "Follow updates (RSS)", "follow"]]]]],
+    ["monitor", "Monitor", [["What is changing", [[root + "latest/", "Latest changes", "latest"], [root + "latest/?p=month", "What changed this month", "month"], L("calendar", "Regulatory Clock"), [root + "diff/", "Regulatory Diff", "diff"]]], ["Stay informed", [[root + "follow/", "Follow updates (RSS)", "follow"]]]]],
     ["intel", "Intelligence", [["Analysis", [hub.ai_endpoint ? [root + "#clerk", "Counsel’s Clerk", "clerk"] : null, L("newsletter", "Monthly newsletter"), L("faq", "Common questions")]]]]
   ];
   const grpOf = id => !id ? "overview" : (MENU.find(([, , gs]) => gs.some(([, items]) => items.some(x => x && x[2] === id))) || [""])[0];
@@ -916,7 +916,7 @@ const Watch = {
 const Profiles = {
   all() { try { const a = JSON.parse(store.get("profiles", "[]")); return Array.isArray(a) ? a : []; } catch (e) { return []; } },
   save(a) { store.set("profiles", JSON.stringify(a.slice(0, 10))); },
-  add(name, sel) { const a = this.all().filter(p => p.name !== name); a.push({ id: Date.now().toString(36), name, sel: [...sel], added: new Date().toISOString().slice(0, 10) }); this.save(a); return a; },
+  add(name, sel) { const a = this.all().filter(p => p.name !== name); if (a.length >= 10) return null; a.push({ id: Date.now().toString(36), name, sel: [...sel], added: new Date().toISOString().slice(0, 10) }); this.save(a); return a; },
   drop(id) { this.save(this.all().filter(p => p.id !== id)); },
   get(id) { return this.all().find(p => p.id === id); },
   /* the home page's "I am a" lens closest to a profile: RBI layer for NBFCs and HFCs, else listing, insurance or IFSC */

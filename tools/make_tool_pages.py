@@ -105,7 +105,7 @@ WATCH_JS = '''  const secName = Object.fromEntries(hub.sections.map(s => [s.id, 
     const sel = e.target.closest("[data-st]");
     if (sel) { const w = Watch.all(), k = sel.dataset.st; if (w[k]) { if (sel.value) w[k].st = sel.value; else delete w[k].st; Watch.save(w); draw(); } return; }
     if (e.target.id !== "wimp" || !e.target.files[0]) return;
-    const r = new FileReader(); r.onload = () => { try { const d = JSON.parse(r.result).watchlist || {}; const w = Watch.all(); Object.entries(d).forEach(([k, v]) => { if (/^[a-z-]+\\/[\\w.-]+$/.test(k) && v && typeof v === "object") w[k] = { t: String(v.t || ""), s: String(v.s || ""), h: String(v.h || "").replace(/^[\\/]+|^\\w+:/g, ""), added: String(v.added || "").slice(0, 10), seen: String(v.seen || "").slice(0, 10), ...(["review", "progress", "done"].includes(v.st) ? { st: v.st } : {}) }; }); Watch.save(w); hubToast("Watchlist loaded"); draw(); } catch (x) { hubToast("That file is not a saved watchlist"); } };
+    const r = new FileReader(); r.onload = () => { try { const j = JSON.parse(r.result), d = j.watchlist || j.watch || {}; const w = Watch.all(); Object.entries(d).forEach(([k, v]) => { if (/^[a-z-]+\\/[\\w.-]+$/.test(k) && v && typeof v === "object") w[k] = { t: String(v.t || ""), s: String(v.s || ""), h: String(v.h || "").replace(/^[\\/]+|^\\w+:/g, ""), added: String(v.added || "").slice(0, 10), seen: String(v.seen || "").slice(0, 10), ...(["review", "progress", "done"].includes(v.st) ? { st: v.st } : {}) }; }); Watch.save(w); hubToast("Watchlist loaded"); draw(); } catch (x) { hubToast("That file is not a saved watchlist"); } };
     r.readAsText(e.target.files[0]);
   });
   draw();'''
