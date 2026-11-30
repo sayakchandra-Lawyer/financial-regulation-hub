@@ -467,6 +467,64 @@ concepts: Annual fee computation
 duties: Read with the 2026 amendment regulations; the FAQs do not change them
 refs: REG-INTERMED-AMD2026
 
+[REG-WA] Insurance web aggregators | IRDAI (Insurance Web Aggregators) Regulations, 2017 (as amended in 2019 and 2026) | F. No. IRDAI/Reg/4/141/2017; amended by F. No. IRDAI/Reg/8/222/2026 | Regulation | In force (amended 31-07-2026) | issued 2017-04-13 | subject: Distribution: agents and corporate agents
+powers: Insurance Act 1938 ss. 42D, 42E, 114A; IRDA Act 1999 ss. 14, 26
+applies: Insurance web aggregators: companies or LLPs registered with IRDAI that run a website or app comparing insurance products and selling them online or by telemarketing; Insurers that engage web aggregators
+excluded: An applicant already registered as an agent, corporate agent, broker, insurance marketing firm or other insurance intermediary (reg. 3(a)(iv))
+concepts: Web aggregation of insurance products must be the only business and the main object (reg. 3(a)(ii), (iii))
+concepts: Minimum paid-up capital of Rs 25 lakh, with net worth never below that (reg. 8)
+concepts: A designated website used only for web aggregation (reg. 3(a)(vii))
+concepts: Leads: contact details given by a visitor seeking prices or features; they go to insurers under Form R (regs. 2(g), 27)
+concepts: Authorised verifiers trained and examined for telemarketing and distance marketing (regs. 2(c), 29)
+concepts: Registration stays in force while the annual fee is paid (reg. 11, as substituted in 2026)
+concepts: Online sales by a web aggregator follow the IRDAI guidelines on insurance e-commerce (ISNP) (Schedule IV, Form S)
+duties: reg. 21: show every insurer it has a tie-up with in a line of business, with coverage, term and premium; sell on need analysis; do not push one insurer's product
+duties: reg. 17: Board-approved policy on how it solicits and compares products, reviewed at least every three years
+duties: reg. 18: professional indemnity cover throughout the registration
+duties: reg. 30: no payment for passing leads to insurers; remuneration only on leads that become policies; a display fee of up to Rs 50,000 a year per product, a cap tied by reg. 30(b)(iii) to the reward limit in the 2017 commission regulations; no rebates or inducements (Insurance Act s. 41)
+duties: Schedule IV, Form P: the website shows no other financial products and carries no advertising; no tie-ups with other websites or entities to generate leads; 'Insurance Web Aggregator' must be part of the company name
+duties: Schedule IV, Form Q: product comparisons are factual; no ratings, rankings, endorsements or 'bestseller' tags; premiums shown inclusive of taxes
+duties: Schedule IV, Form R: the visitor picks up to three insurers; the lead goes only to those insurers (or, if none is picked, to at most three in the same class); leads are sent within three days of the visit; the lead management system is audited at least every 12 months
+duties: reg. 10(f) (2026): record the name and functional ID of the person who sold each policy on the proposal, policy and certificate; for direct digital sales, show the Principal Officer's phone and email
+duties: reg. 10(i) (2026): Principal Officer and authorised verifiers complete 25 hours of training every three years
+duties: reg. 23(c) (2026): if foreign-majority owned or earning commission above Rs 10 crore a year, disclose commission, related party transactions, profits and dividends to IRDAI and on its website every year
+duties: reg. 24: insurers must not engage an unregistered web aggregator
+deadlines: reg. 10(d): grievances resolved within 14 days
+deadlines: reg. 23(b): half-yearly returns by 31 October and 30 April
+deadlines: reg. 8(c): net worth reviewed at 30 September and 31 March; a shortfall reported within 15 days and made good within 30 days
+deadlines: reg. 13 (2026): existing web aggregators apply for a fresh certificate in Form F by 31-01-2027, or by 31-03-2027 with reasons and Rs 750 extra, after which they must stop
+deadlines: reg. 10(f) (2026): policy tagging with the seller's functional ID from 01-01-2027
+breach: reg. 8(c): if net worth is not restored within 30 days, stop insurance business at once
+breach: reg. 32: the web aggregator answers for its staff and verifiers and is liable to penalty under Insurance Act s. 102
+breach: Schedule IX (2026): an unpaid annual fee suspends registration from 1 April; revoked if paid with 20% extra within three months, otherwise cancelled
+refs: REG-INTERMED-AMD2026; FAQ-INTERMED-2026; GDL-ISNP; REG-EOM; Insurance Act, 1938 ss. 41, 42D, 102
+penalties: P1
+repeals: Insurance Regulatory and Development Authority (Web Aggregators) Regulations, 2013
+defined terms (wording is in the full text): Act (definitions clause); Authority (definitions clause); Person (definitions clause); Principal Officer (definitions clause)
+
+[GDL-ISNP] Insurance e-commerce (ISNP) | Guidelines on Insurance e-commerce (Insurance Self-Network Platforms), 2017 | IRDA/INT/GDL/ECM/055/03/2017 | Guidelines | In force | issued 2017-03-09 | subject: Distribution: agents and corporate agents
+powers: Insurance Act 1938 s. 34; IRDA Act 1999 s. 14
+applies: Insurers and insurance intermediaries that sell or service insurance through their own website or app (an Insurance Self-Network Platform)
+excluded: Individual insurance agents cannot set up their own platform; they may use their insurer's, and the insurer answers for compliance (para 3(d))
+concepts: IRDAI permission is needed before setting up an ISNP (para 5)
+concepts: An insurer's platform may show only its own products, apart from combi-products (para 15(3)(d))
+concepts: An intermediary's platform may show insurers' products but must not favour one insurer, though it may recommend on need analysis (para 15(3)(e))
+concepts: Market participants: registered insurers and intermediaries, agents appointed by registered insurers, and anyone else IRDAI recognises (para 3(e)); only they may be enrolled on a platform (para 15(1)(b))
+duties: para 12: give a summary of the proposal before the contract, an electronic policy copy, and electronic post-sale service
+duties: para 13: no unfair trade practices, no unapproved discounts, and no cashback or incentives from payment gateways or others
+duties: para 13(d): accept redirected internet traffic or references only from market participants, and only to the extent permitted
+duties: para 11(c): comply at all times with an ISO/IEC information security management standard or its equivalent, with an annual review of systems
+duties: para 14: secure systems, disaster recovery at another location, and website domain and servers in India
+duties: para 15(2): show on the platform the legal name, address, contacts, registration number and how to complain, with a link to IRDAI
+duties: para 15(3): display only product features approved by IRDAI
+deadlines: para 11(a), (d): annual review of systems and controls by an external CISA, DISA (ICAI) or CERT-In expert, placed before the Board or its sub-committee
+deadlines: para 11(e): material adverse findings, or findings that cause policyholders financial loss, reported to IRDAI with an action plan
+deadlines: para 6: IRDAI aims to decide an application within 60 days of a complete filing
+breach: para 9: IRDAI may revoke the permission, after a hearing, for breach of the code of conduct or the guidelines
+breach: para 15(1)(c): enrolling an unregistered participant is a very serious violation that may lead to cancellation of the permission
+refs: REG-WA; REG-CA; MC-PPHI; MC-CYBER
+penalties: P1
+
 [REG-AGENT] Appointment of insurance agents | IRDAI (Appointment of Insurance Agents) Regulations, 2016 | F. No. IRDAI/Reg/11/123/2016 | Regulation | In force | issued 2016-03-15 | subject: Distribution: agents and corporate agents
 powers: Insurance Act 1938 ss. 42, 114A
 applies: Individual insurance agents and the insurers that appoint them

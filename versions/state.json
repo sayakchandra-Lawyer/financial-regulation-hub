@@ -899,6 +899,10 @@
   "date": "2026-08-01",
   "h": "86480d431fb69e9a"
  },
+ "irdai/GDL-ISNP": {
+  "date": "2017-03-09",
+  "h": "0aa9fb63cc5b52c8"
+ },
  "irdai/MC-AFI": {
   "date": "2024-05-17",
   "h": "646c7d50d6d895c8"
@@ -1018,6 +1022,10 @@
  "irdai/REG-SUGAM": {
   "date": "2024-03-20",
   "h": "3941881c938986e8"
+ },
+ "irdai/REG-WA": {
+  "date": "2026-07-31",
+  "h": "3737e19d3928700d"
  },
  "irdai/RULES-OMB": {
   "date": "2026-11-23",
@@ -1231,9 +1239,17 @@
   "date": "2026-11-27",
   "h": "89e36af6fecff5f1"
  },
+ "laws/RULES-ECOM": {
+  "date": "2026-09-09",
+  "h": "d69d8ba8758a5734"
+ },
  "laws/RULES-FACT": {
   "date": "2012-04-02",
   "h": "e574cf55a68e2eaf"
+ },
+ "laws/RULES-ITINT": {
+  "date": "2026-02-26",
+  "h": "1664209f7d8988b9"
  },
  "laws/RULES-SIE": {
   "date": "2002-09-20",

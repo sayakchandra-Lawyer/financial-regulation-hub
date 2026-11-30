@@ -1066,6 +1066,32 @@
     "scope": ""
    }
   ],
+  "REG-WA": [
+   {
+    "term": "Act",
+    "para": "definitions clause",
+    "def": "means the Insurance Act, 1938 (4 of 1938) as amended from time to time.",
+    "scope": ""
+   },
+   {
+    "term": "Authority",
+    "para": "definitions clause",
+    "def": "means the Insurance Regulatory and Development Authority of India (IRDAI) established under the provisions of Section 3 of the Insurance Regulatory and Development Authority Act, 1999",
+    "scope": ""
+   },
+   {
+    "term": "Person",
+    "para": "definitions clause",
+    "def": "means a. A company formed under the Companies Act, 2013 (18 of 2013); or b. A limited liability partnership formed under the Limited Liability Partnership Act, 2008 (6 of 2009) with no partner being a non-resident entity/ person resident outside India as defined in clause (w) of section 2 of the Foreign Exchange Management Act, 1999 (42 of 1999) (FEMA), and not being a foreign limited liability partnership…",
+    "scope": ""
+   },
+   {
+    "term": "Principal Officer",
+    "para": "definitions clause",
+    "def": "means -- a. a director / partner, who is exclusively responsible for the activities of the Insurance Web Aggregator in the case of a body corporate; or b. the chief executive officer appointed exclusively to carry out the functions of an Insurance Web Aggregator;",
+    "scope": ""
+   }
+  ],
   "REG-AGENT": [
    {
     "term": "Act",

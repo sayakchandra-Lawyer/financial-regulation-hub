@@ -81,8 +81,8 @@
    }
   ],
   "as_of": "2026-11-26",
-  "count": 58,
-  "in_force": 53,
+  "count": 60,
+  "in_force": 55,
   "lenses": [
    {
     "id": "ENT-LNDR",
@@ -869,6 +869,71 @@
    "cross_references": [
     "AMD-RDB-20260813",
     "PMB-LS39-2025-CPA"
+   ],
+   "repeals": ""
+  },
+  {
+   "id": "RULES-ECOM",
+   "type": "Rules",
+   "short_name": "E-Commerce Rules: online marketplaces",
+   "title": "Consumer Protection (E-Commerce) Rules, 2020 (as amended in 2021 and 2026): duties of e-commerce entities, marketplaces and sellers",
+   "issuing_department": "Ministry of Consumer Affairs, Food and Public Distribution (Department of Consumer Affairs)",
+   "theme": "Consumer protection and State lending laws",
+   "reference_no": "G.S.R. 462(E); amended by G.S.R. 328(E) of 2021 and G.S.R. 789(E) of 2026",
+   "issue_date": "2020-07-23",
+   "updated_as_on": "2026-09-09",
+   "effective_date": "2020-07-23",
+   "status": "In force (2026 amendments apply from 01-01-2027)",
+   "official_url": "https://consumeraffairs.gov.in/public/upload/files/E%20commerce%20rules_1732703966.pdf",
+   "official_pdf": "",
+   "statutory_powers": [
+    "Consumer Protection Act, 2019 s. 101(2)(zg)"
+   ],
+   "applies_to": [
+    "E-commerce entities that own or run a digital platform for selling goods or services, including financial services sold online (rules 2, 3(1)(b))",
+    "Marketplace platforms that connect buyers with sellers, and inventory platforms that sell their own products (rule 3(1)(f), (g))",
+    "Sellers offering goods or services through a marketplace (rule 6)",
+    "E-commerce entities outside India that systematically offer goods or services to consumers in India (rule 2(2))"
+   ],
+   "excluded": [
+    "Activity of an individual in a personal capacity that is not part of a regular professional or commercial activity (rule 2(1), proviso)"
+   ],
+   "key_concepts": [
+    "Marketplace e-commerce entity: provides a platform to facilitate transactions between buyers and sellers (rule 3(1)(g))",
+    "Ranking: the prominence given to goods or services on the platform; from 01-01-2027 it also covers the prominence given to sellers, whatever technology is used (rule 3(1)(j), as substituted)",
+    "Consent to a purchase must come from an explicit, affirmative action; no pre-ticked boxes (rule 4(9))",
+    "A marketplace that wants the IT Act s. 79 safe harbour must meet s. 79(2) and (3) and the intermediary rules (rule 5(1))"
+   ],
+   "core_obligations": [
+    "rule 4(1): a company or foreign company running a platform appoints a nodal officer or senior functionary resident in India (as substituted in 2021)",
+    "rule 4(2): show the legal name, addresses of headquarters and all branches, website, and customer care and grievance officer contacts prominently",
+    "rule 4(3), (11)(a), (b): no unfair trade practices, no unjustified price manipulation and no discrimination between consumers of the same class",
+    "rule 4(4), (5): grievance officer named on the platform; acknowledge complaints within 48 hours and resolve within one month",
+    "rule 4(8): no cancellation charges on consumers unless the platform bears similar charges when it cancels an order on its own",
+    "rule 4(10): pay accepted refunds as prescribed by the RBI or any other competent authority, within a reasonable time",
+    "rule 5(3): marketplaces show seller details, a complaint ticket number, return, refund and grievance terms, payment methods with their charges, how to cancel recurring payments, charge-back options and the payment provider's contacts",
+    "rule 5(4): marketplaces disclose in seller terms any differentiated treatment of goods, services or sellers",
+    "rule 6: sellers on a marketplace sign a written contract with it, appoint a grievance officer, give the platform complete price, contract and grievance details, and may not refuse a return or refund for defective, deficient or misdescribed goods or services or late delivery (rule 6(3))",
+    "rule 7: inventory platforms (selling their own products) show return, refund, payment, total price and grievance details, post no fake reviews, keep ads true to the product, accept returns and refunds on the same grounds as sellers, and are liable if they vouch for authenticity",
+    "From 01-01-2027, rule 4(2), (5), (6), (7) as substituted: contact details no longer include fax; complainants get a copy of the complaint as recorded; imported goods show the country of origin; joining the National Consumer Helpline convergence process becomes mandatory",
+    "From 01-01-2027, rule 4(11)(c): no misleading users by manipulating search results or search indexes",
+    "From 01-01-2027, rule 4(12) to (15): label sponsored listings; show the prior price (lowest in the 30 days before the cut) with any announced price cut; print the seller's name on invoices in the same font size as the platform's; follow the Dark Patterns Guidelines 2023 with a yearly self-audit and display the certificate prominently",
+    "From 01-01-2027, rule 5(3)(f): explain the main ranking parameters in descending order of importance",
+    "From 01-01-2027, rule 5(6): a marketplace may not use data it collects to sell goods under a brand or name it shares, or to promote a seller as associated with it, without the consumer's express and affirmative consent",
+    "From 01-01-2027, rule 5(7): no bundled fees for services unrelated to the platform; loyalty or membership programmes and benefits under them are excepted"
+   ],
+   "timelines": [
+    "rule 4(5): acknowledge a consumer complaint within 48 hours and resolve it within one month",
+    "G.S.R. 789(E): the 2026 amendments apply from 01-01-2027"
+   ],
+   "consequences_stated": [
+    "rule 8: a breach of the rules is dealt with under the Consumer Protection Act, 2019"
+   ],
+   "consequences_general": "",
+   "cross_references": [
+    "ACT-CPA",
+    "RULES-ITINT",
+    "ACT-IT"
    ],
    "repeals": ""
   },
@@ -1757,6 +1822,61 @@
     "ACT-ICA",
     "ACT-NI",
     "ACT-STAMP"
+   ],
+   "repeals": ""
+  },
+  {
+   "id": "RULES-ITINT",
+   "type": "Rules",
+   "short_name": "IT Intermediary Rules: platform due diligence",
+   "title": "Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules, 2021 (as amended up to 2026): due diligence and grievance redress by intermediaries",
+   "issuing_department": "Ministry of Electronics and Information Technology",
+   "theme": "Electronic contracts and evidence",
+   "reference_no": "G.S.R. 139(E); amended by G.S.R. 794(E) of 2022, G.S.R. 275(E) of 2023, G.S.R. 775(E) of 2025 and G.S.R. 120(E) of 2026",
+   "issue_date": "2021-02-25",
+   "updated_as_on": "2026-02-26",
+   "effective_date": "2021-02-25",
+   "status": "In force (as amended)",
+   "official_url": "https://www.meity.gov.in/static/uploads/2026/03/0b576f2071694b52e4cd6bb1b6dfab1e.pdf",
+   "official_pdf": "",
+   "statutory_powers": [
+    "Information Technology Act, 2000 ss. 79, 87"
+   ],
+   "applies_to": [
+    "Intermediaries, including online marketplaces and platforms that host or transmit information from users or third parties",
+    "Intermediaries whose computer resource can be used to create, generate, alter, publish or share synthetically generated information: audio, visual or audio-visual content made or altered by a computer resource so that it appears real (rules 2(1)(wa), 3(3))"
+   ],
+   "excluded": [],
+   "key_concepts": [
+    "An intermediary that fails to follow these rules loses the IT Act s. 79(1) safe harbour and can be liable under the IT Act and the Bharatiya Nyaya Sanhita (rule 7)",
+    "Actual knowledge for takedown arises only from a court order or a reasoned written intimation from an authorised government officer (rule 3(1)(d), as substituted from 15-11-2025)",
+    "Grievance Appellate Committees hear appeals against an intermediary's grievance decisions (rule 3A)",
+    "The 2023 addition to rule 3(1)(b)(v) on content flagged by a government fact-check unit was struck down by the Bombay High Court (Kunal Kamra v Union of India, September 2024)"
+   ],
+   "core_obligations": [
+    "rule 3(1)(a), (b): publish rules, privacy policy and user agreement, and make reasonable efforts that users do not host or share unlawful content",
+    "rule 3(1)(c): tell users at least once every three months that breaches can lead to suspension, removal of content and penalties (from 20-02-2026)",
+    "rule 3(1)(d): remove or disable unlawful content within three hours of actual knowledge (from 20-02-2026)",
+    "rule 3(1)(i), (l): follow the 2011 reasonable security practices rules and report cyber security incidents to CERT-In",
+    "rule 3(1)(j): give information or assistance to an authorised agency within 72 hours of a written order",
+    "rule 3(2): name a Grievance Officer on the website or app; acknowledge complaints within 24 hours and resolve within 7 days",
+    "rule 3(3)(a)(i): if its resource can make synthetic content, use reasonable technical measures to block unlawful synthetic content (for example sexual abuse material, false documents, explosives, or deceptive depictions of real people or events)",
+    "rule 3(3)(a)(ii), (b): label other synthetic content prominently (or with an audio disclosure), embed permanent metadata or a provenance marker with a unique identifier where feasible, and not let users remove or suppress the label or metadata (from 20-02-2026)"
+   ],
+   "timelines": [
+    "rule 3(1)(d): three hours to act on a court order or government intimation",
+    "rule 3(2)(a): complaints acknowledged in 24 hours and resolved in 7 days; requests to remove content in the rule 3(1)(b) categories, except (i), (iv) and (xi), resolved in 36 hours",
+    "rule 3(2)(b): within two hours of a complaint by the individual or someone on their behalf, take all reasonable and practicable measures to remove content showing nudity or sexual acts of, or impersonating, that individual",
+    "rule 3(1)(g), (h): keep removed content and related records for 180 days, and a user's registration data for 180 days after the account is closed",
+    "rule 3A: appeal to the Grievance Appellate Committee within 30 days"
+   ],
+   "consequences_stated": [
+    "rule 7: non-compliance removes the s. 79(1) exemption from liability for third-party information"
+   ],
+   "consequences_general": "",
+   "cross_references": [
+    "ACT-IT",
+    "RULES-ECOM"
    ],
    "repeals": ""
   },
