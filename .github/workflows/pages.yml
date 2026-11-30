@@ -38,9 +38,11 @@ jobs:
         run: python3 -I tools/build_entity.py
       - name: Build feeds, watchlist dates and earlier versions
         run: python3 -I tools/build_extras.py
+      - name: Tag changes with business functions
+        run: python3 -I tools/build_functions.py
       - name: Commit if changed
         run: |
-          git add -A -- sitemap.xml robots.txt ':(glob)**/index.html' entity/data/entity.json feed.xml ':(glob)*/feed.xml' changes.json versions
+          git add -A -- sitemap.xml robots.txt ':(glob)**/index.html' entity/data/entity.json feed.xml ':(glob)*/feed.xml' changes.json functions.json versions
           git diff --cached --quiet && { echo "No change"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
