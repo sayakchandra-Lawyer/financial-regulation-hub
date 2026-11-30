@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://sayakchandra-lawyer.github.io/financial-regulation-hub/dashboard/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="../assets/hub.css?v=20261130f">
+<link rel="stylesheet" href="../assets/hub.css?v=20261130g">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
 <style>
@@ -28,7 +28,7 @@
   <div class="pg" style="max-width:960px;margin:0 auto;padding:30px 0 60px">
     <div class="eyebrow">My dashboard</div>
     <h1 style="font-size:clamp(28px,4vw,40px);margin-top:8px">What changed for your entity</h1>
-    <p style="color:var(--ink-2);max-width:740px">Pick one of your saved entities to see the recent changes that touch the rules applying to it, and the rules you watch. Save entities in <a class="lnk" href="../entity/">What applies to my entity</a>.</p>
+    <p style="color:var(--ink-2);max-width:740px">Pick one of your saved entities to see the recent changes that touch the rules applying to it, and the rules you watch. Build and save entities in <a class="lnk" href="../entity/#start">My Regulatory Universe</a>.</p>
     <p class="tag" style="max-width:740px">Your entities and watchlist are kept only in this browser, on this device, and are not sent anywhere by these pages. They are stored unencrypted, like any saved copy you download. Clearing your browser data removes them.</p>
     <div class="dtop" id="dtop"></div>
     <div id="dout"><p class="tag" style="padding:14px 0">Loading…</p></div>
@@ -36,8 +36,8 @@
   </div>
 </main>
 <footer id="foot"></footer>
-<script src="../assets/entity-engine.js?v=20261130f"></script>
-<script src="../assets/hub.js?v=20261130f"></script>
+<script src="../assets/entity-engine.js?v=20261130g"></script>
+<script src="../assets/hub.js?v=20261130g"></script>
 <script>
 (async function(){
   const hub = await getJSON("../hub.json");
@@ -59,10 +59,10 @@
     if (!cur && mine.length) cur = mine[0].id;
     const P = mine.find(p => p.id === cur);
     $("#dtop").innerHTML = mine.length
-      ? `<label for="dprof" class="tag">Showing</label><select class="chip" id="dprof">${mine.map(p => `<option value="${esc(p.id)}"${p.id === cur ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select><a class="lnk" href="../entity/#e=${P.sel.join(",")}">Edit in the builder</a><a class="lnk" href="../entity/">Save another entity</a><a class="lnk" href="../collections/">My collections</a>`
+      ? `<label for="dprof" class="tag">Showing</label><select class="chip" id="dprof">${mine.map(p => `<option value="${esc(p.id)}"${p.id === cur ? " selected" : ""}>${esc(p.name)}</option>`).join("")}</select><a class="lnk" href="../entity/#e=${P.sel.join(",")}">Edit in the builder</a><a class="lnk" href="../entity/#start">Add another entity</a><button type="button" class="lnk" id="pdel" style="font-size:inherit">Remove this entity</button><a class="lnk" href="../collections/">My collections</a>`
       : "";
     let h = "";
-    if (!P) h += `<div class="card panel" style="margin-top:14px"><h2 style="font-size:19px">No saved entity yet</h2><p class="tag" style="margin:6px 0 0">Build your entity in <a class="lnk" href="../entity/">What applies to my entity</a> (type, layer, listing, licences, activities) and press <b>Save this entity</b>. You can save up to 10, such as a housing finance arm, a listed parent and an insurance-distribution subsidiary.</p></div>`;
+    if (!P) h += `<div class="card panel" style="margin-top:14px"><h2 style="font-size:19px">No saved entity yet</h2><p class="tag" style="margin:6px 0 0">Answer five quick questions in <b>My Regulatory Universe</b> (registration, type, size and listing, licences, activities) and press <b>Save this entity</b> on the last step, or above your results. You can save up to 10, such as a housing finance arm, a listed parent and an insurance-distribution subsidiary.</p><p style="margin:14px 0 0"><a class="btn p sm" href="../entity/#start">Set up your entity&nbsp;→</a></p></div>`;
     else {
       const R = compute(new Set(P.sel.filter(x => A.has(x))));
       const byKey = new Map(R.items.filter(i => !i.via).map(i => [i.home + "/" + i.id, i]));
@@ -99,7 +99,7 @@
       const f = e.target.files[0]; if (!f) return;
       try { const j = JSON.parse(await f.text());
         if (Array.isArray(j.profiles)) { const have = Profiles.all(); j.profiles.forEach(p => { if (p && p.name && Array.isArray(p.sel) && !have.some(x => x.name === p.name)) have.push({ id: p.id || Date.now().toString(36) + have.length, name: String(p.name).slice(0, 60), sel: p.sel.map(String), added: p.added || "" }); }); Profiles.save(have); }
-        if (j.watch && typeof j.watch === "object") Watch.save(Object.assign(Watch.all(), j.watch));
+        const jw = j.watch || j.watchlist; if (jw && typeof jw === "object") Watch.save(Object.assign(Watch.all(), jw));
         if (Array.isArray(j.collections)) { const have = Coll.all(); j.collections.forEach(c => { if (c && c.name && Array.isArray(c.items) && !have.some(x => x.name === c.name)) have.push({ id: c.id || Date.now().toString(36) + have.length, name: String(c.name).slice(0, 80), created: c.created || "", items: c.items.filter(x => x && x.key).slice(0, 500) }); }); Coll.save(have); }
         await draw(); $("#dmsg").textContent = "Saved copy loaded and merged.";
       } catch (err) { $("#dmsg").textContent = "That file could not be read."; }
@@ -108,6 +108,8 @@
   document.addEventListener("click", e => {
     const t = e.target.closest("[data-tf]"); if (t) { tf = t.dataset.tf; showAll = false; draw(); return; }
     if (e.target.closest("#dmore")) { showAll = true; draw(); return; }
+    const pd = e.target.closest("#pdel");
+    if (pd) { if (pd.dataset.sure !== "1") { pd.dataset.sure = "1"; pd.textContent = "Press again to remove it"; return; } Profiles.drop(cur); cur = ""; store.set("dash.profile", ""); draw(); return; }
     if (e.target.closest("#ddl")) store.set("entity.view", "dl");
     if (e.target.closest("#dexp")) {
       const blob = new Blob([JSON.stringify({ site: "Financial Regulation Hub", saved: new Date().toISOString().slice(0, 10), profiles: Profiles.all(), watch: Watch.all(), collections: Coll.all() }, null, 1)], { type: "application/json" });
