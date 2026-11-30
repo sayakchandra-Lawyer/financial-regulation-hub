@@ -2,9 +2,7 @@
   "meta": {
     "title": "Advertising, marketing and selling",
     "as_of": "2026-11-30",
-    "notes": [
-      "Pension products: PFRDA's Point of Presence rules on marketing and sale apply to firms registered as Points of Presence. They are not covered on this site yet."
-    ],
+    "notes": [],
     "tags": {
       "ads": "Advertisement content",
       "influencers": "Influencers and endorsements",
@@ -21,6 +19,7 @@
       "IRDAI",
       "NHB / HFCs",
       "IFSCA",
+      "PFRDA (NPS)",
       "Consumer law",
       "Self-regulation and media",
       "Calls, messages and data",
@@ -575,6 +574,123 @@
       ],
       "points": [
         "Sets what a deposit-taking NBFC must state when it invites or advertises for public deposits."
+      ]
+    },
+    {
+      "id": "RBI-FINSVC-POP",
+      "group": "PFRDA (NPS)",
+      "issuer": "RBI",
+      "kind": "Directions",
+      "title": "RBI (NBFCs – Undertaking of Financial Services) Directions, 2025: NBFCs as NPS Points of Presence (paras 53 to 57)",
+      "date": "2025-11-28",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=12961",
+      "home": "rbi/i/MD-FINSVC/",
+      "applies": "NBFCs and HFCs that distribute NPS as Points of Presence.",
+      "tags": [
+        "selling"
+      ],
+      "points": [
+        "A Base Layer NBFC may not act as a Point of Presence (para 53).",
+        "Other NBFCs that meet the prescribed CRAR and made a net profit in the previous year may do so after registering with PFRDA (para 54).",
+        "NPS collections go to the trustee bank account on the day of collection; PFRDA's guidelines must be followed strictly, and breaches can lead to withdrawal of permission (paras 55 to 57)."
+      ]
+    },
+    {
+      "id": "PFRDA-POP-REGS",
+      "group": "PFRDA (NPS)",
+      "issuer": "PFRDA",
+      "kind": "Regulations",
+      "title": "PFRDA (Point of Presence) Regulations, 2018 (as amended on 10 January 2024)",
+      "date": "",
+      "url": "https://www.pfrda.org.in/web/pfrda/intermediaries/point-of-presence",
+      "link_label": "PFRDA Point of Presence page",
+      "home": "",
+      "applies": "Every registered Point of Presence (banks, NBFCs, brokers and others distributing NPS), and the pension agents it engages.",
+      "tags": [
+        "selling",
+        "ads"
+      ],
+      "points": [
+        "A Point of Presence must follow the code of conduct in Schedule II and make sure its pension agents do too (regulation 22).",
+        "It is liable for the acts and omissions of its pension agents, and a subscriber must not be charged more than PFRDA allows (regulation 44).",
+        "PFRDA consulted in September 2026 on amendments that would rename pension agents as 'NPS Mitras' and extend the code of conduct to them. These are proposals only."
+      ]
+    },
+    {
+      "id": "PFRDA-MC-POP",
+      "group": "PFRDA (NPS)",
+      "issuer": "PFRDA",
+      "kind": "Master Circular",
+      "title": "Master Circular: Advisories to be followed by Points of Presence under NPS (All Citizen and Corporate), NPS-Lite and APY (PFRDA/Master Circular/2025/01/PoP-01)",
+      "date": "2025-01-14",
+      "url": "https://www.pfrda.org.in/documents/33652/147653/4+PFRDAMaster+Circular202501PoP-01.pdf",
+      "home": "",
+      "applies": "Every Point of Presence.",
+      "tags": [
+        "selling",
+        "digital"
+      ],
+      "points": [
+        "Consolidates PFRDA's operating advisories for Points of Presence, including account opening, collection of contributions and bank verification.",
+        "Allows digital consent for opening an individual pension account through a digital signature or Aadhaar e-Sign (para 3.2.1)."
+      ]
+    },
+    {
+      "id": "PFRDA-AGENTS-2025",
+      "group": "PFRDA (NPS)",
+      "issuer": "PFRDA",
+      "kind": "Circular",
+      "title": "PFRDA circular on Points of Presence engaging other persons as pension agents (PFRDA/2025/12/REG-POP/01)",
+      "date": "2025-09-23",
+      "url": "https://pfrda.org.in/documents/33652/154928/Approved+circular+-+with+number.pdf",
+      "home": "",
+      "applies": "Points of Presence that sell NPS through pension agents.",
+      "tags": [
+        "selling"
+      ],
+      "points": [
+        "With its Board's approval, a Point of Presence may engage regulated intermediaries, specified government bodies and registered companies (including platform companies) as pension agents.",
+        "Agents' charges are set by contract with the Point of Presence, and the subscriber must not be charged beyond PFRDA's limit.",
+        "The Point of Presence remains liable for its agents, including KYC, monitoring, supervision and training."
+      ]
+    },
+    {
+      "id": "PFRDA-AGENTS-CLAR",
+      "group": "PFRDA (NPS)",
+      "issuer": "PFRDA",
+      "kind": "Circular",
+      "title": "PFRDA clarification on non-individual intermediaries as pension agents (PFRDA/2025/17/REG-POP/02)",
+      "date": "2025-10-16",
+      "url": "https://www.pfrda.org.in/documents/33652/0/Pension+Agent+clarification+circular+signed.pdf",
+      "home": "",
+      "applies": "Points of Presence; entities registered with RBI, IRDAI, SEBI or PFRDA acting as pension agents.",
+      "tags": [
+        "selling"
+      ],
+      "points": [
+        "Intermediaries registered with RBI, IRDAI, SEBI or PFRDA may be engaged as pension agents, subject to their own regulator's rules."
+      ]
+    },
+    {
+      "id": "PFRDA-SCHEME-DISPLAY",
+      "group": "PFRDA (NPS)",
+      "issuer": "PFRDA",
+      "kind": "Circulars",
+      "title": "Standardised framework for classification and presentation of NPS schemes (PFRDA/2026/47/REG-PF/10, 28 August 2026), as amended by PFRDA/2026/52/REG-PF/12 (2 November 2026)",
+      "date": "2026-11-02",
+      "effective": "2026-12-01",
+      "url": "https://www.pfrda.org.in/web/pfrda/intermediaries/point-of-presence",
+      "link_label": "PFRDA Point of Presence page",
+      "home": "",
+      "applies": "Pension funds, central recordkeeping agencies and Points of Presence.",
+      "tags": [
+        "ads",
+        "digital"
+      ],
+      "points": [
+        "From 1 December 2026, scheme names, brochures, media material, websites, apps and onboarding journeys must follow the new naming and classification format.",
+        "In media, public literature and advertising, the scheme's category must appear in smaller type directly below or beside its name.",
+        "A Point of Presence platform must show the schemes of all pension funds in the category the subscriber picks. It may place one fund first or pre-select a scheme, but may not hide the others."
       ]
     }
   ]

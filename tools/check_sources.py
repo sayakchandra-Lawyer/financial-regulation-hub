@@ -53,7 +53,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, "newsletter", "data", "*.json"))):
         elif not official(url): problems.append(f"{name}: {label} source link is not an official site: {url}")
 # Topic pages (topics/<slug>/data/topic.json): every item links to its issuer. ASCI is self-regulatory and
 # must be labelled as such; TRAI, MIB and the Department of Consumer Affairs are added for these pages.
-TOPIC_EXTRA = ("trai.gov.in", "mib.gov.in", "consumeraffairs.nic.in", "consumeraffairs.gov.in", "ascionline.in")
+TOPIC_EXTRA = ("trai.gov.in", "mib.gov.in", "consumeraffairs.nic.in", "consumeraffairs.gov.in", "ascionline.in", "pfrda.org.in")
 for f in sorted(glob.glob(os.path.join(ROOT, "topics", "*", "data", "topic.json"))):
     name = os.path.relpath(f, ROOT)
     for it in json.load(open(f, encoding="utf-8")).get("items", []):
