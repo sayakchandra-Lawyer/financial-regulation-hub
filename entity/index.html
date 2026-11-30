@@ -20,7 +20,7 @@
 <!-- og:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="../assets/hub.css?v=20261130d">
+<link rel="stylesheet" href="../assets/hub.css?v=20261130e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 .hero{padding:36px 0 6px}.hero h1{font-size:clamp(30px,4.4vw,42px);margin-top:8px}.hero p{color:var(--ink-2);margin:10px 0 0;max-width:720px}
@@ -134,8 +134,8 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   </div>
 </main>
 <footer id="foot"></footer>
-<script src="../assets/entity-engine.js?v=20261130d"></script>
-<script src="../assets/hub.js?v=20261130d"></script>
+<script src="../assets/entity-engine.js?v=20261130e"></script>
+<script src="../assets/hub.js?v=20261130e"></script>
 <script>
 (async function(){
   const hub = await getJSON("../hub.json");
@@ -485,7 +485,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
       + `<p class="wq">Is anything listed on a stock exchange?</p><p class="wqs">Pick all that apply, or none.</p><div class="wopts">${grp("listed").map(a => wopt(a, true)).join("")}</div>` + `${grp("lic").length ? `<p class="wq">Does it hold any other registration or licence?</p><p class="wqs">On top of its primary registration. Pick all that apply, or none.</p><div class="wopts">${grp("lic").map(a => wopt(a, true)).join("")}</div>` : ""}`;
     if (wstep === 3) body = `
       <p class="wq">What does it do?</p><p class="wqs">Activities that bring in rules of their own.</p><div class="wopts">${grp("act").map(a => wopt(a, true)).join("") || '<p class="wqs">No activity for this type brings in extra rules. Go on to your rules.</p>'}</div>
-      ${grp("role").length ? `<p class="wq">Does it act for other lenders?</p><p class="wqs">${esc((D.groups.find(g => g.id === "role") || {}).help || "")}</p><div class="wopts">${grp("role").map(a => wopt(a, true)).join("")}</div>` : ""}`;
+      ${grp("role").length ? `<p class="wq">Does it source, sell or recover loans for a lender?</p><p class="wqs">${esc((D.groups.find(g => g.id === "role") || {}).help || "")}</p><div class="wopts">${grp("role").map(a => wopt(a, true)).join("")}</div>` : ""}`;
     if (wstep === 4) body = `<p class="wq">${c ? `${c.n} rules apply to this entity` : "Pick an entity type first"}</p><p class="wqs">See them as a mind map, a list or a deadline calendar, each with the reason it applies. You can change any answer in the full builder, save the entity in this browser, or download a checklist.</p>
       <div class="wnav" style="justify-content:flex-start"><button type="button" class="btn p" id="wdone"${c ? "" : " disabled"}>See your rules&nbsp;→</button></div>`;
     const who = [...draft].map(x => A.get(x)).sort((a, b) => D.groups.findIndex(g => g.id === a.group) - D.groups.findIndex(g => g.id === b.group)).map(a => a.short || a.label).join(" · ");
