@@ -900,20 +900,27 @@
    ],
    "key_concepts": [
     "Marketplace e-commerce entity: provides a platform to facilitate transactions between buyers and sellers (rule 3(1)(g))",
-    "Ranking: the prominence given to goods, services or sellers on the platform; the main parameters must be explained (rules 3(1)(j), 5(3)(f))",
+    "Ranking: the prominence given to goods or services on the platform; from 01-01-2027 it also covers the prominence given to sellers, whatever technology is used (rule 3(1)(j), as substituted)",
     "Consent to a purchase must come from an explicit, affirmative action; no pre-ticked boxes (rule 4(9))",
     "A marketplace that wants the IT Act s. 79 safe harbour must meet s. 79(2) and (3) and the intermediary rules (rule 5(1))"
    ],
    "core_obligations": [
     "rule 4(1): a company or foreign company running a platform appoints a nodal officer or senior functionary resident in India (as substituted in 2021)",
-    "rule 4(2): show the legal name, addresses, website and customer care and grievance officer contacts prominently",
-    "rule 4(3), (11): no unfair trade practices, no unjustified price manipulation and no discrimination between consumers of the same class",
+    "rule 4(2): show the legal name, addresses of headquarters and all branches, website, and customer care and grievance officer contacts prominently",
+    "rule 4(3), (11)(a), (b): no unfair trade practices, no unjustified price manipulation and no discrimination between consumers of the same class",
     "rule 4(4), (5): grievance officer named on the platform; acknowledge complaints within 48 hours and resolve within one month",
-    "rule 5(3): marketplaces show seller details, a complaint ticket number, return, refund and grievance terms, and payment methods with their charges and charge-back options",
+    "rule 4(8): no cancellation charges on consumers unless the platform bears similar charges when it cancels an order on its own",
+    "rule 4(10): pay accepted refunds as prescribed by the RBI or any other competent authority, within a reasonable time",
+    "rule 5(3): marketplaces show seller details, a complaint ticket number, return, refund and grievance terms, payment methods with their charges, how to cancel recurring payments, charge-back options and the payment provider's contacts",
     "rule 5(4): marketplaces disclose in seller terms any differentiated treatment of goods, services or sellers",
-    "rule 6: sellers on a marketplace sign a written contract with it, appoint a grievance officer and give the platform complete price, contract and grievance details",
-    "From 01-01-2027 (G.S.R. 789(E)): label sponsored listings, show the prior price (lowest in the last 30 days) with any price cut, do not manipulate search results, put the seller's name on invoices in the same font size, follow the Dark Patterns Guidelines 2023 with a yearly self-audit certificate, give complainants a copy of the complaint as recorded, and join the National Consumer Helpline convergence process",
-    "From 01-01-2027: a marketplace may not use data it collects to sell goods under its own brand or name, or to promote a seller as associated with it without the consumer's express consent, and may not collect bundled fees for unrelated services (loyalty programmes excepted)"
+    "rule 6: sellers on a marketplace sign a written contract with it, appoint a grievance officer, give the platform complete price, contract and grievance details, and may not refuse a return or refund for defective, deficient or misdescribed goods or services or late delivery (rule 6(3))",
+    "rule 7: inventory platforms (selling their own products) show return, refund, payment, total price and grievance details, post no fake reviews, keep ads true to the product, accept returns and refunds on the same grounds as sellers, and are liable if they vouch for authenticity",
+    "From 01-01-2027, rule 4(2), (5), (6), (7) as substituted: contact details no longer include fax; complainants get a copy of the complaint as recorded; imported goods show the country of origin; joining the National Consumer Helpline convergence process becomes mandatory",
+    "From 01-01-2027, rule 4(11)(c): no misleading users by manipulating search results or search indexes",
+    "From 01-01-2027, rule 4(12) to (15): label sponsored listings; show the prior price (lowest in the 30 days before the cut) with any announced price cut; print the seller's name on invoices in the same font size as the platform's; follow the Dark Patterns Guidelines 2023 with a yearly self-audit and display the certificate prominently",
+    "From 01-01-2027, rule 5(3)(f): explain the main ranking parameters in descending order of importance",
+    "From 01-01-2027, rule 5(6): a marketplace may not use data it collects to sell goods under a brand or name it shares, or to promote a seller as associated with it, without the consumer's express and affirmative consent",
+    "From 01-01-2027, rule 5(7): no bundled fees for services unrelated to the platform; loyalty or membership programmes and benefits under them are excepted"
    ],
    "timelines": [
     "rule 4(5): acknowledge a consumer complaint within 48 hours and resolve it within one month",
@@ -1837,13 +1844,14 @@
    ],
    "applies_to": [
     "Intermediaries, including online marketplaces and platforms that host or transmit information from users or third parties",
-    "Intermediaries that offer tools to create or alter content with AI (synthetically generated information) (rule 3(3))"
+    "Intermediaries whose computer resource can be used to create, generate, alter, publish or share synthetically generated information: audio, visual or audio-visual content made or altered by a computer resource so that it appears real (rules 2(1)(wa), 3(3))"
    ],
    "excluded": [],
    "key_concepts": [
     "An intermediary that fails to follow these rules loses the IT Act s. 79(1) safe harbour and can be liable under the IT Act and the Bharatiya Nyaya Sanhita (rule 7)",
     "Actual knowledge for takedown arises only from a court order or a reasoned written intimation from an authorised government officer (rule 3(1)(d), as substituted from 15-11-2025)",
-    "Grievance Appellate Committees hear appeals against an intermediary's grievance decisions (rule 3A)"
+    "Grievance Appellate Committees hear appeals against an intermediary's grievance decisions (rule 3A)",
+    "The 2023 addition to rule 3(1)(b)(v) on content flagged by a government fact-check unit was struck down by the Bombay High Court (Kunal Kamra v Union of India, September 2024)"
    ],
    "core_obligations": [
     "rule 3(1)(a), (b): publish rules, privacy policy and user agreement, and make reasonable efforts that users do not host or share unlawful content",
@@ -1852,12 +1860,13 @@
     "rule 3(1)(i), (l): follow the 2011 reasonable security practices rules and report cyber security incidents to CERT-In",
     "rule 3(1)(j): give information or assistance to an authorised agency within 72 hours of a written order",
     "rule 3(2): name a Grievance Officer on the website or app; acknowledge complaints within 24 hours and resolve within 7 days",
-    "rule 3(3): if it offers AI tools, block unlawful synthetic content and label other synthetic content with visible labels and embedded metadata (from 20-02-2026)"
+    "rule 3(3)(a)(i): if its resource can make synthetic content, use reasonable technical measures to block unlawful synthetic content (for example sexual abuse material, false documents, explosives, or deceptive depictions of real people or events)",
+    "rule 3(3)(a)(ii), (b): label other synthetic content prominently (or with an audio disclosure), embed permanent metadata or a provenance marker with a unique identifier where feasible, and not let users remove or suppress the label or metadata (from 20-02-2026)"
    ],
    "timelines": [
     "rule 3(1)(d): three hours to act on a court order or government intimation",
-    "rule 3(2)(a): complaints acknowledged in 24 hours and resolved in 7 days; requests to remove unlawful content resolved in 36 hours",
-    "rule 3(2)(b): two hours for content showing nudity or sexual acts of, or impersonating, the complainant",
+    "rule 3(2)(a): complaints acknowledged in 24 hours and resolved in 7 days; requests to remove content in the rule 3(1)(b) categories, except (i), (iv) and (xi), resolved in 36 hours",
+    "rule 3(2)(b): within two hours of a complaint by the individual or someone on their behalf, take all reasonable and practicable measures to remove content showing nudity or sexual acts of, or impersonating, that individual",
     "rule 3(1)(g), (h): keep removed content and related records for 180 days, and a user's registration data for 180 days after the account is closed",
     "rule 3A: appeal to the Grievance Appellate Committee within 30 days"
    ],

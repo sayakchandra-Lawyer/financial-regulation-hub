@@ -219,7 +219,7 @@ ATTRS = [
               {"sec": "laws", "id": "RULES-ITINT", "scope": "Due diligence and grievance officer"},
               {"sec": "laws", "id": "ACT-CPA", "scope": "Unfair trade practices"},
               {"sec": "laws", "id": "ACT-IT", "scope": "Intermediary safe harbour"},
-              {"sec": "irdai", "id": "REG-WA", "scope": "Only if it compares or sells insurance: needs registration as a web aggregator"},
+              {"sec": "irdai", "id": "REG-WA", "scope": "Only if it compares or sells insurance: needs IRDAI registration (as a web aggregator, broker or corporate agent). A web aggregator may not show other financial products"},
               {"sec": "fema", "id": "RULES-NDI", "scope": "Foreign investment in e-commerce: marketplace model"},
               {"sec": "rbi", "id": "MD-PA", "scope": "Only if it collects or settles payments for sellers"},
               {"sec": "dpdp", "id": "T-CONSENT", "scope": "Notice and consent for customer data"}]},

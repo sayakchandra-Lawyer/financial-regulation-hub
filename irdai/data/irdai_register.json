@@ -1287,7 +1287,7 @@
    "title": "IRDAI (Insurance Web Aggregators) Regulations, 2017 (as amended in 2019 and 2026)",
    "issuing_department": "IRDAI",
    "theme": "Distribution: agents and corporate agents",
-   "reference_no": "F. No. IRDAI/Reg/4/141/2017",
+   "reference_no": "F. No. IRDAI/Reg/4/141/2017; amended by F. No. IRDAI/Reg/8/222/2026",
    "issue_date": "2017-04-13",
    "updated_as_on": "2026-07-31",
    "effective_date": "2017-04-25",
@@ -1311,13 +1311,17 @@
     "A designated website used only for web aggregation (reg. 3(a)(vii))",
     "Leads: contact details given by a visitor seeking prices or features; they go to insurers under Form R (regs. 2(g), 27)",
     "Authorised verifiers trained and examined for telemarketing and distance marketing (regs. 2(c), 29)",
-    "Registration stays in force while the annual fee is paid (reg. 11, as substituted in 2026)"
+    "Registration stays in force while the annual fee is paid (reg. 11, as substituted in 2026)",
+    "Online sales by a web aggregator follow the IRDAI guidelines on insurance e-commerce (ISNP) (Schedule IV, Form S)"
    ],
    "core_obligations": [
     "reg. 21: show every insurer it has a tie-up with in a line of business, with coverage, term and premium; sell on need analysis; do not push one insurer's product",
     "reg. 17: Board-approved policy on how it solicits and compares products, reviewed at least every three years",
     "reg. 18: professional indemnity cover throughout the registration",
-    "reg. 30: no payment for passing leads to insurers; remuneration only on leads that become policies; a display fee of up to Rs 50,000 a year per product; no rebates or inducements (Insurance Act s. 41)",
+    "reg. 30: no payment for passing leads to insurers; remuneration only on leads that become policies; a display fee of up to Rs 50,000 a year per product, a cap tied by reg. 30(b)(iii) to the reward limit in the 2017 commission regulations; no rebates or inducements (Insurance Act s. 41)",
+    "Schedule IV, Form P: the website shows no other financial products and carries no advertising; no tie-ups with other websites or entities to generate leads; 'Insurance Web Aggregator' must be part of the company name",
+    "Schedule IV, Form Q: product comparisons are factual; no ratings, rankings, endorsements or 'bestseller' tags; premiums shown inclusive of taxes",
+    "Schedule IV, Form R: the visitor picks up to three insurers; the lead goes only to those insurers (or, if none is picked, to at most three in the same class); leads are sent within three days of the visit; the lead management system is audited at least every 12 months",
     "reg. 10(f) (2026): record the name and functional ID of the person who sold each policy on the proposal, policy and certificate; for direct digital sales, show the Principal Officer's phone and email",
     "reg. 10(i) (2026): Principal Officer and authorised verifiers complete 25 hours of training every three years",
     "reg. 23(c) (2026): if foreign-majority owned or earning commission above Rs 10 crore a year, disclose commission, related party transactions, profits and dividends to IRDAI and on its website every year",
@@ -1373,17 +1377,20 @@
     "IRDAI permission is needed before setting up an ISNP (para 5)",
     "An insurer's platform may show only its own products, apart from combi-products (para 15(3)(d))",
     "An intermediary's platform may show insurers' products but must not favour one insurer, though it may recommend on need analysis (para 15(3)(e))",
-    "Only IRDAI-registered market participants may be enrolled on a platform (para 15(1)(b))"
+    "Market participants: registered insurers and intermediaries, agents appointed by registered insurers, and anyone else IRDAI recognises (para 3(e)); only they may be enrolled on a platform (para 15(1)(b))"
    ],
    "core_obligations": [
     "para 12: give a summary of the proposal before the contract, an electronic policy copy, and electronic post-sale service",
     "para 13: no unfair trade practices, no unapproved discounts, and no cashback or incentives from payment gateways or others",
+    "para 13(d): accept redirected internet traffic or references only from market participants, and only to the extent permitted",
+    "para 11(c): comply at all times with an ISO/IEC information security management standard or its equivalent, with an annual review of systems",
     "para 14: secure systems, disaster recovery at another location, and website domain and servers in India",
     "para 15(2): show on the platform the legal name, address, contacts, registration number and how to complain, with a link to IRDAI",
     "para 15(3): display only product features approved by IRDAI"
    ],
    "timelines": [
-    "para 11: annual review of systems and controls by an external CISA, DISA (ICAI) or CERT-In expert, placed before the Board",
+    "para 11(a), (d): annual review of systems and controls by an external CISA, DISA (ICAI) or CERT-In expert, placed before the Board or its sub-committee",
+    "para 11(e): material adverse findings, or findings that cause policyholders financial loss, reported to IRDAI with an action plan",
     "para 6: IRDAI aims to decide an application within 60 days of a complete filing"
    ],
    "consequences_stated": [
