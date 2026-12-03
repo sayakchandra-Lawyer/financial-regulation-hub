@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-03",
   "window_from": "2025-12-01",
-  "window_to": "2026-11-27",
+  "window_to": "2026-12-03",
   "entities": [
    {
     "key": "hfc",
@@ -27,6 +27,32 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-12-01-PLR",
+   "date": "2026-12-01",
+   "kind": "Policy",
+   "title": "NHB Prime Lending Rate set at 7.95% from 01-12-2026",
+   "ref": "",
+   "url": "https://www.nhb.org.in/wp-content/uploads/2026/12/PLR-wef-Dec-01-2026.pdf",
+   "effective": "2026-12-01",
+   "instrument": "",
+   "applies": "Primary lending institutions borrowing from NHB at rates linked to its Prime Lending Rate.",
+   "changes": [
+    "NHB notified its Prime Lending Rate as 7.95% with effect from 01-12-2026, up from 7.90% set from 01-11-2026."
+   ],
+   "impact": {
+    "hfc": {
+     "level": "Low",
+     "text": "Check the reset on refinance linked to the NHB PLR."
+    },
+    "pli": {
+     "level": "Low",
+     "text": "Same."
+    }
+   },
+   "actions": [],
+   "weight": 1
+  },
   {
    "id": "U-2026-11-12-ARB",
    "date": "2026-11-12",
