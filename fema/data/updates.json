@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-03",
   "window_from": "2026-01-01",
-  "window_to": "2026-11-27",
+  "window_to": "2026-12-03",
   "entities": [
    {
     "key": "borrower",
@@ -32,6 +32,48 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-11-30-PRAGYA",
+   "date": "2026-11-30",
+   "kind": "Circular",
+   "title": "Authorised Persons to comply with the Supreme Court order on accessible KYC (Pragya Prasun and Amar Jain cases)",
+   "ref": "A.P. (DIR Series) Circular No. 29; RBI/2026-27/317",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13770&Mode=0",
+   "effective": "2026-11-30",
+   "instrument": "",
+   "applies": "All Authorised Persons under FEMA (AD banks, AD Category II entities and full-fledged money changers), in their money-changing business.",
+   "changes": [
+    "Authorised Persons must take appropriate measures to ensure strict compliance with the Supreme Court's order of 30-04-2025 in Pragya Prasun and Ors. vs Union of India (W.P.(C) 289 of 2024) and Amar Jain vs Union of India (W.P.(C) 49 of 2025).",
+    "That order (Pragya Prasun v. Union of India, 2025 INSC 599) dealt with making digital KYC accessible to persons with disabilities, including acid attack survivors with facial or eye disfigurement and persons with visual impairment.",
+    "RBI will modify the Master Direction on Money Changing Activities accordingly. Issued under sections 10(4) and 11(1) of FEMA."
+   ],
+   "impact": {
+    "borrower": {
+     "level": "None directly",
+     "text": "No change to borrowing rules."
+    },
+    "nbfc": {
+     "level": "Low",
+     "text": "Relevant only where the NBFC holds an AD Category II or money-changing authorisation: its forex KYC journeys must offer accessible alternatives."
+    },
+    "lender": {
+     "level": "None directly",
+     "text": "No change to lending rules."
+    },
+    "guarantee": {
+     "level": "None directly",
+     "text": "No change."
+    },
+    "adbank": {
+     "level": "Low",
+     "text": "Check that money-changing KYC, including digital and video KYC, can be completed by customers with disabilities."
+    }
+   },
+   "actions": [
+    "Authorised Persons: review forex and money-changing onboarding for accessible KYC alternatives and watch for the revised Master Direction."
+   ],
+   "weight": 1
+  },
   {
    "id": "U-2026-11-02-EXIM2",
    "date": "2026-11-02",

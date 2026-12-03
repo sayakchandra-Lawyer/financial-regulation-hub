@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-03",
   "window_from": "2026-09-01",
-  "window_to": "2026-11-27",
+  "window_to": "2026-12-03",
   "entities": [
    {
     "key": "equity",
@@ -32,6 +32,56 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-12-02-UNREG",
+   "date": "2026-12-02",
+   "kind": "Press release",
+   "title": "Advisory: no SEBI investor protection for unregulated products and foreign securities bought abroad",
+   "ref": "",
+   "url": "https://www.sebi.gov.in/media-and-notifications/press-releases/dec-2026/advisory-regarding-investment-in-unregulated-products-including-foreign-securities_106036.html",
+   "effective": "",
+   "instrument": "",
+   "applies": "Investors, and intermediaries who deal with clients investing through overseas platforms.",
+   "changes": [
+    "SEBI notes investor complaints and media reports of losses in foreign securities held abroad, linked to a suspected data breach and compromised trading accounts on overseas platforms.",
+    "It repeats that equity shares and derivatives listed abroad, unlisted securities, digital gold and foreign derivative products offered through web portals fall outside its jurisdiction.",
+    "Disputes on such products get no investor protection under SEBI or exchange rules and cannot go to SCORES or the SMART ODR portal.",
+    "Investors are urged to turn on multi-factor authentication, review statements and data-sharing consents, and report unauthorised activity at once."
+   ],
+   "impact": {
+    "broker": {
+     "level": "Low",
+     "text": "No new obligation; expect client queries and keep investor messaging consistent with the advisory."
+    }
+   },
+   "actions": [],
+   "weight": 1
+  },
+  {
+   "id": "U-2026-12-01-MIISUB",
+   "date": "2026-12-01",
+   "kind": "Circular",
+   "title": "Technology governance framework extended to subsidiaries of market infrastructure institutions",
+   "ref": "HO/47/17/12(39)2026-MRD-POD4/I/26896/2026",
+   "url": "https://www.sebi.gov.in/legal/circulars/dec-2026/technology-governance-framework-of-subsidiaries-of-market-infrastructure-institutions-miis-_99682.html",
+   "effective": "2027-04-01",
+   "instrument": "",
+   "applies": "Stock exchanges, clearing corporations and depositories, and their subsidiaries.",
+   "changes": [
+    "The IT framework and the Cybersecurity and Cyber Resilience Framework that apply to a market infrastructure institution now apply in full to any subsidiary that does work in the institution's own domain, handles data the institution is meant to handle, or shares its infrastructure.",
+    "A clearing corporation that is a subsidiary of a stock exchange stays under its own framework as a market infrastructure institution.",
+    "A subsidiary caught only because it shares infrastructure may be exempted on SEBI's approval, after the institution puts compensating controls in place and takes the views of its technology committee and board.",
+    "In force from 01-04-2027; institutions amend their bye-laws, rules and policies before then."
+   ],
+   "impact": {
+    "broker": {
+     "level": "Low",
+     "text": "No direct obligation on members; exchange and depository subsidiaries that brokers deal with come under tighter IT and cyber controls."
+    }
+   },
+   "actions": [],
+   "weight": 1
+  },
   {
    "id": "U-2026-11-27-FPIETCD",
    "date": "2026-11-27",

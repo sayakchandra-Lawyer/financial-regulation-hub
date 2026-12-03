@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-03",
   "window_from": "2026-11-01",
-  "window_to": "2026-11-27",
+  "window_to": "2026-12-03",
   "entities": [
    {
     "key": "UL NBFC",
@@ -17,6 +17,170 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-12-02-DEPDRAFT",
+   "date": "2026-12-02",
+   "kind": "Draft Amendment Directions (for comment)",
+   "title": "Draft amendments to the public deposit rules for NBFCs and HFCs: maturity instructions and premature repayment interest",
+   "ref": "Press Release 2026-2027/1627",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64105",
+   "effective": "",
+   "instrument": "MD-DEP",
+   "applies": "Deposit-taking NBFCs (NBFC-D) and deposit-taking HFCs. Two drafts: Draft Reserve Bank of India (Non-Banking Financial Companies – Acceptance of Public Deposits) Amendment Directions, 2026 and Draft Reserve Bank of India (Housing Finance Companies) Fourth Amendment Directions, 2026. Both are proposed to commence on 01-04-2027. Comments due by 24-12-2026.",
+   "changes": [
+    "Purpose stated by RBI: to harmonise the rules for deposit-taking NBFCs and HFCs on intimating maturity to depositors and on interest payable on premature repayment, so as to avoid customer grievances.",
+    "NBFC Deposit Directions para 22 (to be substituted): maturity details must still be sent at least 14 days before maturity, and the notice must tell the depositor that the maturity instruction can be changed. Note 1: a maturity instruction must be obtained at acceptance or renewal, and the depositor may change it at any time during the term. Note 2: where there is no instruction, or the instruction is to repay, the maturity amount goes to the depositor's designated bank account. Note 3: bank account details must be obtained at acceptance or renewal, and for existing deposits within six months of issue of the final Directions.",
+    "Para 35 proviso (to be amended): on the death of a depositor, premature repayment within the three-month lock-in is to be made with interest at the contracted rate up to the date of repayment.",
+    "Para 40 (to be substituted), premature repayment at the depositor's request: within three months, no interest (subject to the lock-in in para 35); after three months but before six months, up to 4% a year for individual depositors and nil for others; after six months, the rate for the period run less one percentage point, or two percentage points below the NBFC's minimum deposit rate where no rate is specified for that period. The current para 40 gives no interest between three and six months and deducts two and three percentage points respectively.",
+    "HFC Directions: the notes to paras 91 and 94 are to be deleted and para 93 is to be replaced by a cross-reference to para 40 of the NBFC Deposit Directions. The rates in the new para 40 match those in the current HFC para 93, so HFCs and NBFCs would follow one set of rules."
+   ],
+   "impact": {
+    "UL NBFC": {
+     "level": "Medium for deposit-taking NBFCs; none for others",
+     "text": "Relevant only to Upper Layer NBFCs that accept public deposits. Premature repayment becomes costlier for the NBFC (interest now payable between three and six months for individuals, and a smaller deduction after six months), which may change early-withdrawal behaviour and ALM assumptions. Deposit forms, renewal processes and maturity notices must capture maturity instructions and bank account details, and existing depositors' bank details must be collected within six months of issue. The new para 40 speaks only of repayment at the depositor's request, while the current text also covers repayment at the NBFC's own discretion and on death; how discretionary early repayment is to be priced is not spelt out."
+    },
+    "HFC": {
+     "level": "Low to Medium for deposit-taking HFCs",
+     "text": "Premature repayment rates do not change in substance, because the current HFC para 93 already provides 4% for individuals between three and six months and deductions of one and two percentage points. The new work is operational: obtain maturity instructions at acceptance and renewal, tell depositors in the maturity notice that they can change the instruction, and collect bank account details for existing deposits within six months of issue."
+    }
+   },
+   "actions": [
+    "Deposit-taking NBFCs: model the cost of the new premature repayment rates and reflect it in pricing, ALM and the deposit policy.",
+    "Deposit-taking NBFCs and HFCs: plan changes to deposit application forms, renewal flows and maturity intimation templates, and count existing deposits without bank account details.",
+    "Consider comments by 24-12-2026, for example on how repayment at the company's own discretion should be priced under the new para 40, and on the six-month deadline for bank details."
+   ],
+   "weight": 3
+  },
+  {
+   "id": "U-2026-12-02-WDDRAFT",
+   "date": "2026-12-02",
+   "kind": "Draft Directions (for comment)",
+   "title": "Draft Reserve Bank of India (Commercial Banks – Treatment of Wilful Defaulters and Large Defaulters) Directions, 2026",
+   "ref": "Press Release 2026-2027/1629",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64107",
+   "effective": "",
+   "instrument": "",
+   "applies": "Commercial banks, excluding SFBs, LABs, payments banks and RRBs (draft para 2(1)). RBI says separate final Directions will be issued for other regulated entities after the feedback is examined. The bar on further finance to wilful defaulters and the large defaulter provisions in the draft would apply to all RBI-regulated entities (draft para 2(2)). Comments due by 28-12-2026.",
+   "changes": [
+    "Threshold for wilful default: ₹25 lakh until 31-03-2027 and ₹50 lakh from then (draft para 3(1)(xix)). The draft applies to defaults occurring on or after 01-04-2027; earlier defaults stay under the directions in force at the time of default (para 1(2)). RBI notes the ₹25 lakh figure has not changed since 1999, and that cases below ₹50 lakh are about 30% of cases by number but about 0.6% of wilful defaulters' outstanding.",
+    "The two-stage Identification Committee and Review Committee process is replaced by a single decision by a Competent Authority designated under the Board-approved policy and independent of loan sanction (paras 3(1)(ii), 7(3)). A show-cause notice must set out the basis and the material relied on, the noticee gets at least 21 calendar days to reply, and the Competent Authority passes a reasoned order (para 9).",
+    "Governance: Board-approved policy on identification, classification, monitoring and prevention of wilful default (para 4); Audit Committee review of processes (para 5); a Special Committee of the Board reviews material cases, with materiality set by Board policy (para 6).",
+    "Screening: all NPAs at or above the threshold must be examined, with classification completed within six months of NPA (para 8). Defaulted loans at or above the threshold must be examined before transfer (paras 8(2), 19).",
+    "The draft also covers: non-whole-time directors only on proof of active participation or connivance (para 10), one-year bar on fresh credit after removal from the list and five years for new ventures (para 14), board-induction covenant (para 15), monthly and quarterly reporting to credit information companies (paras 16, 17)."
+   ],
+   "impact": {
+    "UL NBFC": {
+     "level": "Medium (signal for NBFC rules)",
+     "text": "Not yet binding on NBFCs, whose own Treatment of Wilful Defaulters and Large Defaulters Directions, 2025 (₹25 lakh threshold and the two-committee process) continue. RBI has said separate final Directions will follow for other regulated entities, and the draft's definition of 'lender' already lists NBFC-Middle Layer and above. A similar single-stage process and ₹50 lakh threshold for NBFCs is likely but not yet proposed. The credit bar on wilful defaulters reported by banks applies to all regulated entities."
+    },
+    "HFC": {
+     "level": "Medium (signal for HFC rules)",
+     "text": "Same as for Upper Layer NBFCs. HFCs are covered by the NBFC wilful defaulter Directions today, so any NBFC version would reach them too."
+    }
+   },
+   "actions": [
+    "Note the direction of travel for the wilful default policy (single Competent Authority, Board special committee, ₹50 lakh threshold for defaults from 01-04-2027).",
+    "Consider comments through an industry body by 28-12-2026, especially on whether NBFCs and HFCs should get the same threshold and process from the same date.",
+    "Keep applying the current NBFC process until NBFC Directions are amended."
+   ],
+   "weight": 2
+  },
+  {
+   "id": "U-2026-11-30-TERMMONEY",
+   "date": "2026-11-30",
+   "kind": "Directions",
+   "title": "Reserve Bank of India (Call, Notice and Term Money Markets) Directions, 2026",
+   "ref": "RBI/FMRD/2026-27/480; FMRD.DIRD.06/14.01.001/2026-27",
+   "url": "https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=13769&Mode=0",
+   "effective": "2026-11-30",
+   "instrument": "",
+   "applies": "Banks, standalone primary dealers, AIFIs, NBFCs including HFCs (excluding NBFC-Base Layer) and companies, each to the extent listed in para 4. Issued under section 45W read with section 45U of the RBI Act.",
+   "changes": [
+    "Para 4: NBFCs, including HFCs but excluding NBFC-BL, and AIFIs may participate in the term money market as both borrowers and lenders. They are not eligible for call or notice money. Companies may lend in term money only.",
+    "Term money means unsecured borrowing or lending for more than 14 days and up to one year (para 3(a)(xvii)); notice money runs up to 14 days and call money is overnight.",
+    "Table 1 (para 5(b)): an NBFC's outstanding term money borrowing is capped at 200% of its Net Owned Fund as at the end of the previous financial year. Lending limits are set by the Board within the exposure norms that apply to the entity (para 5(a)); internal borrowing and lending limits must be conveyed to the NDS-CALL operator (para 5(c)).",
+    "Para 5(d): bank and primary dealer term money lending to AIFIs and eligible NBFCs is subject to the rules on loans and advances, except those on interest rates on advances and end-use monitoring.",
+    "Dealing on NDS-CALL or another authorised platform, 9 am to 7 pm; OTC deals must be reported to NDS-CALL within 15 minutes and all eligible participants must be NDS-CALL members (paras 6 and 8); FIMMDA documentation applies (para 6(c)). Term money may be terminated early by mutual agreement only after 14 days (para 7).",
+    "Replaces the 2021 Directions and related circulars listed in Annex I. Press Release 2026-2027/1599 says this finalises the draft of 25-06-2026."
+   ],
+   "impact": {
+    "UL NBFC": {
+     "level": "Medium (new funding option)",
+     "text": "Opens unsecured inter-institutional funding of 15 days to one year, within 200% of NOF, as an alternative to CP and bank lines. Using it needs NDS-CALL membership, Board-approved borrowing and lending limits, FIMMDA documentation and 15-minute reporting. Deploying surplus funds as a term money lender is also possible within exposure norms."
+    },
+    "HFC": {
+     "level": "Medium (new funding option)",
+     "text": "HFCs are named as eligible, on the same terms as other NBFCs."
+    }
+   },
+   "actions": [
+    "Treasury: decide whether to use term money, seek Board approval of borrowing and lending limits within 200% of NOF, and apply for NDS-CALL membership.",
+    "Update the ALM and liquidity policy and the borrowing powers resolution to cover term money."
+   ],
+   "weight": 2
+  },
+  {
+   "id": "U-2026-11-30-FATF",
+   "date": "2026-11-30",
+   "kind": "Advisory (press release)",
+   "title": "FATF high-risk and other monitored jurisdictions: October 2026 statements",
+   "ref": "Press Release 2026-2027/1600",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64078",
+   "effective": "",
+   "instrument": "",
+   "applies": "All regulated entities.",
+   "changes": [
+    "Call for action list unchanged: DPRK and Iran (FATF statement of February 2020 still applies) and Myanmar, for which enhanced due diligence proportionate to the risk is to be applied without disrupting humanitarian aid, legitimate NPO activity and remittances.",
+    "FATF removed Bulgaria, Côte d'Ivoire, the Democratic Republic of the Congo and Monaco from the increased monitoring list on 30-10-2026. The release names no additions. The other jurisdictions under increased monitoring are Angola, Bolivia, Bosnia and Herzegovina, Cameroon, Haiti, Iraq, Kenya, Kuwait, Lao PDR, Lebanon, Nepal, Papua New Guinea, South Sudan, Syria, Venezuela, Vietnam, Virgin Islands (UK) and Yemen.",
+    "RBI states that the advice does not stop legitimate trade and business with these jurisdictions."
+   ],
+   "impact": {
+    "UL NBFC": {
+     "level": "Low",
+     "text": "Routine update of country-risk inputs used in customer risk categorisation and enhanced due diligence."
+    },
+    "HFC": {
+     "level": "Low",
+     "text": "Same."
+    }
+   },
+   "actions": [
+    "Update the high-risk country list in the AML system and the KYC risk-categorisation matrix."
+   ],
+   "weight": 1
+  },
+  {
+   "id": "U-2026-11-27-MULE",
+   "date": "2026-11-27",
+   "kind": "Amendment Directions",
+   "title": "Debit holds on suspected money mule accounts: KYC Amendment Directions for banks",
+   "ref": "Press Release 2026-2027/1584; RBI/2026-27/311 to 316",
+   "url": "https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64062",
+   "effective": "2027-07-01",
+   "instrument": "",
+   "applies": "Commercial banks, small finance banks, payments banks, local area banks, regional rural banks and urban co-operative banks (six separate KYC amendment Directions dated 27-11-2026). The NBFC KYC Directions were not amended.",
+   "changes": [
+    "New definitions in para 5(2) of the banks' KYC Directions: debit hold, highly suspicious account, highly suspicious transaction, money mule account, jurisdictional police authority and NCRP-CFCFRMS (the cyber fraud reporting system of the National Cybercrime Reporting Portal).",
+    "Para 68 (substituted) sets a standard operating procedure: banks identify highly suspicious accounts and transactions using objective parameters and may place a debit hold on the amount or the account with higher-level approval, avoiding mechanical account-level holds.",
+    "The account holder is told promptly, with reasons, and may explain within seven calendar days. The bank decides within seven days to lift the hold or continue it and report to the jurisdictional police authority; if there is no direction from the police or another authority within 30 days, the hold is lifted on day 31 if enhanced due diligence is satisfactory.",
+    "Records of each hold kept for five years (new para 50(1A)); nodal officers and a 30-day complaint resolution timeline for grievances.",
+    "In force from 01-07-2027, or earlier if a bank adopts the procedure sooner. This finalises the draft of 11-09-2026."
+   ],
+   "impact": {
+    "UL NBFC": {
+     "level": "None directly",
+     "text": "Not addressed to NBFCs. Indirectly, a bank may freeze debits from a borrower's account it judges highly suspicious, which can stop EMI debits or NACH mandates, and loan disbursements credited to such accounts may be held. Collections teams should expect holds and the related customer complaints."
+    },
+    "HFC": {
+     "level": "None directly",
+     "text": "Not addressed to HFCs. Same indirect point as for Upper Layer NBFCs."
+    }
+   },
+   "actions": [
+    "Collections and operations: add a reason code for bank debit holds and a route for affected borrowers to show their bank's notice."
+   ],
+   "weight": 1
+  },
   {
    "id": "U-2026-11-27-PAYDIR",
    "date": "2026-11-27",

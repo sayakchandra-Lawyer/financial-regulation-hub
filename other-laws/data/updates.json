@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-03",
   "window_from": "2025-11-01",
-  "window_to": "2026-11-27",
+  "window_to": "2026-12-03",
   "entities": [
    {
     "key": "lender",
@@ -32,6 +32,35 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-12-02-KYCWS",
+   "date": "2026-12-02",
+   "kind": "Press release",
+   "title": "Finance Ministry KYC workshop: CKYCRR 2.0 and digital KYC for NRIs and FPIs named as priorities",
+   "ref": "",
+   "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2344941",
+   "effective": "",
+   "instrument": "",
+   "applies": "Banks, NBFCs and other entities of the financial sector regulators that onboard customers through KYC.",
+   "changes": [
+    "The Ministry of Finance held a one-day workshop on KYC on 02-12-2026, co-chaired by the Secretaries of the Department of Economic Affairs and the Department of Financial Services, following directions given at the 30th FSDC meeting on 23-10-2026.",
+    "The immediate priorities named are the launch of CKYCRR 2.0, interoperability between CKYCRR 2.0 and the KYC Registration Agencies, and a roadmap for digital KYC onboarding of NRIs and FPIs without physical presence in India.",
+    "Under 'One Nation, One KYC', the CKYC number is meant to let a customer open accounts with entities under any financial sector regulator without resubmitting KYC documents.",
+    "Simpler and cost-effective KYC for MSMEs and fintech entities was also discussed, without weakening AML/CFT safeguards. The release announces no new rule or direction."
+   ],
+   "impact": {
+    "lender": {
+     "level": "Low",
+     "text": "Watch for regulator directions on CKYCRR 2.0 and wider reliance on the CKYC number."
+    },
+    "digital": {
+     "level": "Low",
+     "text": "Remote onboarding of NRI borrowers may become easier."
+    }
+   },
+   "actions": [],
+   "weight": 1
+  },
   {
    "id": "U-2026-11-18-HLCBANK",
    "date": "2026-11-18",

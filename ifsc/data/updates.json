@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-11-27",
+  "as_of": "2026-12-03",
   "window_from": "2026-01-01",
-  "window_to": "2026-11-27",
+  "window_to": "2026-12-03",
   "entities": [
    {
     "key": "ibu",
@@ -32,6 +32,45 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-11-30-DIGIADV",
+   "date": "2026-11-30",
+   "kind": "Press release",
+   "title": "Consumer advisory on safe use of digital platforms for IFSC financial products and services",
+   "ref": "",
+   "url": "https://ifsca.gov.in/CommonDirect/DownloadFile?id=fc2cfb582037f82d92801abc7724de6a&fileName=Advisory_to_Consumers_on_Safe_Practices_while_using_Digital_Platforms_for_IFSC_related_financial_20261130_0209.pdf",
+   "effective": "",
+   "instrument": "",
+   "applies": "Consumers of IFSC financial services; all regulated entities are also asked to keep customer safeguards in place.",
+   "changes": [
+    "IFSCA warns consumers about account takeover, phishing, impersonation of regulated entities and AI-enabled scams, and asks them to check an entity's registration in the IFSCA directory before dealing with it.",
+    "Regulated entities are advised to stay vigilant against emerging cyber threats and keep safeguards in place to protect customers and their information under the existing framework. No new obligation is created."
+   ],
+   "impact": {
+    "ibu": {
+     "level": "Low",
+     "text": "No new rule; expect customers to verify your website, app and payment channels against official sources."
+    },
+    "fc": {
+     "level": "Low",
+     "text": "No new rule; expect customers to verify your website, app and payment channels against official sources."
+    },
+    "fme": {
+     "level": "Low",
+     "text": "No new rule; expect customers to verify your website, app and payment channels against official sources."
+    },
+    "cmi": {
+     "level": "Low",
+     "text": "Broker-dealer platforms are named as a risk point; no new rule, but customer account security will draw attention."
+    },
+    "ins": {
+     "level": "Low",
+     "text": "No new rule; expect customers to verify your website, app and payment channels against official sources."
+    }
+   },
+   "actions": [],
+   "weight": 1
+  },
   {
    "id": "U-2026-11-27-PID",
    "date": "2026-11-27",
