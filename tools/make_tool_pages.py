@@ -19,7 +19,7 @@ def page(key, title, desc, crumb, body, script, extra_head=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{title} · Financial Regulation Hub</title>
+<title>{title} · The Geeky Lawyer</title>
 <meta name="description" content="{desc}">
 <link rel="canonical" href="https://sayakchandra-lawyer.github.io/financial-regulation-hub/{key}/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -144,9 +144,9 @@ FAQ_JS = '''  $("#fform").insertAdjacentHTML("afterbegin", I.search);
 
 def main():
     out = {
-        "follow": page("follow", "Follow updates", "RSS feeds of every new and amended rule on the Financial Regulation Hub, for the whole site and for each section.", "", FOLLOW_BODY, FOLLOW_JS,
-                       '\n<link rel="alternate" type="application/rss+xml" title="All updates · Financial Regulation Hub" href="../feed.xml">'),
-        "watchlist": page("watchlist", "Watchlist", "The rules and judgments you are watching on the Financial Regulation Hub, with what changed since you last looked.", "", WATCH_BODY, WATCH_JS,
+        "follow": page("follow", "Follow updates", "RSS feeds of every new and amended rule on The Geeky Lawyer, for the whole site and for each section.", "", FOLLOW_BODY, FOLLOW_JS,
+                       '\n<link rel="alternate" type="application/rss+xml" title="All updates · The Geeky Lawyer" href="../feed.xml">'),
+        "watchlist": page("watchlist", "Watchlist", "The rules and judgments you are watching on The Geeky Lawyer, with what changed since you last looked.", "", WATCH_BODY, WATCH_JS,
                           '\n<meta name="robots" content="noindex">'),
         "faq": page("faq", "Common questions", "Short answers to common questions on financial regulation for NBFCs, HFCs and other regulated entities, each linked to its source paragraph.", "", FAQ_BODY, FAQ_JS),
     }

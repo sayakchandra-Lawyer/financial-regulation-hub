@@ -1,4 +1,4 @@
-# Financial Regulation Hub
+# The Geeky Lawyer
 
 Financial regulatory information for finance professionals: RBI, SEBI and IRDAI rules, key court rulings and other regulators, organised by regulator.
 

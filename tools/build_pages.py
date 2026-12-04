@@ -60,7 +60,7 @@ def og_tags(title, desc, url, base, kind="website"):
         OG_START,
         f'<link rel="canonical" href="{E(url)}">',
         f'<meta property="og:type" content="{kind}">',
-        '<meta property="og:site_name" content="Financial Regulation Hub">',
+        '<meta property="og:site_name" content="The Geeky Lawyer">',
         f'<meta property="og:title" content="{E(title)}">',
         f'<meta property="og:description" content="{E(desc)}">',
         f'<meta property="og:url" content="{E(url)}">',
@@ -99,7 +99,7 @@ def page(title, desc, url, base, depth, active, crumb_html, body, sub):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{E(title)} · Financial Regulation Hub</title>
+<title>{E(title)} · The Geeky Lawyer</title>
 <meta name="description" content="{E(desc)}">
 {og_tags(title, desc, url, base, "article")}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -257,16 +257,18 @@ def home_static(hub, counts, base):
             f'<nav class="flinks" aria-label="Tools and guides">{"".join(f"<a href={chr(34)}{E(h)}{chr(34)}>{E(t)}</a>" for h, t in extra)}</nav>')
     s = put_block(s, "<!-- static-foot:start -->", "<!-- static-foot:end -->", foot, r'<footer id="foot">')
     desc = re.search(r'<meta name="description" content="([^"]*)"', s)
-    org = {"@type": "Organization", "@id": base + "#org", "name": hub.get("title", "Financial Regulation Hub"), "url": base}
+    org = {"@type": "Organization", "@id": base + "#org", "name": hub.get("title", "The Geeky Lawyer"), "url": base}
     if (hub.get("contact") or {}).get("email"):
         org["email"] = hub["contact"]["email"]
+    if (hub.get("contact") or {}).get("name"):
+        org["founder"] = {"@type": "Person", "name": hub["contact"]["name"]}
     if hub.get("logo"):
         org["logo"] = base + hub["logo"]
     same = [u for u in [(hub.get("contact") or {}).get("linkedin")] if u]
     if same:
         org["sameAs"] = same
     ld = {"@context": "https://schema.org", "@graph": [
-        {"@type": "WebSite", "@id": base + "#website", "name": hub.get("title", "Financial Regulation Hub"), "url": base,
+        {"@type": "WebSite", "@id": base + "#website", "name": hub.get("title", "The Geeky Lawyer"), "url": base,
          "description": html.unescape(desc.group(1)) if desc else hub.get("tagline", ""), "inLanguage": "en-IN",
          "publisher": {"@id": base + "#org"}}, org]}
     s = put_block(s, LD_START, LD_END, '\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n", r"<!-- og:end -->")
@@ -307,7 +309,7 @@ def main():
         base += "/"
     urls = [(base, None)]
     home_desc = re.search(r'<meta name="description" content="([^"]*)"', open(os.path.join(ROOT, "index.html"), encoding="utf-8").read())
-    set_og(os.path.join(ROOT, "index.html"), hub.get("title", "Financial Regulation Hub"), html.unescape(home_desc.group(1)) if home_desc else hub.get("tagline", ""), base, base)
+    set_og(os.path.join(ROOT, "index.html"), hub.get("title", "The Geeky Lawyer"), html.unescape(home_desc.group(1)) if home_desc else hub.get("tagline", ""), base, base)
     n, counts = 0, {}
     for sec in hub["sections"]:
         d = sec.get("data") or {}
