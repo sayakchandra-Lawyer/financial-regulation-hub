@@ -7,10 +7,16 @@ Writes, from the data files the site already uses:
   sitemap.xml, robots.txt
 and refreshes the Open Graph block in every section's index.html and the home page.
 
+So that crawlers which do not run JavaScript can reach every page, it also writes plain links into the
+places the scripts later fill: the regulator tiles and footer on the home page, and a "Browse all"
+list inside each section's loading view. It adds the WebSite / Organization structured data to the
+home page. Sitemap <lastmod> is the date the page file last changed (git), not the rule's issue date,
+and pages marked noindex are left out of the sitemap.
+
 Each page carries the summary as plain HTML (so it can be indexed), a canonical URL and preview tags,
 plus a link into the interactive view. Run after any data change:  python3 -I tools/build_pages.py
 """
-import glob, html, json, os, re, shutil, sys
+import datetime, glob, html, json, os, re, shutil, subprocess, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import law_names  # noqa: E402
@@ -54,7 +60,7 @@ def og_tags(title, desc, url, base, kind="website"):
         OG_START,
         f'<link rel="canonical" href="{E(url)}">',
         f'<meta property="og:type" content="{kind}">',
-        '<meta property="og:site_name" content="Financial Regulation Hub">',
+        '<meta property="og:site_name" content="The Geeky Lawyer">',
         f'<meta property="og:title" content="{E(title)}">',
         f'<meta property="og:description" content="{E(desc)}">',
         f'<meta property="og:url" content="{E(url)}">',
@@ -93,7 +99,7 @@ def page(title, desc, url, base, depth, active, crumb_html, body, sub):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{E(title)} · Financial Regulation Hub</title>
+<title>{E(title)} · The Geeky Lawyer</title>
 <meta name="description" content="{E(desc)}">
 {og_tags(title, desc, url, base, "article")}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -200,6 +206,102 @@ def set_og(path, title, desc, url, base):
     open(path, "w", encoding="utf-8").write(s)
 
 
+STATIC_START, STATIC_END = "<!-- static:start -->", "<!-- static:end -->"
+LD_START, LD_END = "<!-- ld:start -->", "<!-- ld:end -->"
+TILE_LINE = {"rbi": "Banking and NBFC lending", "sebi": "Securities markets", "irdai": "Insurance", "fema": "Cross-border lending",
+             "dpdp": "Data protection", "ibc": "Insolvency", "ifsc": "GIFT City finance", "exchanges": "NSE and BSE",
+             "companies": "Corporate law for lenders", "nhb": "Housing finance", "laws": "Contract, security, recovery", "jud": "Key judgments"}
+FOOT_LINKS = [("about/", "About"), ("faq/", "Common questions"), ("follow/", "Follow updates"), ("watchlist/", "Watchlist"),
+              ("feedback/", "Feedback"), ("contact/", "Contact"), ("disclaimer/", "Disclaimer & privacy")]
+
+
+def put_block(s, start, end, block, anchor_re, where="after"):
+    """Replace the marked block, or insert it at the first match of anchor_re."""
+    block = f"{start}{block}{end}"
+    if start in s:
+        return re.sub(re.escape(start) + r".*?" + re.escape(end), lambda m: block, s, flags=re.S)
+    return re.sub(anchor_re, (lambda m: m.group(0) + block) if where == "after" else (lambda m: block + m.group(0)), s, count=1, flags=re.S)
+
+
+def is_old(it):
+    return bool(re.search(r"supersed|repeal|withdrawn", str(it.get("status") or ""), re.I))
+
+
+def section_links(sdir, label, links):
+    """A closed "Browse all" list inside the section's loading view; the page script replaces the view once it loads."""
+    lis = "".join(f'<li><a href="{E(h)}">{E(t)}</a></li>' for h, t in links)
+    return (f'<details class="slinks" style="margin:-40px 0 60px;font-size:14px"><summary class="tag" style="cursor:pointer">'
+            f'Browse all {len(links)} {E(label)} pages</summary><ul style="columns:2 280px;padding-left:20px">{lis}</ul></details>')
+
+
+def home_static(hub, counts, base):
+    p = os.path.join(ROOT, "index.html")
+    s = open(p, encoding="utf-8").read()
+    tiles = []
+    for sec in hub["sections"]:
+        if sec.get("status") != "live" or not sec.get("href"):
+            continue
+        sid = sec["id"]
+        name = {"jud": "Financial Law Reporter", "exchanges": "NSE / BSE", "laws": "Other laws"}.get(sid, sec.get("short"))
+        cnt = counts.get(sid, sec.get("count") or 0)
+        what = "in force" if sid in counts else sec.get("countLabel") or "rulings"
+        tiles.append(f'<a class="lt" href="{E(sec["href"])}" style="--c:var(--{sid})" title="{E(sec.get("full"))}"><b>{E(name)}</b>'
+                     f'<span>{E(TILE_LINE.get(sid) or sec.get("full"))}</span>{f"<i><span class=dt>{cnt}</span> {E(what)}</i>" if cnt else ""}</a>')
+    s = put_block(s, STATIC_START, STATIC_END, "".join(tiles), r'<div class="lib" id="regs">')
+    extra = [(t["href"], t.get("name") or t.get("title") or t["href"].strip("/").split("/")[-1].replace("-", " ").title()) for t in hub.get("tools", [])
+             if not noindex(t["href"])]
+    extra = [x for i, x in enumerate(extra) if x[0] not in [h for h, _ in FOOT_LINKS] + [h for h, _ in extra[:i]]]
+    for g in sorted(glob.glob(os.path.join(ROOT, "guides", "*", "index.html"))):
+        extra.append(("guides/" + os.path.basename(os.path.dirname(g)) + "/", page_title(g)))
+    foot = (f'<nav class="flinks" aria-label="Site">{"".join(f"<a href={chr(34)}{h}{chr(34)}>{E(t)}</a>" for h, t in FOOT_LINKS)}</nav>'
+            f'<nav class="flinks" aria-label="Tools and guides">{"".join(f"<a href={chr(34)}{E(h)}{chr(34)}>{E(t)}</a>" for h, t in extra)}</nav>')
+    s = put_block(s, "<!-- static-foot:start -->", "<!-- static-foot:end -->", foot, r'<footer id="foot">')
+    desc = re.search(r'<meta name="description" content="([^"]*)"', s)
+    org = {"@type": "Organization", "@id": base + "#org", "name": hub.get("title", "The Geeky Lawyer"), "url": base}
+    if (hub.get("contact") or {}).get("email"):
+        org["email"] = hub["contact"]["email"]
+    if (hub.get("contact") or {}).get("name"):
+        org["founder"] = {"@type": "Person", "name": hub["contact"]["name"]}
+    if hub.get("logo"):
+        org["logo"] = base + hub["logo"]
+    same = [u for u in [(hub.get("contact") or {}).get("linkedin")] if u]
+    if same:
+        org["sameAs"] = same
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": base + "#website", "name": hub.get("title", "The Geeky Lawyer"), "url": base,
+         "description": html.unescape(desc.group(1)) if desc else hub.get("tagline", ""), "inLanguage": "en-IN",
+         "publisher": {"@id": base + "#org"}}, org]}
+    s = put_block(s, LD_START, LD_END, '\n<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>\n", r"<!-- og:end -->")
+    open(p, "w", encoding="utf-8").write(s)
+
+
+def page_title(path):
+    t = re.search(r"<title>(.*?)</title>", open(path, encoding="utf-8").read(), re.S)
+    return html.unescape(t.group(1).split(" · ")[0].strip()) if t else os.path.basename(os.path.dirname(path))
+
+
+def noindex(href):
+    f = os.path.join(ROOT, href.split("?")[0].split("#")[0], "index.html")
+    return os.path.exists(f) and re.search(r'<meta name="robots" content="[^"]*noindex', open(f, encoding="utf-8").read()) is not None
+
+
+def git_dates():
+    """Last-commit date per file, plus the files this build changed (those get today's date)."""
+    try:
+        log = subprocess.run(["git", "-C", ROOT, "log", "--format=%x00%cs", "--name-only", "HEAD"], capture_output=True, text=True, check=True).stdout
+        st = subprocess.run(["git", "-C", ROOT, "status", "--porcelain", "-uall"], capture_output=True, text=True, check=True).stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None, set()
+    dates, cur = {}, None
+    for line in log.splitlines():
+        if line.startswith("\0"):
+            cur = line[1:]
+        elif line.strip() and cur:
+            dates.setdefault(line.strip(), cur)
+    changed = {l[3:].split(" -> ")[-1].strip('"') for l in st.splitlines() if len(l) > 3}
+    return dates, changed
+
+
 def main():
     hub = json.load(open(os.path.join(ROOT, "hub.json"), encoding="utf-8"))
     base = hub.get("site_url") or DEFAULT_URL
@@ -207,8 +309,8 @@ def main():
         base += "/"
     urls = [(base, None)]
     home_desc = re.search(r'<meta name="description" content="([^"]*)"', open(os.path.join(ROOT, "index.html"), encoding="utf-8").read())
-    set_og(os.path.join(ROOT, "index.html"), hub.get("title", "Financial Regulation Hub"), html.unescape(home_desc.group(1)) if home_desc else hub.get("tagline", ""), base, base)
-    n = 0
+    set_og(os.path.join(ROOT, "index.html"), hub.get("title", "The Geeky Lawyer"), html.unescape(home_desc.group(1)) if home_desc else hub.get("tagline", ""), base, base)
+    n, counts = 0, {}
     for sec in hub["sections"]:
         d = sec.get("data") or {}
         if sec.get("status") != "live" or not sec.get("href"):
@@ -218,8 +320,11 @@ def main():
         sdesc = re.search(r'<meta name="description" content="([^"]*)"', open(os.path.join(ROOT, sdir, "index.html"), encoding="utf-8").read())
         set_og(os.path.join(ROOT, sdir, "index.html"), stitle, html.unescape(sdesc.group(1)) if sdesc else stitle, base + sdir + "/", base)
         urls.append((base + sdir + "/", None))
+        links = []
         if "register" in d:
             reg = json.load(open(os.path.join(ROOT, d["register"]), encoding="utf-8"))
+            counts[sec["id"]] = sum(1 for it in reg.get("instruments", []) if not is_old(it))
+            links += [(f'i/{it["id"]}/', clean_name(it.get("short_name") or it.get("title"))) for it in reg.get("instruments", [])]
             out = os.path.join(ROOT, sdir, "i")
             shutil.rmtree(out, ignore_errors=True)
             for it in reg.get("instruments", []):
@@ -232,6 +337,7 @@ def main():
                 urls.append((url, it.get("updated_as_on") or it.get("issue_date"))); n += 1
         if "judgments" in d:
             data = json.load(open(os.path.join(ROOT, d["judgments"]), encoding="utf-8"))
+            links += [(f'j/{j["id"]}/', j.get("title")) for j in data.get("judgments", [])]
             out = os.path.join(ROOT, sdir, "j")
             shutil.rmtree(out, ignore_errors=True)
             for j in data.get("judgments", []):
@@ -240,13 +346,24 @@ def main():
                 write(os.path.join(out, j["id"], "index.html"), page(j.get("title"), desc, url, base, 3, sec["id"],
                       '<a href="../../../">Home</a> / <a href="../../">Financial Law Reporter</a>', judgment_body(j), "Financial Law Reporter"))
                 urls.append((url, j.get("date"))); n += 1
+        if links:
+            ip = os.path.join(ROOT, sdir, "index.html")
+            si = open(ip, encoding="utf-8").read()
+            label = "judgment" if sec["id"] == "jud" else (sec.get("short") or stitle)
+            si = put_block(si, STATIC_START, STATIC_END, section_links(sdir, label, links), r'<div id="view"><p class="tag"[^>]*>.*?</p>')
+            open(ip, "w", encoding="utf-8").write(si)
     for t in hub.get("tools", []):
-        urls.append((base + t["href"], None))
+        if not noindex(t["href"]):
+            urls.append((base + t["href"], None))
     for g in sorted(glob.glob(os.path.join(ROOT, "guides", "*", "index.html"))):
         urls.append((base + "guides/" + os.path.basename(os.path.dirname(g)) + "/", None))
+    home_static(hub, counts, base)
+    dates, changed = git_dates()
+    today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).date().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u, lm in urls:
-        lm = lm if re.match(r"\d{4}-\d{2}-\d{2}$", str(lm or "")) else None
+    for u, _ in urls:
+        f = u[len(base):].split("?")[0] + "index.html"
+        lm = None if dates is None else today if f in changed or f not in dates else dates[f]
         sm.append(f"  <url><loc>{E(u)}</loc>{f'<lastmod>{lm}</lastmod>' if lm else ''}</url>")
     sm.append("</urlset>")
     write(os.path.join(ROOT, "sitemap.xml"), "\n".join(sm) + "\n")

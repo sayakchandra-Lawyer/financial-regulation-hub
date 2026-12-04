@@ -26,7 +26,7 @@ def page(key, title, desc, body, script=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{title} · Financial Regulation Hub</title>
+<title>{title} · The Geeky Lawyer</title>
 <meta name="description" content="{desc}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
@@ -59,7 +59,7 @@ def page(key, title, desc, body, script=""):
 
 ABOUT = '''      <div class="eyebrow">About</div>
       <h1>Financial regulation, in one place</h1>
-      <p class="lede">Financial Regulation Hub brings together the rules that finance professionals work with every day: what each rule requires, who it applies to, when things are due and what happens on a breach, with a link to the official text for every point.</p>
+      <p class="lede">The Geeky Lawyer brings together the rules that finance professionals work with every day: what each rule requires, who it applies to, when things are due and what happens on a breach, with a link to the official text for every point.</p>
       <h2>What it covers</h2>
       <p>Each regulator or law has its own section. Inside a section you can browse by subject, see a calendar of deadlines, read definitions and penalties, and open the full text of each instrument.</p>
       <div class="secgrid" id="secs"></div>
@@ -75,6 +75,8 @@ ABOUT = '''      <div class="eyebrow">About</div>
         <li><b>What changed this month</b> on the home page lists new and amended rules, each linked to the regulator's own notice.</li>
         <li><b>Ask Counsel’s Clerk</b> (bottom right on the home and section pages) answers questions from the texts on this site and cites the provision. Treat its answers as a pointer, not an opinion.</li>
       </ul>
+      <h2>Who is behind it</h2>
+      <p>The Geeky Lawyer is written and maintained by Sayak Chandra, a lawyer who works on Indian financial regulation and likes building tools that make it easier to follow.</p>
       <h2>Independent and unofficial</h2>
       <p>This site is not run by, linked to or endorsed by any regulator, court or government body. It summarises public documents for general information. It is not legal advice, and it may be incomplete or out of date. Always check the official text, and take professional advice for a specific situation. See the <a class="lnk" href="../disclaimer/">disclaimer</a>.</p>
       <h2>Help us improve it</h2>
@@ -140,7 +142,7 @@ CONTACT_JS = f'''  const W = [`<div class="card"><h3>Feedback and corrections</h
 
 DISCLAIMER = '''      <div class="eyebrow">Disclaimer &amp; privacy</div>
       <h1>Please read before relying on this site</h1>
-      <p class="lede">Financial Regulation Hub is an independent, unofficial resource for general information. Using it means you accept the terms below.</p>
+      <p class="lede">The Geeky Lawyer is an independent, unofficial resource for general information. Using it means you accept the terms below.</p>
       <h2>Not legal advice</h2>
       <p>Nothing on this site is legal, financial, tax or other professional advice, and using it does not create a lawyer-client or any other professional relationship. Summaries, timelines, penalties and answers from Counsel’s Clerk are simplified and can be wrong or incomplete. Take advice from a qualified professional before acting on anything here.</p>
       <h2>Always check the official text</h2>
@@ -164,10 +166,10 @@ DISCLAIMER = '''      <div class="eyebrow">Disclaimer &amp; privacy</div>
       <p>For questions about this notice, please use the <a class="lnk" href="../contact/">contact page</a>.</p>'''
 
 CONTENT = {
-    "about": ("About", "What Financial Regulation Hub covers, who it is for and how to use it.", ABOUT, ABOUT_JS),
-    "feedback": ("Feedback", "Report an error, a missing rule or update, or suggest an improvement to Financial Regulation Hub.", FEEDBACK, FEEDBACK_JS),
-    "contact": ("Contact", "How to get in touch with Financial Regulation Hub.", CONTACT, CONTACT_JS),
-    "disclaimer": ("Disclaimer & privacy", "Disclaimer and privacy notice for Financial Regulation Hub: not legal advice, check official texts, no tracking.", DISCLAIMER, ""),
+    "about": ("About", "What The Geeky Lawyer covers, who it is for and how to use it.", ABOUT, ABOUT_JS),
+    "feedback": ("Feedback", "Report an error, a missing rule or update, or suggest an improvement to The Geeky Lawyer.", FEEDBACK, FEEDBACK_JS),
+    "contact": ("Contact", "How to get in touch with The Geeky Lawyer.", CONTACT, CONTACT_JS),
+    "disclaimer": ("Disclaimer & privacy", "Disclaimer and privacy notice for The Geeky Lawyer: not legal advice, check official texts, no tracking.", DISCLAIMER, ""),
 }
 for key, (title, desc, body, js) in CONTENT.items():
     d = ROOT / key; d.mkdir(exist_ok=True)

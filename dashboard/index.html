@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>My dashboard · Financial Regulation Hub</title>
-<meta name="description" content="Your entity dashboard on the Financial Regulation Hub: headline changes, recent updates and judgments, dates coming into force, and the rules that apply to each entity you save, by regulator.">
+<title>My dashboard · The Geeky Lawyer</title>
+<meta name="description" content="Your entity dashboard on The Geeky Lawyer: headline changes, recent updates and judgments, dates coming into force, and the rules that apply to each entity you save, by regulator.">
 <link rel="canonical" href="https://sayakchandra-lawyer.github.io/financial-regulation-hub/dashboard/">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="../assets/hub.css?v=20261130h">
+<link rel="stylesheet" href="../assets/hub.css?v=20261204a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
 <meta name="robots" content="noindex">
 <style>
@@ -221,8 +221,8 @@ a.kpi:hover{border-color:var(--accent)}
   <div class="dtools" id="dtools"></div>
 </main>
 <footer id="foot"></footer>
-<script src="../assets/entity-engine.js?v=20261130h"></script>
-<script src="../assets/hub.js?v=20261130h"></script>
+<script src="../assets/entity-engine.js?v=20261204a"></script>
+<script src="../assets/hub.js?v=20261204a"></script>
 <script>
 (async function(){
   const hub = await getJSON("../hub.json");
@@ -414,7 +414,7 @@ a.kpi:hover{border-color:var(--accent)}
     if (e.target.closest("#ics")) {
       const esc2 = t => String(t).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, " "), stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
       const nx = d => new Date(Date.parse(d) + 864e5).toISOString().slice(0, 10).replace(/-/g, "");
-      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Financial Regulation Hub//Regulatory clock//EN", "CALSCALE:GREGORIAN",
+      const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The Geeky Lawyer//Regulatory clock//EN", "CALSCALE:GREGORIAN",
         ...icsRows.flatMap(r => ["BEGIN:VEVENT", "UID:" + r.id.replace(/[^\w-]/g, "-") + "@financial-regulation-hub", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + r.d.replace(/-/g, ""), "DTEND;VALUE=DATE:" + nx(r.d), "SUMMARY:" + esc2("In force: " + r.t), "DESCRIPTION:" + esc2(r.k + ". " + r.url), "URL:" + r.url, "END:VEVENT"]), "END:VCALENDAR"].join("\r\n");
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = "regulatory-clock.ics"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); return;
     }
@@ -422,7 +422,7 @@ a.kpi:hover{border-color:var(--accent)}
     const pd = e.target.closest("#pdel");
     if (pd) { if (pd.dataset.sure !== "1") { pd.dataset.sure = "1"; pd.textContent = "Press again to remove it"; return; } Profiles.drop(cur); cur = ""; store.set("dash.profile", ""); draw(); return; }
     if (e.target.closest("#dexp")) {
-      const blob = new Blob([JSON.stringify({ site: "Financial Regulation Hub", saved: new Date().toISOString().slice(0, 10), profiles: Profiles.all(), watch: Watch.all(), collections: Coll.all() }, null, 1)], { type: "application/json" });
+      const blob = new Blob([JSON.stringify({ site: "The Geeky Lawyer", saved: new Date().toISOString().slice(0, 10), profiles: Profiles.all(), watch: Watch.all(), collections: Coll.all() }, null, 1)], { type: "application/json" });
       const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "regulation-hub-my-data.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
     }
     const dd = e.target.closest("#ddel");

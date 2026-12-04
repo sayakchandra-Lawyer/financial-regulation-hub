@@ -27,7 +27,7 @@ def head(title, desc, root, canon):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{e(title)} · Financial Regulation Hub</title>
+<title>{e(title)} · The Geeky Lawyer</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{SITE}{canon}">
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:image" content="{SITE}assets/og.png">

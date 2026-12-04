@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>My Regulatory Universe · Financial Regulation Hub</title>
+<title>My Regulatory Universe · The Geeky Lawyer</title>
 <meta name="description" content="Build your entity from its type, size, listings, licences, roles and activities, and see every RBI, SEBI, IRDAI, FEMA, DPDP, IBC, IFSC and stock exchange instrument that applies to it, and why, as a mind map or a list.">
 <!-- og:start -->
 <link rel="canonical" href="https://sayakchandra-lawyer.github.io/financial-regulation-hub/entity/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Financial Regulation Hub">
+<meta property="og:site_name" content="The Geeky Lawyer">
 <meta property="og:title" content="My Regulatory Universe">
 <meta property="og:description" content="Build your entity from its type, size, listings, licences, roles and activities, and see every instrument that applies to it, across regulators, and why.">
 <meta property="og:url" content="https://sayakchandra-lawyer.github.io/financial-regulation-hub/entity/">
@@ -20,7 +20,7 @@
 <!-- og:end -->
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="../assets/hub.css?v=20261130h">
+<link rel="stylesheet" href="../assets/hub.css?v=20261204a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
 <style>
 .hero{padding:36px 0 6px}.hero h1{font-size:clamp(30px,4.4vw,42px);margin-top:8px}.hero p{color:var(--ink-2);margin:10px 0 0;max-width:720px}
@@ -144,8 +144,8 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   </div>
 </main>
 <footer id="foot"></footer>
-<script src="../assets/entity-engine.js?v=20261130h"></script>
-<script src="../assets/hub.js?v=20261130h"></script>
+<script src="../assets/entity-engine.js?v=20261204a"></script>
+<script src="../assets/hub.js?v=20261204a"></script>
 <script>
 (async function(){
   const hub = await getJSON("../hub.json");
@@ -346,7 +346,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   function checklistCsv(){
     const rows = checklistRows(), q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const head = ["Regulator or subject", "Area", "Instrument or ruling", "How it applies", "Applies because", "Scope or condition", "Time limits named in the text", "Link", "Owner", "Status", "Notes"];
-    const lines = [[`Checklist for: ${entName()}`], [`From the Financial Regulation Hub on ${fmtDate(today())}. A summary guide, not legal advice: check each item against the official text.`], [], head,
+    const lines = [[`Checklist for: ${entName()}`], [`From The Geeky Lawyer on ${fmtDate(today())}. A summary guide, not legal advice: check each item against the official text.`], [], head,
       ...rows.map(r => [r.reg, r.subj, r.name, r.how, r.why, r.scope, r.tl, r.href, "", "", ""])];
     const blob = new Blob(["\ufeff" + lines.map(l => l.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = `regulation-checklist-${today()}.csv`; document.body.appendChild(a); a.click(); a.remove();
@@ -356,7 +356,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     const rows = checklistRows(), by = new Map(); rows.forEach(r => { if (!by.has(r.reg)) by.set(r.reg, []); by.get(r.reg).push(r); });
     const w = window.open("", "_blank"); if (!w) { hubToast("Allow pop-ups to print the checklist"); return; }
     w.document.write(`<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Checklist · ${esc(entName())}</title><style>body{font:13px/1.5 Inter,system-ui,sans-serif;color:#141413;margin:28px}h1{font:500 24px Georgia,serif;margin:0 0 4px}h2{font:500 17px Georgia,serif;margin:22px 0 6px}p{margin:0 0 6px;color:#5E5D59}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}th:nth-child(1){width:22px}th:nth-child(2){width:40%}th:nth-child(3){width:26%}th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid #E8E6DC}th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#6B6A64}td.b{width:22px}td.b span{display:inline-block;width:12px;height:12px;border:1.5px solid #87867F;border-radius:3px}a{color:#A4502F;text-decoration:none}.s{font-size:12px;color:#5E5D59}@media print{body{margin:12mm}a{color:#141413}}</style></head><body>
-      <h1>Checklist: ${esc(entName())}</h1><p>From the Financial Regulation Hub on ${fmtDate(today())} · ${rows.length} items. A summary guide, not legal advice: check each item against the official text.</p>
+      <h1>Checklist: ${esc(entName())}</h1><p>From The Geeky Lawyer on ${fmtDate(today())} · ${rows.length} items. A summary guide, not legal advice: check each item against the official text.</p>
       ${[...by].map(([reg, rs]) => `<h2>${esc(reg)}</h2><table><thead><tr><th></th><th>Instrument or ruling</th><th>How it applies</th><th>Time limits</th></tr></thead><tbody>${rs.map(r => `<tr><td class="b"><span></span></td><td><a href="${esc(r.href)}">${esc(r.name)}</a><div class="s">${esc(r.subj)}${r.scope ? " · " + esc(r.scope) : ""}</div></td><td>${esc(r.how)}${r.why ? `<div class="s">${esc(r.why)}</div>` : ""}</td><td class="s">${esc(r.tl.split(" | ").slice(0, 4).join("; "))}</td></tr>`).join("")}</tbody></table>`).join("")}
       <script>onload=()=>print()<\/script></body></html>`);
     w.document.close();

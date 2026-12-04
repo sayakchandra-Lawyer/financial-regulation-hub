@@ -1,4 +1,4 @@
-/* Financial Regulation Hub: shared engine (header, theme, data loading, search, Counsel’s Clerk) */
+/* The Geeky Lawyer: shared engine (header, theme, data loading, search, Counsel’s Clerk) */
 "use strict";
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1074,7 +1074,7 @@ async function hubDocMount(o) {
   hubToolbar($("#hubtools"), {
     key, url: pageUrl(`#d/${id}`), cite: citeFor(""), changeDate,
     watchInfo: { t: it.label, s: sec.short, h: secPath(sec.id) + "/#d/" + id },
-    printLine: `Financial Regulation Hub · ${pageUrl(`#d/${id}`)} · printed ${todayLong()}. Not legal advice; the official text governs.`,
+    printLine: `The Geeky Lawyer · ${pageUrl(`#d/${id}`)} · printed ${todayLong()}. Not legal advice; the official text governs.`,
     collItem: { key, sec: sec.id, id, slug: "", lab: "", title: it.label, text: "", h: "", url: pageUrl(`#d/${id}`), official, cite: citeFor("") },
   });
   if (Watch.has(key)) Watch.seen(key, changeDate);
@@ -1177,7 +1177,7 @@ async function hubJudMount(o) {
   const cite = `${j.title}, ${j.court}, decided ${fmtDate(j.date)}${j.neutral_citation ? `, ${j.neutral_citation}` : ""}${j.report_citation && j.report_citation !== j.neutral_citation ? `, ${j.report_citation}` : ""}.${j.url ? " " + j.url : ""}`;
   hubToolbar($("#hubtools"), { key, url: pageUrl(`#j/${j.id}`), cite, changeDate: ch[key] || "",
     watchInfo: { t: j.title, s: "Judgments", h: "judgments/#j/" + j.id },
-    printLine: `Financial Regulation Hub · ${pageUrl(`#j/${j.id}`)} · printed ${todayLong()}. A summary, not the judgment; read the judgment before relying on it.` });
+    printLine: `The Geeky Lawyer · ${pageUrl(`#j/${j.id}`)} · printed ${todayLong()}. A summary, not the judgment; read the judgment before relying on it.` });
   if (Watch.has(key)) Watch.seen(key, ch[key]);
 }
 
