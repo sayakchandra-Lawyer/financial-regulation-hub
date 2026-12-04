@@ -1,6 +1,62 @@
 {
- "updated": "2026-12-03T14:48+05:30",
+ "updated": "2026-12-04T13:51+05:30",
  "items": [
+  {
+   "reg": "rbi",
+   "kind": "Notification",
+   "title": "Standing Liquidity Facility for Primary Dealers",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13776&Mode=0",
+   "date": "2026-12-04",
+   "time": "11:20"
+  },
+  {
+   "reg": "rbi",
+   "kind": "Notification",
+   "title": "Liquidity Adjustment Facility- Change in rates",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13775&Mode=0",
+   "date": "2026-12-04",
+   "time": "11:05"
+  },
+  {
+   "reg": "rbi",
+   "kind": "Press release",
+   "title": "Statement on Developmental and Regulatory Policies December 4, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64118",
+   "date": "2026-12-04",
+   "time": "10:30"
+  },
+  {
+   "reg": "rbi",
+   "kind": "Press release",
+   "title": "Monetary Policy Statement, 2026-27 Resolution of the Monetary Policy Committee December 2 to 4, 2026",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+   "date": "2026-12-04",
+   "time": "10:20"
+  },
+  {
+   "reg": "rbi",
+   "kind": "Notification",
+   "title": "Reserve Bank of India (Universal Banks – Licensing) Amendment Guidelines, 2026",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13774&Mode=0",
+   "date": "2026-12-03",
+   "time": "18:35"
+  },
+  {
+   "reg": "rbi",
+   "kind": "Notification",
+   "title": "Risk Management and Inter-Bank Dealings - Foreign Exchange Risk Reserve (FERR) – Amendment",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13773&Mode=0",
+   "date": "2026-12-03",
+   "time": "18:35"
+  },
+  {
+   "reg": "rbi",
+   "kind": "Press release",
+   "title": "RBI issues Reserve Bank of India (Universal Banks – Licensing) Amendment Guidelines, 2026 on Voluntary transition of Small Finance Banks to Universal Banks",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64112",
+   "date": "2026-12-03",
+   "time": "18:35"
+  },
   {
    "reg": "rbi",
    "kind": "Press release",
@@ -112,14 +168,6 @@
    "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13757&Mode=0",
    "date": "2026-11-26",
    "time": "11:10"
-  },
-  {
-   "reg": "rbi",
-   "kind": "Directions",
-   "title": "Reserve Bank of India (Non-Banking Financial Companies - Securitisation Transactions) Amendment Directions, 2026",
-   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13755&Mode=0",
-   "date": "2026-11-23",
-   "time": "17:00"
   }
  ]
 }
