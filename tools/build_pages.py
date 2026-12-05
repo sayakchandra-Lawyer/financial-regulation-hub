@@ -91,7 +91,7 @@ PAGE_CSS = """<style>
 </style>"""
 
 
-def page(title, desc, url, base, depth, active, crumb_html, body, sub):
+def page(title, desc, url, base, depth, active, crumb_html, body, sub, ld=""):
     up = "../" * depth
     v = asset_version()
     return f"""<!doctype html>
@@ -102,6 +102,7 @@ def page(title, desc, url, base, depth, active, crumb_html, body, sub):
 <title>{E(title)} · The Geeky Lawyer</title>
 <meta name="description" content="{E(desc)}">
 {og_tags(title, desc, url, base, "article")}
+{ld}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap">
 <link rel="stylesheet" href="{up}assets/hub.css?v={v}">
@@ -126,6 +127,41 @@ def page(title, desc, url, base, depth, active, crumb_html, body, sub):
 def ul(items):
     items = [strip_checked(x) for x in items if str(x or "").strip()]
     return "<ul>" + "".join(f"<li>{E(x)}</li>" for x in items) + "</ul>" if items else ""
+
+
+def load_seo():
+    try:
+        return json.load(open(os.path.join(ROOT, "assets", "seo.json"), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def apply_seo(path, title, desc):
+    """Set <title> and the meta description of a hand-built page from assets/seo.json."""
+    s = open(path, encoding="utf-8").read()
+    if title:
+        s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{E(title)} · The Geeky Lawyer</title>", s, count=1, flags=re.S)
+    if desc:
+        s = re.sub(r'<meta name="description" content="[^"]*"\s*/?>', lambda m: f'<meta name="description" content="{E(desc)}">', s, count=1)
+    open(path, "w", encoding="utf-8").write(s)
+
+
+def crumbs_ld(items):
+    """BreadcrumbList structured data: items = [(name, url), ...]."""
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList",
+          "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(items)]}
+    return '<script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + "</script>"
+
+
+COURT_SHORT = {"Supreme Court": "SC", "National Company Law Appellate Tribunal": "NCLAT"}
+
+
+def judgment_title(j):
+    court = str(j.get("court") or "")
+    c = COURT_SHORT.get(court) or ("NCLAT" if "NCLAT" in court else "HC" if "High Court" in court else "Ombudsman" if "Ombudsman" in court else "")
+    yr = str(j.get("date") or "")[:4]
+    tag = " ".join(x for x in [c, yr] if x)
+    return f"{j.get('title')} ({tag})" if tag else str(j.get("title") or "")
 
 
 def section_title(sec_dir):
@@ -308,6 +344,9 @@ def main():
     if not base.endswith("/"):
         base += "/"
     urls = [(base, None)]
+    seo = load_seo()
+    hs = seo.get("home") or {}
+    apply_seo(os.path.join(ROOT, "index.html"), hs.get("title"), hs.get("description"))
     home_desc = re.search(r'<meta name="description" content="([^"]*)"', open(os.path.join(ROOT, "index.html"), encoding="utf-8").read())
     set_og(os.path.join(ROOT, "index.html"), hub.get("title", "The Geeky Lawyer"), html.unescape(home_desc.group(1)) if home_desc else hub.get("tagline", ""), base, base)
     n, counts = 0, {}
@@ -316,7 +355,11 @@ def main():
         if sec.get("status") != "live" or not sec.get("href"):
             continue
         sdir = sec["href"].strip("/")
-        stitle = section_title(sdir)
+        ss = (seo.get("sections") or {}).get(sec["id"]) or {}
+        apply_seo(os.path.join(ROOT, sdir, "index.html"), ss.get("title"), ss.get("description"))
+        stitle = ss.get("label") or section_title(sdir)
+        suffix = ss.get("page_suffix") or f'{sec.get("short")} summary'
+        sname = sec.get("short") if sec["id"] != "jud" else "Financial Law Reporter"
         sdesc = re.search(r'<meta name="description" content="([^"]*)"', open(os.path.join(ROOT, sdir, "index.html"), encoding="utf-8").read())
         set_og(os.path.join(ROOT, sdir, "index.html"), stitle, html.unescape(sdesc.group(1)) if sdesc else stitle, base + sdir + "/", base)
         urls.append((base + sdir + "/", None))
@@ -332,8 +375,14 @@ def main():
                 name = clean_name(it.get("short_name") or it.get("title"))
                 desc = short(f"{sec.get('short')}: {name}. " + "; ".join(strip_checked(x) for x in (it.get("core_obligations") or [])[:2]))
                 url = f"{base}{sdir}/i/{iid}/"
-                write(os.path.join(out, iid, "index.html"), page(f"{name} ({sec.get('short')})", desc, url, base, 3, sec["id"],
-                      f'<a href="../../../">Home</a> / <a href="../../">{E(sec.get("short"))}</a>', instrument_body(sec, it, stitle), stitle))
+                if is_old(it):
+                    ptitle = f"{name} – {sec.get('short')}" if "supersed" in name.lower() else f"{name} (superseded {sec.get('short')} rule)"
+                else:
+                    sfx = suffix if it.get("type") == "Master Direction" or not ss.get("page_suffix_other") else ss["page_suffix_other"]
+                    ptitle = f"{name} – {sfx}" if ":" in name else f"{name}: {sfx}"
+                ld = crumbs_ld([("Home", base), (sname, base + sdir + "/"), (name, url)])
+                write(os.path.join(out, iid, "index.html"), page(ptitle, desc, url, base, 3, sec["id"],
+                      f'<a href="../../../">Home</a> / <a href="../../">{E(sec.get("short"))}</a>', instrument_body(sec, it, stitle), stitle, ld))
                 urls.append((url, it.get("updated_as_on") or it.get("issue_date"))); n += 1
         if "judgments" in d:
             data = json.load(open(os.path.join(ROOT, d["judgments"]), encoding="utf-8"))
@@ -343,8 +392,9 @@ def main():
             for j in data.get("judgments", []):
                 url = f"{base}{sdir}/j/{j['id']}/"
                 desc = short(f"{j.get('court')}, {fmt_date(j.get('date'))}: {j.get('topic')}. {j.get('issue') or ''}")
-                write(os.path.join(out, j["id"], "index.html"), page(j.get("title"), desc, url, base, 3, sec["id"],
-                      '<a href="../../../">Home</a> / <a href="../../">Financial Law Reporter</a>', judgment_body(j), "Financial Law Reporter"))
+                ld = crumbs_ld([("Home", base), ("Financial Law Reporter", base + sdir + "/"), (str(j.get("title") or ""), url)])
+                write(os.path.join(out, j["id"], "index.html"), page(judgment_title(j), desc, url, base, 3, sec["id"],
+                      '<a href="../../../">Home</a> / <a href="../../">Financial Law Reporter</a>', judgment_body(j), "Financial Law Reporter", ld))
                 urls.append((url, j.get("date"))); n += 1
         if links:
             ip = os.path.join(ROOT, sdir, "index.html")

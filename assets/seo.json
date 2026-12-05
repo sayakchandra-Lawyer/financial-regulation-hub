@@ -1,0 +1,74 @@
+{
+  "_note": "Search titles and descriptions for the home and section pages. 'title' goes in <title> (keep it under about 60 characters, main search words first); 'label' is the short name the site shows in breadcrumbs and link previews; 'description' is the search snippet (about 150 characters). tools/build_pages.py applies these on every build. 'page_suffix' (optional) is added after each rule's name in that section's own page titles; default is '<short name> summary'. 'page_suffix_other' (optional) replaces it for items that are not Master Directions.",
+  "home": {
+    "title": "RBI, SEBI and IRDAI Rules for NBFCs, Insurers and Brokers",
+    "description": "Plain-English summaries of RBI Master Directions, SEBI and IRDAI regulations, FEMA, IBC and DPDP rules for NBFCs, HFCs, insurers and brokers, each linked to the official text."
+  },
+  "sections": {
+    "rbi": {
+      "label": "RBI rules for NBFCs",
+      "title": "RBI Master Directions for NBFCs and HFCs: Summary and Obligations",
+      "description": "Every RBI Master Direction and Act that applies to NBFCs and HFCs, including Scale Based Regulation, KYC, co-lending and digital lending: obligations, deadlines and penalties.",
+      "page_suffix": "RBI Directions for NBFCs",
+      "page_suffix_other": "how it applies to NBFCs"
+    },
+    "sebi": {
+      "label": "Securities rules",
+      "title": "SEBI Regulations for Listed Companies, NCD Issuers, MFs and Brokers",
+      "description": "SEBI LODR, NCS, mutual fund, stock broker and AIF regulations and master circulars in plain English: who they apply to, key obligations, filing deadlines and penalties."
+    },
+    "irdai": {
+      "label": "Insurance rules",
+      "title": "IRDAI Regulations for Insurers, Corporate Agents and Agents",
+      "description": "IRDAI regulations and master circulars for life and health insurers, corporate agents and insurance agents: obligations, policyholder protection, deadlines and penalties."
+    },
+    "jud": {
+      "label": "Financial Law Reporter",
+      "title": "Key Judgments on NBFC Lending, SARFAESI, IBC and Insurance",
+      "description": "Supreme Court, High Court and NCLAT rulings on NBFC lending, SARFAESI, IBC, mutual funds and insurance claims: what each court held and what it means in practice."
+    },
+    "fema": {
+      "label": "FEMA lending rules",
+      "title": "FEMA ECB, Trade Credit and Guarantee Rules: Lender's Guide",
+      "description": "FEMA rules on external commercial borrowing (ECB), trade credit, rupee loans with non-residents, guarantees, reporting and compounding, with RBI Master Directions linked."
+    },
+    "dpdp": {
+      "label": "Data protection rules",
+      "title": "DPDP Act 2023 and DPDP Rules 2025 for Banks, NBFCs and Insurers",
+      "description": "DPDP Act and DPDP Rules 2025 for financial firms: consent, notice, breach reporting, retention, Significant Data Fiduciary duties and penalties, with RBI and SEBI data rules."
+    },
+    "ibc": {
+      "label": "Insolvency rules",
+      "title": "IBC for Lenders and NBFCs: CIRP, Resolution Plans and FSP Rules",
+      "description": "Insolvency and Bankruptcy Code 2016 as amended in 2026 for financial creditors and NBFCs: admission, moratorium, claims, CoC, resolution plans, pre-packs and liquidation."
+    },
+    "ifsc": {
+      "label": "IFSC rules",
+      "title": "IFSCA Regulations for GIFT City Banks, Finance Companies and Funds",
+      "description": "IFSCA Act and regulations for IFSC Banking Units, finance companies and fund managers in GIFT City: registration, capital, permitted activities, AML and compliance."
+    },
+    "exchanges": {
+      "label": "Stock exchange rules",
+      "title": "NSE and BSE Rules for NCD Listing, EBP and Debt Disclosures",
+      "description": "NSE and BSE rules for listed NBFCs and debt issuers: listing NCDs and commercial paper, electronic book bidding, Recovery Expense Fund, default disclosures and SOP fines.",
+      "page_suffix": "NSE and BSE rules"
+    },
+    "companies": {
+      "label": "Companies Act lending rules",
+      "title": "Companies Act Sections 180, 185 and 186 and Charge Rules for Lenders",
+      "description": "Companies Act 2013 rules on borrowing limits (s.180), loans to directors (s.185), inter-corporate loans (s.186), related parties and charge registration (CHG-1 to CHG-9)."
+    },
+    "nhb": {
+      "label": "National Housing Bank",
+      "title": "NHB Circulars and Returns for Housing Finance Companies",
+      "description": "National Housing Bank Act and NHB circulars for HFCs since RBI took over regulation: supervision, returns, fraud reporting, GRIDS complaints and refinance schemes.",
+      "page_suffix": "NHB rules for HFCs"
+    },
+    "laws": {
+      "label": "Other relevant laws",
+      "title": "SARFAESI, Contract, Stamp and Recovery Laws for Lenders in India",
+      "description": "The laws that decide if a loan and its security hold up: SARFAESI and CERSAI, DRT Act, Contract Act guarantees, mortgages, stamp duty, NI Act s.138 and state money-lending laws.",
+      "page_suffix": "Indian law for lenders"
+    }
+  }
+}
