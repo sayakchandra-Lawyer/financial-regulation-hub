@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-14",
   "window_from": "2025-12-01",
-  "window_to": "2026-12-03",
+  "window_to": "2026-12-14",
   "entities": [
    {
     "key": "creditor",
@@ -32,6 +32,33 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-12-04-IPPANEL",
+   "date": "2026-12-04",
+   "kind": "Guidelines",
+   "title": "Panel of Insolvency Professionals Guidelines, 2026",
+   "ref": "",
+   "url": "https://ibbi.gov.in/uploads/legalframwork/770332352332424054a8075740dd9f35.pdf",
+   "effective": "2026-12-04",
+   "instrument": "",
+   "applies": "Insolvency professionals and NCLT/DRT benches appointing IRPs, RPs, liquidators and bankruptcy trustees.",
+   "changes": [
+    "Replaces earlier panel guidelines, in force immediately. IBBI shares a panel for January-June and July-December.",
+    "Only IPs with a valid Authorisation for Assignment and below the assignment limit qualify; IPs are ranked by fewest ongoing assignments."
+   ],
+   "impact": {
+    "creditor": {
+     "level": "Low",
+     "text": "Affects who is appointed where the creditor does not propose an IP."
+    },
+    "ip": {
+     "level": "Medium",
+     "text": "Consent window 4-24 December for the January-June 2027 panel."
+    }
+   },
+   "actions": [],
+   "weight": 1
+  },
   {
    "id": "U-2026-11-26-CHAIR",
    "date": "2026-11-26",

@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-14",
   "window_from": "2025-12-01",
-  "window_to": "2026-12-03",
+  "window_to": "2026-12-14",
   "entities": [
    {
     "key": "hfc",
@@ -27,6 +27,62 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-12-09-PLR",
+   "date": "2026-12-09",
+   "kind": "Policy",
+   "title": "NHB Prime Lending Rate raised to 8.10% from 09-12-2026",
+   "ref": "",
+   "url": "https://www.nhb.org.in/wp-content/uploads/2026/12/PLR-w.e.f-09-12-2026.pdf",
+   "effective": "2026-12-09",
+   "instrument": "",
+   "applies": "Primary lending institutions borrowing from NHB at rates linked to its Prime Lending Rate.",
+   "changes": [
+    "NHB Prime Lending Rate is 8.10% with effect from 09-12-2026, up from 7.95% set from 01-12-2026."
+   ],
+   "impact": {
+    "hfc": {
+     "level": "Low",
+     "text": "Check the reset on refinance linked to the NHB PLR."
+    },
+    "pli": {
+     "level": "Low",
+     "text": "Same."
+    }
+   },
+   "actions": [],
+   "weight": 1
+  },
+  {
+   "id": "U-2026-12-02-GSTATT",
+   "date": "2026-12-02",
+   "kind": "Advisory",
+   "title": "Advisory: GST provisional attachment of bank accounts lapses after one year",
+   "ref": "CO.DoR.BCG(MCS).No.S6925/01-01-008/2026-27",
+   "url": "https://www.nhb.org.in/wp-content/uploads/2026/12/Advisory-Letter-Dated-December-02-2026-English-Version.pdf",
+   "effective": "2026-12-02",
+   "instrument": "",
+   "applies": "All banks and deposit-taking NBFCs including HFCs (RBI letter of 01-12-2026 forwarded by NHB).",
+   "changes": [
+    "Draws attention to a Delhi High Court order of 07-08-2026: a provisional attachment of a bank account under section 83 of the CGST Act ends one year after it is issued, and the attaching order must say so.",
+    "Entities holding customer accounts or deposits under attachment should act on that statutory limit."
+   ],
+   "impact": {
+    "hfc": {
+     "level": "Medium",
+     "text": "Deposit-taking HFCs should check attachments on deposit accounts and release them when the one-year period ends."
+    },
+    "customer": {
+     "level": "Low",
+     "text": "Depositors whose accounts are attached benefit from the one-year limit."
+    }
+   },
+   "actions": [
+    "List provisional attachments under section 83 of the CGST Act and their issue dates.",
+    "Release attachments that have run beyond one year, as the order directs."
+   ],
+   "weight": 2
+  },
   {
    "id": "U-2026-12-01-PLR",
    "date": "2026-12-01",

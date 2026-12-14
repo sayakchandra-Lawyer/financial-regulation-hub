@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-14",
   "window_from": "2026-01-01",
-  "window_to": "2026-12-03",
+  "window_to": "2026-12-14",
   "entities": [
    {
     "key": "borrower",
@@ -32,6 +32,71 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-12-08-DI5",
+   "date": "2026-12-08",
+   "kind": "Amendment Regulations",
+   "title": "Debt Instruments (Fifth Amendment) Regulations, 2026: NRIs and OCIs may buy any FPI-eligible debt without limit",
+   "ref": "Notification No. FEMA.396(5)/2026-RB",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13780&Mode=0",
+   "effective": "2026-12-04",
+   "instrument": "",
+   "applies": "Non-resident individuals (NRIs, OCIs), issuers of debt instruments and AD banks.",
+   "changes": [
+    "NRIs and OCIs may buy, on repatriation basis and without limit, any instrument an FPI may buy.",
+    "Sets how they pay (inward remittance or repatriable account) and where sale or maturity proceeds are credited.",
+    "Published in the Gazette on 04-12-2026 and in force from that date; listed by RBI on 08-12-2026."
+   ],
+   "impact": {
+    "nbfc": {
+     "level": "Low",
+     "text": "Wider investor base for NCDs and bonds; no change to ECB rules."
+    },
+    "borrower": {
+     "level": "Low",
+     "text": "Same for other debt issuers."
+    }
+   },
+   "actions": [
+    "Note the wider investor base when structuring NCD issues."
+   ],
+   "weight": 1
+  },
+  {
+   "id": "U-2026-12-04-NRDEBT",
+   "date": "2026-12-04",
+   "kind": "Directions",
+   "title": "Non-resident Investment in Debt Instruments Directions, 2026: one route for FPIs in corporate debt, no limits",
+   "ref": "RBI/FMRD/2026-27/481; FMRD.FMD.07/14.01.006/2026-27",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13779&Mode=0",
+   "effective": "2026-12-04",
+   "instrument": "",
+   "applies": "FPIs, NRIs, OCIs and other non-resident individuals, custodians, AD banks and debt issuers.",
+   "changes": [
+    "FPIs invest in corporate debt securities (not money market instruments) through a Single Access Route with no investment limit.",
+    "No new investment under the Voluntary Retention Route; existing holdings run off under the old rules.",
+    "NRIs, OCIs and other non-resident individuals may invest without FPI registration or limits. 88 earlier circulars repealed."
+   ],
+   "impact": {
+    "nbfc": {
+     "level": "Medium",
+     "text": "NCDs of NBFCs and HFCs become easier for FPIs and non-resident individuals to buy; check investor eligibility wording in offer documents."
+    },
+    "borrower": {
+     "level": "Medium",
+     "text": "Same for listed corporate debt issuers."
+    },
+    "adbank": {
+     "level": "High",
+     "text": "Custodians and AD banks carry the operational and reporting duties."
+    }
+   },
+   "actions": [
+    "Update investor eligibility language in NCD offer documents.",
+    "Check the process with arrangers and debenture trustees."
+   ],
+   "weight": 2
+  },
   {
    "id": "U-2026-11-30-PRAGYA",
    "date": "2026-11-30",

@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-14",
   "window_from": "2025-01-01",
-  "window_to": "2026-12-03",
+  "window_to": "2026-12-14",
   "entities": [
    {
     "key": "life",
@@ -27,6 +27,91 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-12-11-PENCLI",
+   "date": "2026-12-11",
+   "kind": "Order",
+   "title": "₹2 crore penalty on a general insurer: loan-linked cover sold through a bank corporate agent overpriced and bundled into loans",
+   "ref": "IRDAI/E&C/ORD/MISC/168/12/2026",
+   "url": "https://irdai.gov.in/document-detail?documentId=10125984",
+   "effective": "2026-12-11",
+   "instrument": "",
+   "applies": "Insurers selling group or loan-linked cover through lenders acting as corporate agents.",
+   "changes": [
+    "Premiums were charged 70% above filed rates for gold and personal loan customers and 20% above for loans against securities; the premium was added to the loan so customers were not told at sale.",
+    "IRDAI imposed ₹1 crore and ordered a review of all such policies sold since 2017-18 and refund of the excess loading within six months.",
+    "Payments of about ₹44.76 crore to the bank as joint promotional charges were treated as disguised commission, with a further ₹1 crore penalty."
+   ],
+   "impact": {
+    "ca": {
+     "level": "High",
+     "text": "Lenders that sell credit-linked insurance as corporate agents should check that premium charged matches the filed rate and is disclosed separately, not silently added to the loan."
+    },
+    "health": {
+     "level": "Medium",
+     "text": "Insurers using lender channels should check pricing and payouts to the channel."
+    }
+   },
+   "actions": [
+    "Reconcile premiums collected through loan journeys with filed rates.",
+    "Show insurance premium separately in loan documents and the KFS, with the customer's consent.",
+    "Review promotional or marketing payments to lender partners."
+   ],
+   "weight": 3
+  },
+  {
+   "id": "U-2026-12-08-DISTCOM",
+   "date": "2026-12-08",
+   "kind": "Order",
+   "title": "Committee set up to reform curriculum, training and exams for insurance distribution staff",
+   "ref": "IRDAI/INT/ORD/MISC/166/12/2026",
+   "url": "https://irdai.gov.in/document-detail?documentId=10118324",
+   "effective": "2026-12-08",
+   "instrument": "",
+   "applies": "Insurers and all distribution channels, including corporate agents and their specified persons.",
+   "changes": [
+    "Follows the September 2026 consultation on simplifying insurance distribution. The committee will review the training and examination framework for distribution personnel.",
+    "No rule has changed yet."
+   ],
+   "impact": {
+    "ca": {
+     "level": "Low",
+     "text": "Watch for changes to training and certification of specified persons."
+    },
+    "agent": {
+     "level": "Low",
+     "text": "Same."
+    }
+   },
+   "actions": [],
+   "weight": 1
+  },
+  {
+   "id": "U-2026-12-04-PENCA",
+   "date": "2026-12-04",
+   "kind": "Order",
+   "title": "₹3 crore penalty on a general insurer for disguised rewards to its corporate agent and unreported outsourcing; broker warned",
+   "ref": "IRDAI/E&C/ORD/MISC/165/12/2026",
+   "url": "https://irdai.gov.in/document-detail?documentId=10096265",
+   "effective": "2026-12-04",
+   "instrument": "",
+   "applies": "Insurers, corporate agents and insurance brokers.",
+   "changes": [
+    "Over ₹54 crore paid to a corporate agent as advertisement and awareness expenses was treated as impermissible reward.",
+    "Group-entity services were not treated as outsourcing, and a digital marketing vendor sent unapproved adverts and SMS.",
+    "In a separate order a broker was warned over implausible point-of-sales activity, grievance misclassification and related-party payments. Both must place the orders before their Boards within 90 days."
+   ],
+   "impact": {
+    "ca": {
+     "level": "Medium",
+     "text": "Corporate agents, including NBFCs, should check that payments received from insurers fit the commission rules."
+    }
+   },
+   "actions": [
+    "Review all payments received from insurers beyond commission."
+   ],
+   "weight": 2
+  },
   {
    "id": "U-2026-11-25-PEPF",
    "date": "2026-11-25",
