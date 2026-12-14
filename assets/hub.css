@@ -384,3 +384,56 @@ html.navfold #menubtn{display:flex}
 :root[data-palette=navy][data-theme=dark]{--bg:#0D1724;--surface:#152236;--surface-2:#1C2B42;--ink:#E9ECF1;--ink-2:#C3CAD5;--muted:#9AA5B4;--line:#2A3A53;--accent:#C9A06A;--accent-ink:#0D1724;--accent-text:#DDB985;--on-c:#0D1724;--accent-soft:#3A3122;--ok:#8FC3AA;--brand:#09121E;--brand-ink:#F4F1E8;--brand-mute:#A3AEBE;--brand-line:rgba(244,241,232,.16);--shadow:0 10px 28px -16px rgba(0,0,0,.6)}
 :root[data-palette=navy] .card:hover{box-shadow:0 2px 10px rgba(19,38,61,.08)}
 .top #palbtn svg{display:block}
+
+/* ---------- site review, December 2026 ---------- */
+/* contrast: filled buttons and pills use a deeper shade in the light theme, so their labels pass 4.5:1 (5.7:1 measured); the dark theme and the navy scheme already pass */
+:root{--accent-btn:#A34C30}
+:root[data-theme=dark],:root[data-palette=navy]{--accent-btn:var(--accent)}
+.btn.p,.jmsg.me,.p-chg,#jsend,#watchbtn .wdot,.nl .h3,html .ubox .go,html .gd .tick.t0 .day,html .tchip[aria-pressed="true"],html .wsteps li.on::before{background:var(--accent-btn)}
+html .gd .tick.t0 .day,html .tchip[aria-pressed="true"]{border-color:var(--accent-btn)}
+html .tchip[aria-pressed="true"],html .wsteps li.on::before{color:var(--accent-ink)}
+/* small labels printed in a section's own colour: a deeper shade of the same colour in the light theme (each passes 4.5:1 on the page and on white) */
+:root:not([data-theme=dark]) .drow .reg,:root:not([data-theme=dark]) .rp,:root:not([data-theme=dark]) .gd .num{color:color-mix(in srgb,var(--c) 72%,#000)}
+/* keyboard: a "Skip to content" link, shown only when it has focus */
+.skip{position:absolute;left:12px;top:-64px;z-index:200;padding:10px 16px;border-radius:8px;background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;border:2px solid var(--accent);box-shadow:var(--shadow)}
+.skip:focus{top:10px}
+main:focus,main h1:focus{outline:none}
+/* assistant button: out of the way while the phone menu is open, picture only below desktop width, and a size smaller on inner pages (the hover label stays) */
+html.menuopen #jfab{display:none}
+#jfab:not(.wide){right:16px;bottom:16px}
+#jfab:not(.wide) .jsvg{width:48px;height:48px}
+@media (max-width:860px){#jfab.wide .jtag{max-width:0;margin:0}}
+@media (max-width:700px){#jfab:not(.wide){right:12px;bottom:12px}}
+/* answers from the assistant: copy and report links */
+.jmsg .jact{margin-top:8px}
+/* share links under the page tools */
+.dshare{display:flex;gap:6px 18px;flex-wrap:wrap;align-items:center;margin-top:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-size:13.5px}
+@media print{.dshare{display:none!important}}
+/* instrument tabs: every tab on screen on wide screens (they wrap to a second row); on narrow screens the strip scrolls and fades only at the edge where more tabs wait */
+.itabs{-webkit-mask-image:none;mask-image:none}
+.itabs.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 40px),transparent)}
+.itabs.fl{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px);mask-image:linear-gradient(90deg,transparent,#000 40px)}
+.itabs.fl.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 calc(100% - 40px),transparent)}
+@media (min-width:861px){.itabs{flex-wrap:wrap;overflow:visible}}
+.dossier h2[id]{scroll-margin-top:calc(var(--toph,66px) + var(--itabsh,46px) + 10px)}
+/* header search in the dark theme; the "/" hint only where there is a keyboard */
+:root[data-theme=dark] .hsrch{background:var(--surface-2);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+:root[data-theme=dark] .hsrch input{color:var(--ink)}
+:root[data-theme=dark] .hsrch input::placeholder{color:var(--muted)}
+:root[data-theme=dark] .hsrch kbd{color:var(--muted);border-color:var(--line)}
+@media (hover:none){.hsrch kbd{display:none}}
+/* short pages keep the footer near the bottom of the window */
+main{min-height:calc(100vh - 360px)}
+/* phone menu: a search box first, then one folding group per destination */
+.navl .dsrch{display:flex;align-items:center;gap:8px;height:44px;padding:0 12px;margin:2px 0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--muted);flex:none}
+.navl .dsrch:focus-within{border-color:var(--accent)}
+.navl .dsrch input{flex:1;min-width:0;border:0;background:none;font:16px var(--f-b);color:var(--ink);outline:none;padding:0}
+.navl .dsrch input::placeholder{color:var(--muted)}
+@media (min-width:861px){html:not(.nosrch) .navl .dsrch{display:none}}
+.navl details.dgrp{border-top:1px solid var(--line);flex:none}
+.navl summary.dh{display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;list-style:none;margin:0;padding:13px 0}
+.navl summary.dh::-webkit-details-marker{display:none}
+.navl summary.dh::after{content:"";width:7px;height:7px;margin-right:4px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .15s;flex:none}
+.navl details[open]>summary.dh::after{transform:rotate(-135deg)}
+.navl details.dgrp>.mgrp:last-child{margin-bottom:12px}
+.navl .dhome{flex:none;margin-bottom:6px}

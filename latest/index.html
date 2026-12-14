@@ -66,7 +66,7 @@
   <section class="lhero">
     <div class="eyebrow">Monitor</div>
     <h1>Latest changes</h1>
-    <p>Every new and amended rule, consultation, enforcement update and ruling across the regulators and laws on this site, newest first. The list scrolls on its own: point at it, or press pause, to stop and read.</p>
+    <p>Every new and amended rule, consultation, enforcement update and ruling across the regulators and laws on this site, newest first. Prefer a rolling ticker? Choose <b>Scroll in a box</b> above the list.</p>
     <div class="lf" id="lper" role="group" aria-label="Period"></div>
     <div class="lf" id="lreg" role="group" aria-label="Regulator or law"></div>
   </section>
@@ -114,7 +114,7 @@
   const back = n => new Date(Date.parse(today) - n * DAY).toISOString().slice(0, 10);
   const work2 = (() => { let d = new Date(today + "T00:00:00Z"), n = 0; while (n < 2) { d = new Date(d.getTime() - DAY); const w = d.getUTCDay(); if (w && w !== 6) n++; } return d.toISOString().slice(0, 10); })();
   const PER = [["2d", "Last 2 working days", work2], ["7d", "Last 7 days", back(7)], ["month", "This month", today.slice(0, 8) + "01"], ["30d", "Last 30 days", back(30)], ["90d", "Last 90 days", back(90)]];
-  let per = PER.some(p => p[0] === params.get("p")) ? params.get("p") : "30d", reg = params.get("r") || "", full = store.get("latest.full", "") === "1";
+  let per = PER.some(p => p[0] === params.get("p")) ? params.get("p") : "30d", reg = params.get("r") || "", full = store.get("latest.full", "1") !== "0";
   const yday = back(1), rel = s => s === today ? "Today" : s === yday ? "Yesterday" : fmtDate(s, s.slice(0, 4) !== today.slice(0, 4));
   const ext = `<svg class="x" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5"/></svg>`;
   const pills = x => [x.ext ? `<a class="pill p-grey" href="${esc(x.href)}" target="_blank" rel="noopener" title="Opens on the ${esc(NAME(x.k))} website">Official headline${ext}</a>` : "", x.w >= 3 ? `<span class="pill p-new">High impact</span>` : "", x.prop ? `<span class="pill p-grey">Proposal, not in force</span>` : x.enf ? `<span class="pill p-grey">Enforcement</span>` : x.eff ? `<span class="pill p-grey">Effective ${fmtDate(x.eff)}</span>` : ""].join("");
@@ -184,7 +184,7 @@
   document.addEventListener("click", e => {
     const p = e.target.closest("[data-p]"); if (p) { per = p.dataset.p; draw(); return; }
     const r = e.target.closest("[data-r]"); if (r) { reg = r.dataset.r; draw(); return; }
-    if (e.target.closest("#lfull")) { full = !full; store.set("latest.full", full ? "1" : ""); draw(); return; }
+    if (e.target.closest("#lfull")) { full = !full; store.set("latest.full", full ? "1" : "0"); draw(); return; }
     const t = e.target.closest(".lit .lt");
     if (t) {
       settle();

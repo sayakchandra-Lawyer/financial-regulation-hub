@@ -36,7 +36,7 @@
 .rhead{display:flex;align-items:center;gap:10px;padding:12px 16px;background:var(--surface-2);font-size:12.5px;color:var(--ink-2)}
 .rhead b{color:var(--ink)}
 .meaning{padding:14px 16px;border-bottom:1px solid var(--line);font-size:14px}
-.sec-h{display:flex;align-items:baseline;gap:12px;margin:48px 0 16px}.sec-h h2{font-size:26px}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin:48px 0 16px}.libnote{margin:-8px 0 16px;font-size:14px;color:var(--ink-2)}.sec-h h2{font-size:26px}
 .sec-h{flex-wrap:wrap}.sec-h .elink{margin-left:auto;font-size:14px}
 @media (max-width:700px){.sec-h{flex-direction:column;align-items:flex-start;gap:6px}.sec-h h2{font-size:23px}.sec-h .elink{margin-left:0}}
 @media (max-width:560px){.ureg .wk,.elink .wk{display:none}.ureg .un b{white-space:nowrap}}
@@ -214,7 +214,8 @@
         <span id="qicon"></span><label class="sr" for="q">Search</label>
         <input id="q" type="search" autocomplete="off" placeholder="Keyword, form or section, e.g. “securitisation”, “Form ECB 2”, “section 186”">
         <span class="lens"><label for="layer">I am</label><select class="lsel" id="layer" aria-label="Who you are">
-        <optgroup label="RBI"><option value="-1">NBFC, any layer</option><option value="0">NBFC in the Base Layer</option><option value="1">NBFC in the Middle Layer</option><option value="2">NBFC in the Upper Layer</option><option value="3">NBFC in the Top Layer</option></optgroup>
+        <option value="-1">Any reader</option>
+        <optgroup label="RBI"><option value="0">NBFC in the Base Layer</option><option value="1">NBFC in the Middle Layer</option><option value="2">NBFC in the Upper Layer</option><option value="3">NBFC in the Top Layer</option></optgroup>
         <optgroup label="Securities"><option value="s-1">Listed entity or intermediary, any role</option><option value="s0">Listed company (equity)</option><option value="s1">Issuer of listed debt</option><option value="s2">Mutual fund / AMC</option><option value="s3">Stock broker</option><option value="s4">AIF and its manager</option></optgroup>
         <optgroup label="FEMA (cross-border lending)"><option value="f-1">Cross-border lending, any role</option><option value="f0">Indian borrower</option><option value="f1">NBFC / HFC</option><option value="f2">Cross-border lender</option><option value="f3">Guarantee party</option><option value="f4">AD bank</option></optgroup>
         <optgroup label="Data protection (DPDP)"><option value="d-1">Data Fiduciary, any role</option><option value="d0">Bank / NBFC / HFC</option><option value="d1">Insurer / intermediary</option><option value="d2">Securities market entity</option><option value="d3">Significant Data Fiduciary</option><option value="d4">Processor / vendor</option></optgroup>
@@ -249,6 +250,11 @@
   </div></section>
 
   <div class="wrap">
+    <div class="sec-h"><h2 id="libh">Explore the library</h2><span class="tgl" role="tablist" aria-label="Browse by"><button type="button" role="tab" aria-selected="true" data-lib="reg">By regulator or law</button><button type="button" role="tab" aria-selected="false" data-lib="top">By business topic</button></span></div>
+    <p class="libnote">Free to use. Built for compliance, legal and risk teams at NBFCs, housing finance companies, insurers and market intermediaries. Banks are not covered yet.</p>
+    <div class="lib" id="regs"><!-- static:start --><a class="lt" href="rbi/" style="--c:var(--rbi)" title="Reserve Bank of India"><b>RBI</b><span>Banking and NBFC lending</span><i><span class=dt>78</span> in force</i></a><a class="lt" href="sebi/" style="--c:var(--sebi)" title="Securities and Exchange Board of India"><b>SEBI</b><span>Securities markets</span><i><span class=dt>37</span> in force</i></a><a class="lt" href="irdai/" style="--c:var(--irdai)" title="Insurance Regulatory and Development Authority of India"><b>IRDAI</b><span>Insurance</span><i><span class=dt>43</span> in force</i></a><a class="lt" href="fema/" style="--c:var(--fema)" title="Foreign Exchange Management Act, 1999"><b>FEMA</b><span>Cross-border lending</span><i><span class=dt>34</span> in force</i></a><a class="lt" href="dpdp/" style="--c:var(--dpdp)" title="Digital Personal Data Protection Act, 2023"><b>DPDP</b><span>Data protection</span><i><span class=dt>24</span> in force</i></a><a class="lt" href="ibc/" style="--c:var(--ibc)" title="Insolvency and Bankruptcy Code, 2016"><b>IBC</b><span>Insolvency</span><i><span class=dt>44</span> in force</i></a><a class="lt" href="ifsc/" style="--c:var(--ifsc)" title="International Financial Services Centres Authority (GIFT City)"><b>IFSC</b><span>GIFT City finance</span><i><span class=dt>53</span> in force</i></a><a class="lt" href="exchanges/" style="--c:var(--exchanges)" title="National Stock Exchange and BSE"><b>NSE / BSE</b><span>NSE and BSE</span><i><span class=dt>48</span> in force</i></a><a class="lt" href="companies/" style="--c:var(--companies)" title="Companies Act, 2013 · MCA and ROC"><b>Companies Act</b><span>Corporate law for lenders</span><i><span class=dt>37</span> in force</i></a><a class="lt" href="nhb/" style="--c:var(--nhb)" title="National Housing Bank"><b>NHB</b><span>Housing finance</span><i><span class=dt>56</span> in force</i></a><a class="lt" href="other-laws/" style="--c:var(--laws)" title="Contract, property, security, recovery and conduct laws"><b>Other laws</b><span>Contract, security, recovery</span><i><span class=dt>59</span> in force</i></a><a class="lt" href="judgments/" style="--c:var(--jud)" title="Supreme Court, High Court and NCLAT rulings, Insurance Ombudsman awards and earlier landmark cases"><b>Financial Law Reporter</b><span>Key judgments</span><i><span class=dt>143</span> Judgments</i></a><!-- static:end --></div>
+    <div class="lib" id="tops" hidden></div>
+
     <div class="sec-h"><h2 id="briefh">Your briefing</h2><span class="tag" id="briefd"></span></div>
     <div class="brief">
       <section class="card nb" id="nb" aria-label="Latest updates" hidden></section>
@@ -262,10 +268,6 @@
     <div class="sec-h"><h2 id="updh">What changed this month</h2><a class="lnk elink" href="calendar/">Regulatory Clock<span class="wk">: dates ahead</span>&nbsp;→</a></div>
     <div class="ufilt" id="ufilt" role="group" aria-label="Show changes by status"></div>
     <div class="ucol" id="upds"></div>
-
-    <div class="sec-h"><h2 id="libh">Explore the library</h2><span class="tgl" role="tablist" aria-label="Browse by"><button type="button" role="tab" aria-selected="true" data-lib="reg">By regulator or law</button><button type="button" role="tab" aria-selected="false" data-lib="top">By business topic</button></span></div>
-    <div class="lib" id="regs"><!-- static:start --><a class="lt" href="rbi/" style="--c:var(--rbi)" title="Reserve Bank of India"><b>RBI</b><span>Banking and NBFC lending</span><i><span class=dt>78</span> in force</i></a><a class="lt" href="sebi/" style="--c:var(--sebi)" title="Securities and Exchange Board of India"><b>SEBI</b><span>Securities markets</span><i><span class=dt>37</span> in force</i></a><a class="lt" href="irdai/" style="--c:var(--irdai)" title="Insurance Regulatory and Development Authority of India"><b>IRDAI</b><span>Insurance</span><i><span class=dt>43</span> in force</i></a><a class="lt" href="fema/" style="--c:var(--fema)" title="Foreign Exchange Management Act, 1999"><b>FEMA</b><span>Cross-border lending</span><i><span class=dt>34</span> in force</i></a><a class="lt" href="dpdp/" style="--c:var(--dpdp)" title="Digital Personal Data Protection Act, 2023"><b>DPDP</b><span>Data protection</span><i><span class=dt>24</span> in force</i></a><a class="lt" href="ibc/" style="--c:var(--ibc)" title="Insolvency and Bankruptcy Code, 2016"><b>IBC</b><span>Insolvency</span><i><span class=dt>44</span> in force</i></a><a class="lt" href="ifsc/" style="--c:var(--ifsc)" title="International Financial Services Centres Authority (GIFT City)"><b>IFSC</b><span>GIFT City finance</span><i><span class=dt>53</span> in force</i></a><a class="lt" href="exchanges/" style="--c:var(--exchanges)" title="National Stock Exchange and BSE"><b>NSE / BSE</b><span>NSE and BSE</span><i><span class=dt>48</span> in force</i></a><a class="lt" href="companies/" style="--c:var(--companies)" title="Companies Act, 2013 · MCA and ROC"><b>Companies Act</b><span>Corporate law for lenders</span><i><span class=dt>37</span> in force</i></a><a class="lt" href="nhb/" style="--c:var(--nhb)" title="National Housing Bank"><b>NHB</b><span>Housing finance</span><i><span class=dt>56</span> in force</i></a><a class="lt" href="other-laws/" style="--c:var(--laws)" title="Contract, property, security, recovery and conduct laws"><b>Other laws</b><span>Contract, security, recovery</span><i><span class=dt>59</span> in force</i></a><a class="lt" href="judgments/" style="--c:var(--jud)" title="Supreme Court, High Court and NCLAT rulings, Insurance Ombudsman awards and earlier landmark cases"><b>Financial Law Reporter</b><span>Key judgments</span><i><span class=dt>143</span> Judgments</i></a><!-- static:end --></div>
-    <div class="lib" id="tops" hidden></div>
 
   </div>
 </main>
@@ -659,11 +661,12 @@
   $("#qform").addEventListener("submit", e => { e.preventDefault(); const raw = $("#q").value.trim(); if (raw) Recent.add(raw); if (raw) location.href = `results/?q=` + encodeURIComponent(raw); });
 
 
+  const NEWS = getJSON("news.json").catch(() => ({}));
   /* latest band: site updates plus official headlines, last 2 working days */
   async function renderBand(){
     const el = $("#nb"); if (!el) return;
     let feed = [];
-    try { feed = (await getJSON("news.json")).items || []; } catch (e) { feed = []; }
+    feed = (await NEWS).items || [];
     const ist = new Date(Date.now() + 330 * 6e4), today = ist.toISOString().slice(0, 10);
     let d = new Date(today + "T00:00:00Z"), n = 0;
     while (n < 2) { d = new Date(d.getTime() - 864e5); const w = d.getUTCDay(); if (w && w !== 6) n++; }
@@ -764,7 +767,15 @@
     $("#headl").hidden = false;
   });
   if (JS) fetch(JS.data.judgments).then(r => r.json()).then(d => { JUDS = d.judgments || []; renderUpdates(); }).catch(() => {});
-  $("#asof").textContent = Object.keys(MS).map((k, i) => `${NAME[k]}${i ? "" : " register"} as on ${fmtDate(MS[k].meta.as_of)}`).join(" · ");
+  /* one short freshness line: when headlines were last checked, how far the change notes run, and the registers' dates */
+  (async () => {
+    const asofs = Object.keys(MS).map(k => MS[k].meta.as_of).filter(Boolean).sort();
+    const lastChg = Object.keys(MS).flatMap(k => (MS[k].updates || []).map(u => String(u.date || ""))).filter(d => /^\d{4}-\d{2}-\d{2}/.test(d)).sort().pop();
+    const checked = String((await NEWS).updated || "").slice(0, 10);
+    const reg = !asofs.length ? "" : asofs[0] === asofs[asofs.length - 1] ? `Registers as on ${fmtDate(asofs[0])}` : `Registers as on ${fmtDate(asofs[0])} to ${fmtDate(asofs[asofs.length - 1])}, by section`;
+    const parts = [/^\d{4}-\d{2}-\d{2}$/.test(checked) ? `Headlines checked three times a day (last: ${fmtDate(checked)})` : "", lastChg ? `Changes summarised to ${fmtDate(lastChg.slice(0, 10))}` : "", reg].filter(Boolean);
+    $("#asof").textContent = parts.length ? parts.join(". ") + "." : "";
+  })();
 })();
 </script>
 </body>

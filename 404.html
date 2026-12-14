@@ -5,35 +5,87 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Page not found · The Geeky Lawyer</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23C15F3C'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23B86240'/%3E%3Cg fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='16' cy='16' r='12.5' stroke-width='1.8'/%3E%3Cpath transform='translate(7.4 6.9) scale(.72)' stroke-width='3.2' d='M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7'/%3E%3C/g%3E%3C/svg%3E">
+<script>
+/* same colour choice as the rest of the site: stored theme and palette, else the device setting */
+(function(){
+  var d = document.documentElement, t = "", p = "";
+  try { t = localStorage.getItem("hub.theme") || ""; p = localStorage.getItem("hub.palette") || ""; } catch (e) {}
+  var sys = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  d.setAttribute("data-theme", t === "light" || t === "dark" ? t : sys);
+  if (p === "navy") d.setAttribute("data-palette", "navy");
+})();
+</script>
 <style>
-:root{--bg:#FAF9F5;--surface:#FFFFFF;--ink:#141413;--ink-2:#5E5D59;--line:#E8E6DC;--accent:#C15F3C;--accent-ink:#FFFDF9}
-@media (prefers-color-scheme:dark){:root{--bg:#1F1E1D;--surface:#262624;--ink:#FAF9F5;--ink-2:#C2C0B6;--line:#3B3A37;--accent:#D97757;--accent-ink:#1F1E1D}}
+:root{--bg:#F7F5EF;--surface:#FFFFFF;--surface-2:#EEF1E9;--ink:#202622;--ink-2:#49564D;--line:#DDE2D8;--accent-btn:#A34C30;--accent-ink:#FFFDF9;--accent-text:#A34C30;--brand:#192E2A;--brand-ink:#F2F0E8;--brand-mute:#B9C4BC;color-scheme:light}
+:root[data-theme=dark]{--bg:#121C19;--surface:#1D2B25;--surface-2:#25352D;--ink:#EAEDE5;--ink-2:#C3CEC3;--line:#34463C;--accent-btn:#D88C68;--accent-ink:#121C19;--accent-text:#E8A487;--brand:#0C1512;--brand-ink:#EAEDE5;--brand-mute:#A4B2A7;color-scheme:dark}
+:root[data-palette=navy]{--bg:#F8F6F0;--surface:#FFFFFF;--surface-2:#EEF0F3;--ink:#242C35;--ink-2:#46505C;--line:#DDE1E7;--accent-btn:#B58B51;--accent-ink:#13263D;--accent-text:#86602C;--brand:#13263D;--brand-ink:#F4F1E8;--brand-mute:#AEB9C8}
+:root[data-palette=navy][data-theme=dark]{--bg:#0D1724;--surface:#152236;--surface-2:#1C2B42;--ink:#E9ECF1;--ink-2:#C3CAD5;--line:#2A3A53;--accent-btn:#C9A06A;--accent-ink:#0D1724;--accent-text:#DDB985;--brand:#09121E;--brand-ink:#F4F1E8;--brand-mute:#A3AEBE}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;padding:24px}
-main{max-width:520px;text-align:center}
-.logo{width:56px;height:56px;border-radius:14px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;margin:0 auto 18px}
-h1{font:500 32px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 10px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.top{background:var(--brand);color:var(--brand-ink)}
+.top a{display:flex;align-items:center;gap:12px;max-width:1080px;margin:0 auto;padding:14px 20px;color:inherit;text-decoration:none}
+.top .nm{font:600 18px/1.2 "Source Serif 4",Georgia,serif}
+.top .tg{font-size:13px;color:var(--brand-mute)}
+main{max-width:860px;margin:0 auto;padding:48px 20px 64px}
+h1{font:500 34px/1.2 "Source Serif 4",Georgia,serif;margin:0 0 10px}
+h2{font:600 15px/1.3 Inter,system-ui,sans-serif;margin:40px 0 12px;color:var(--ink-2)}
 p{color:var(--ink-2);margin:0 0 22px}
-.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-a.b{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
-a.b.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+form{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+label.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+input{flex:1 1 240px;min-width:0;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:16px Inter,system-ui,sans-serif}
+.b{display:inline-block;padding:11px 18px;border-radius:10px;font:600 14px Inter,system-ui,sans-serif;text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.b.p{background:var(--accent-btn);border-color:var(--accent-btn);color:var(--accent-ink)}
+.b:focus-visible,input:focus-visible,.tile:focus-visible,.top a:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.tile{display:block;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none}
+.tile:hover{background:var(--surface-2)}
+.tile b{display:block;font-weight:600}
+.tile span{font-size:13px;color:var(--ink-2)}
 </style>
 </head>
 <body>
+<header class="top">
+  <a data-h="" href="/">
+    <svg width="34" height="34" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke-width="1.6" opacity=".9"/><circle cx="16" cy="16" r="11.6" stroke-width=".9" stroke-dasharray="1.2 2" opacity=".7"/><path transform="translate(5.8 5.4) scale(.85)" stroke-width="2.4" d="M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7"/></svg>
+    <span><span class="nm">The Geeky Lawyer</span><br><span class="tg">Complex regulation. Clear intelligence.</span></span>
+  </a>
+</header>
 <main>
-  <div class="logo"><svg width="40" height="40" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke-width="1.6" opacity=".9"/><circle cx="16" cy="16" r="11.6" stroke-width=".9" stroke-dasharray="1.2 2" opacity=".7"/><path transform="translate(5.8 5.4) scale(.85)" stroke-width="2.4" d="M6 4.5h12M6 9h12M8.5 4.5h1.5a4.5 4.5 0 0 1 0 9H6.5l7.5 7"/></svg></div>
   <h1>This page does not exist</h1>
-  <p>The link may be old or mistyped. Start again from the home page, or go straight to a regulator.</p>
-  <div class="row" id="links"><a class="b p" href="/">Go to the home page</a></div>
+  <p>The link may be old or mistyped. Search the site, or pick a section below.</p>
+  <form data-h="results/" action="/results/" method="get" role="search">
+    <label class="vh" for="q404">Search the site</label>
+    <input id="q404" name="q" type="search" placeholder="Search rules, circulars and judgments" autocomplete="off">
+    <button class="b p" type="submit">Search</button>
+  </form>
+  <a class="b" data-h="" href="/">Go to the home page</a>
+  <h2>Explore the library</h2>
+  <nav class="grid" aria-label="Sections">
+    <a class="tile" data-h="rbi/" href="/rbi/"><b>RBI</b><span>NBFCs and HFCs</span></a>
+    <a class="tile" data-h="sebi/" href="/sebi/"><b>SEBI</b><span>Securities markets</span></a>
+    <a class="tile" data-h="irdai/" href="/irdai/"><b>IRDAI</b><span>Insurance</span></a>
+    <a class="tile" data-h="fema/" href="/fema/"><b>FEMA</b><span>Cross-border lending</span></a>
+    <a class="tile" data-h="dpdp/" href="/dpdp/"><b>DPDP</b><span>Data protection</span></a>
+    <a class="tile" data-h="ibc/" href="/ibc/"><b>IBC</b><span>Insolvency</span></a>
+    <a class="tile" data-h="ifsc/" href="/ifsc/"><b>IFSC</b><span>GIFT City finance</span></a>
+    <a class="tile" data-h="exchanges/" href="/exchanges/"><b>Stock exchanges</b><span>NSE and BSE rules</span></a>
+    <a class="tile" data-h="companies/" href="/companies/"><b>Companies Act</b><span>Corporate law for lenders</span></a>
+    <a class="tile" data-h="nhb/" href="/nhb/"><b>NHB</b><span>Housing finance</span></a>
+    <a class="tile" data-h="other-laws/" href="/other-laws/"><b>Other relevant laws</b><span>Contract, security, recovery</span></a>
+    <a class="tile" data-h="judgments/" href="/judgments/"><b>Financial Law Reporter</b><span>Key judgments</span></a>
+  </nav>
 </main>
 <script>
 /* the site may sit under a folder (GitHub Pages project site) or at a domain root */
 (function(){
   var seg = location.pathname.split("/")[1] || "";
   var base = /\.github\.io$/.test(location.hostname) && seg ? "/" + seg + "/" : "/";
-  var L = [["", "Go to the home page"], ["rbi/", "RBI"], ["sebi/", "SEBI"], ["irdai/", "IRDAI"], ["fema/", "FEMA"], ["judgments/", "Judgments"]];
-  document.getElementById("links").innerHTML = L.map(function(x, i){ return '<a class="b' + (i ? '' : ' p') + '" href="' + base + x[0] + '">' + x[1] + '</a>'; }).join("");
+  var els = document.querySelectorAll("[data-h]");
+  for (var i = 0; i < els.length; i++) {
+    var el = els[i], path = base + el.getAttribute("data-h");
+    if (el.tagName === "FORM") el.setAttribute("action", path); else el.setAttribute("href", path);
+  }
 })();
 </script>
 </body>

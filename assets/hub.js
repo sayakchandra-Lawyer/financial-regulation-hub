@@ -132,14 +132,23 @@ function renderChrome(hub, opts) {
   const top5 = `<a class="mi${act === "overview" ? " on" : ""}" href="${root || "./"}">Overview</a>` + MENU.map(([id, t, gs]) =>
     `<div class="mwrap"><button type="button" class="mi${act === id ? " on" : ""}" aria-expanded="false" aria-controls="mdd-${id}">${t}<svg class="car" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mdd" id="mdd-${id}" hidden>${panel(gs)}</div></div>`).join("");
   const srch = `<form class="hsrch" action="${root}results/" role="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="hq">Search everything</label><input id="hq" name="q" type="search" placeholder="Search everything" autocomplete="off"><kbd>/</kbd></form>`;
-  const drawer = `<a href="${root || "./"}" class="dhome">Overview</a>${MENU.map(([, t, gs]) => `<div class="dgrp"><div class="dh">${t}</div>${panel(gs)}</div>`).join("")}`;
+  /* the menu behind the Menu button: its own search box first, then one folding group per destination (the group you are in starts open) */
+  const dsrch = `<form class="dsrch" action="${root}results/" role="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="mq">Search everything</label><input id="mq" name="q" type="search" placeholder="Search everything" autocomplete="off" enterkeyhint="search"></form>`;
+  const drawer = `${dsrch}<a href="${root || "./"}" class="dhome">Overview</a>${MENU.map(([id, t, gs]) => `<details class="dgrp"${act === id ? " open" : ""}><summary class="dh">${t}</summary>${panel(gs)}</details>`).join("")}`;
   $("#top").innerHTML = `<a class="brand" href="${root || "./"}"><span class="logo">${I.logo}</span><span><b>${esc(hub.title)}</b><small>${esc(opts.sub || hub.tagline)}</small></span></a>
     <nav class="mnav" aria-label="Site">${top5}</nav>
     <div class="nav">${srch}<div class="navl" id="navl">${drawer}</div><button class="iconbtn" id="palbtn" type="button"></button><button class="iconbtn" id="themebtn" type="button"></button><button class="iconbtn" id="menubtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navl">${I.menu}<span class="mlab">Menu</span></button></div>`;
   $("#top").className = "top";
+  /* keyboard and screen-reader users can jump past the header */
+  const mainEl = $("main");
+  if (mainEl && !$("#skip")) {
+    const sk = document.createElement("a"); sk.id = "skip"; sk.className = "skip"; sk.href = "#"; sk.textContent = "Skip to content";
+    sk.addEventListener("click", e => { e.preventDefault(); const tgt = $("#view h1") || $("main h1") || mainEl; tgt.setAttribute("tabindex", "-1"); tgt.focus(); });
+    document.body.insertBefore(sk, document.body.firstChild);
+  }
   hubRail(hub, opts);
   const mb = $("#menubtn"), nl = $("#navl");
-  const setMenu = on => { nl.classList.toggle("open", on); mb.setAttribute("aria-expanded", on ? "true" : "false"); mb.innerHTML = (on ? I.close : I.menu) + '<span class="mlab">Menu</span>'; };
+  const setMenu = on => { nl.classList.toggle("open", on); document.documentElement.classList.toggle("menuopen", on); mb.setAttribute("aria-expanded", on ? "true" : "false"); mb.innerHTML = (on ? I.close : I.menu) + '<span class="mlab">Menu</span>'; };
   mb.addEventListener("click", e => { e.stopPropagation(); setMenu(!nl.classList.contains("open")); });
   document.addEventListener("click", e => { if (!e.target.closest("#navl")) setMenu(false); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
@@ -454,9 +463,11 @@ function sxExpand(w) {
 function sxParse(raw) {
   const q = String(raw || "").trim();
   const quoted = [...q.matchAll(/["“”]([^"“”]+)["“”]/g)].map(m => sxTok(m[1])).filter(a => a.length > 1);
+  /* a hyphenated term such as co-lending is one term: its parts must sit together wherever the texts have it so */
+  const hyph = [...q.replace(/["“”][^"“”]+["“”]/g, " ").matchAll(/[A-Za-z0-9]+(?:[-‑–][A-Za-z0-9]+)+/g)].map(m => sxTok(m[0])).filter(a => a.length > 1);
   const all = sxTok(q), words = all.filter(w => !STOP.has(w));
   const terms = [...new Set(words.length ? words : all)];
-  return { raw: q, all, terms, quoted, phrase: all.length > 1 ? all : null };
+  return { raw: q, all, terms, quoted, hyph, phrase: all.length > 1 ? all : null };
 }
 async function sxSearch(raw) {
   if (SX.cache.has(raw)) return SX.cache.get(raw);
@@ -484,6 +495,9 @@ async function sxSearch(raw) {
   let ids = [...score.keys()];
   req.forEach(s => { if (s) ids = ids.filter(i => s.has(i)); });
   if (phr) phr.forEach(i => { if (!score.has(i)) { score.set(i, 1); cov.set(i, G); ids.push(i); } });
+  /* hyphenated terms narrow the results to passages that hold the parts side by side; if none does, the wider results stay */
+  const hy = await Promise.all((Q.hyph || []).map(bigSets));
+  hy.forEach(s => { if (!s || !s.size) return; const keep = ids.filter(i => s.has(i)); if (keep.length) ids = keep; });
   let full = ids.filter(i => cov.get(i) >= G || (phr && phr.has(i)));
   const partial = !full.length;
   if (!partial) ids = full;
@@ -658,15 +672,22 @@ const Judge = { M: null, endpoint: "", fulltext: "", link: id => "#d/" + id, sco
   placeholder: "Ask a question, e.g. When must an NBFC report fraud?" };
 function judgeMsg(role, html) { const log = $("#jlog"), el = document.createElement("div"); el.className = "jmsg " + role; el.innerHTML = html; log.appendChild(el); log.scrollTop = log.scrollHeight; return el; }
 function openJudge(prefill) {
-  const w = $("#judge"); if (!w) return; loadFull(Judge.fulltext);
+  const w = $("#judge"); if (!w) return;   /* the full text is fetched when the visitor starts typing, not when the panel opens */
   w.hidden = false; $("#jfab").setAttribute("aria-expanded", "true"); $("#jfab").classList.add("open");
   const t = $("#jq"); if (prefill) t.value = prefill; setTimeout(() => t.focus(), 30);
 }
-function closeJudge() { const w = $("#judge"); if (!w) return; w.hidden = true; $("#jfab").setAttribute("aria-expanded", "false"); $("#jfab").classList.remove("open"); }
+function closeJudge() {
+  const w = $("#judge"); if (!w) return; const inside = w.contains(document.activeElement);
+  w.hidden = true; $("#jfab").setAttribute("aria-expanded", "false"); $("#jfab").classList.remove("open");
+  if (inside) $("#jfab").focus();   /* keyboard focus goes back to the button that opened the panel */
+}
+/* a rule tag in an answer: [MD-KYC] or [MD-KYC, para 42(1)]; the second form links to that paragraph */
+const AI_TAG = /\[([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)(?:,?\s+(paras?|paragraphs?|sections?|regulations?|rules?|clauses?|reg\.|sec\.|s\.)\s*([^\[\]]{1,40}))?\]/g;
+const aiParaHref = (id, para) => { const first = (String(para).match(/^[0-9A-Za-z]+(?:\([0-9A-Za-z]+\))*/) || [""])[0], slug = paraSlug(first || para); return Judge.link(id) + (slug ? "/para-" + slug : ""); };
 /* every rule or ruling the answer cites, in order, once each, with its full name */
 function aiUsed(t) {
   const M = Judge.M, out = [], seen = new Set();
-  String(t).replace(/\[([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\]/g, (m, id) => {
+  String(t).replace(AI_TAG, (m, id) => {
     if (seen.has(id)) return m; seen.add(id);
     if (M && M.byId.has(id)) { const it = M.byId.get(id); out.push({ id, href: Judge.link(id), label: it.title || it.label }); }
     else if (/^JUD-/.test(id) && Judge.judLink && JUD.byId && JUD.byId.has(id.slice(4))) { const x = JUD.byId.get(id.slice(4)); out.push({ id, href: Judge.judLink(id.slice(4)), label: x.title || x.short }); }
@@ -680,7 +701,7 @@ function aiFormat(t) {
   const lists = h => { const parts = h.split("<br>"); if (!parts.some(x => /^- /.test(x))) return h;
     const head = [], items = []; parts.forEach(x => /^- /.test(x) ? items.push(x.slice(2)) : items.length ? items[items.length - 1] += " " + x : head.push(x));
     return head.join("<br>") + `</p><ul class="jul">${items.map(i => `<li>${i}</li>`).join("")}</ul><p>`; };
-  return esc(t).split(/\n{2,}/).map(par => `<p>${lists(par.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")).replace(/\[([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\]/g, (m, id) => M && M.byId.has(id) ? `<a class="lnk" href="${Judge.link(id)}" title="${id}">${esc(trunc(M.byId.get(id).label, 48))}</a>` : /^JUD-/.test(id) && Judge.judLink && JUD.byId && JUD.byId.has(id.slice(4)) ? `<a class="lnk" href="${Judge.judLink(id.slice(4))}">${esc(JUD.byId.get(id.slice(4)).short)}</a>` : m)}</p>`).join("");
+  return esc(t).split(/\n{2,}/).map(par => `<p>${lists(par.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>")).replace(AI_TAG, (m, id, unit, para) => M && M.byId.has(id) ? `<a class="lnk" href="${para ? aiParaHref(id, para) : Judge.link(id)}" title="${id}">${esc(trunc(M.byId.get(id).label, 48))}${para ? `, ${unit} ${para.trim()}` : ""}</a>` : /^JUD-/.test(id) && Judge.judLink && JUD.byId && JUD.byId.has(id.slice(4)) ? `<a class="lnk" href="${Judge.judLink(id.slice(4))}">${esc(JUD.byId.get(id.slice(4)).short)}</a>` : m)}</p>`).join("");
 }
 /* key judgments: the rulings that best match a question go to the assistant with any regulator's texts */
 const JUD = { p: null, list: [], byId: null, df: new Map() };
@@ -749,9 +770,13 @@ async function askJudge() {
     const j = await r.json().catch(() => ({}));
     wait.classList.remove("thinking");
     const used = j.answer ? aiUsed(j.answer) : [], usedIds = new Set(used.map(u => u.id));
-    const more = docs.filter(d => !usedIds.has(d.it.id)).slice(0, 3).map(d => `<a class="lnk" href="${Judge.link(d.it.id)}">${esc(trunc(d.it.label, 40))}</a>`).join(" · ");
+    /* further reading only where it shares a subject with the rules the answer used (or, with none cited, where it matches the question closely) */
+    const themes = new Set(used.map(u => M && M.byId.get(u.id)).filter(Boolean).map(it => it.theme));
+    const more = docs.filter(d => !usedIds.has(d.it.id) && (themes.size ? themes.has(d.it.theme) : d.rel >= 0.6)).slice(0, 3).map(d => `<a class="lnk" href="${Judge.link(d.it.id)}">${esc(trunc(d.it.label, 40))}</a>`).join(" · ");
     const usedHtml = used.length ? `<div class="jused"><p class="jsrc"><b>Rules used in this answer</b></p><ul>${used.map(u => `<li><a class="lnk" href="${u.href}">${esc(u.label)}</a></li>`).join("")}</ul></div>` : "";
-    wait.innerHTML = j.answer ? aiFormat(j.answer) + usedHtml + (more ? `<p class="jsrc">Read further: ${more}</p>` : "") : `<p>${esc(j.error || "Counsel’s Clerk is not available right now. Please try again later, or use the search box.")}</p>`;
+    if (j.answer) wait._ans = `Question: ${raw}\n\n${String(j.answer).replace(/\*\*/g, "").replace(AI_TAG, (m, id, unit, para) => { const it = M && M.byId.get(id); return it ? `${it.title || it.label}${para ? `, ${unit} ${para.trim()}` : ""}` : m; })}\n\nFrom Counsel’s Clerk, the AI assistant on The Geeky Lawyer. AI-generated answers can be wrong: check the official text. ${location.origin + location.pathname}`;
+    const acts = `<p class="jsrc jact"><button class="lnk" type="button" data-jcopy>Copy answer</button> · <a class="lnk" href="${HUB_ROOT}feedback/?type=error&amp;from=${encodeURIComponent(location.pathname + location.hash)}">Report a wrong answer</a></p>`;
+    wait.innerHTML = j.answer ? aiFormat(j.answer) + usedHtml + (more ? `<p class="jsrc">Read further: ${more}</p>` : "") + acts : `<p>${esc(j.error || "Counsel’s Clerk is not available right now. Please try again later, or use the search box.")}</p>`;
   } catch (e) {
     wait.classList.remove("thinking");
     wait.innerHTML = `<p>Counsel’s Clerk could not be reached. Please check your connection, or use the search box.</p>`;
@@ -782,8 +807,17 @@ function initJudge(opts) {
   $("#jmax").addEventListener("click", () => setMax(!w.classList.contains("max")));
   $("#jform").addEventListener("submit", e => { e.preventDefault(); askJudge(); });
   $("#jq").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); askJudge(); } });
-  w.addEventListener("keydown", e => { if (e.key === "Escape") closeJudge(); });
+  w.addEventListener("keydown", e => {
+    if (e.key === "Escape") { closeJudge(); return; }
+    if (e.key !== "Tab") return;   /* Tab stays inside the open panel; Escape or the close button leaves it */
+    const f = $$("button, a[href], textarea, input", w).filter(x => !x.disabled && x.getClientRects().length); if (!f.length) return;
+    const first = f[0], last = f[f.length - 1], at = document.activeElement;
+    if (e.shiftKey && at === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && at === last) { e.preventDefault(); first.focus(); }
+  });
+  $("#jq").addEventListener("input", () => loadFull(Judge.fulltext), { once: true });
+  document.documentElement.classList.add("hasclerk");
   w.addEventListener("click", e => {
+    const jc = e.target.closest("[data-jcopy]"); if (jc) { const msg = jc.closest(".jmsg"); if (msg && msg._ans) hubCopy(msg._ans, "Answer copied"); return; }
     const tr = e.target.closest("[data-try]"); if (tr) { $("#jq").value = tr.dataset.try; askJudge(); return; }
     const aa = e.target.closest("[data-askanyway]"); if (aa) { $("#jq").value = aa.dataset.askanyway; askJudge.force = true; aa.closest("p").remove(); askJudge(); return; }
     if (e.target.closest("a.lnk") && innerWidth < 700) closeJudge();
@@ -832,13 +866,24 @@ function hubTabState() {
   if (!hubTabState.base) hubTabState.base = document.title;
   if (seg === "d" && document.querySelector(".tabs")) { const h = document.querySelector("#view h1"); document.title = h ? h.textContent.trim() + " · " + hubTabState.base : hubTabState.base; }
   else if (document.querySelector(".tabs") && !/^#j\//.test(location.hash)) document.title = hubTabState.base;
+  /* one page heading at a time: while an instrument or judgment is open its title is the heading, and the section name steps down a level */
+  const sh = document.querySelector("#head h1"), vh = document.querySelector("#view h1");
+  if (sh) { if (vh) { sh.setAttribute("role", "heading"); sh.setAttribute("aria-level", "2"); } else { sh.removeAttribute("role"); sh.removeAttribute("aria-level"); } }
   document.querySelectorAll(".tabs").forEach(t => {
     const on = t.querySelector("a.on"); if (on) { const l = on.offsetLeft - t.offsetLeft, r = l + on.offsetWidth; if (l < t.scrollLeft || r > t.scrollLeft + t.clientWidth) t.scrollLeft = Math.max(0, l - 24); }
-    const fit = () => { t.classList.toggle("fl", t.scrollLeft > 4); t.classList.toggle("fr", t.scrollLeft + t.clientWidth < t.scrollWidth - 4); };
-    if (!t.dataset.fade) { t.dataset.fade = 1; t.addEventListener("scroll", fit, { passive: true }); }
-    fit();
+    hubFade(t);
   });
+  document.querySelectorAll(".itabs").forEach(hubFade);
 }
+/* a tab strip that scrolls sideways fades at the edge where more tabs wait, and only there */
+function hubFade(t) {
+  const fit = () => { t.classList.toggle("fl", t.scrollLeft > 4); t.classList.toggle("fr", t.scrollLeft + t.clientWidth < t.scrollWidth - 4); };
+  if (!t.dataset.fade) { t.dataset.fade = 1; t.addEventListener("scroll", fit, { passive: true }); }
+  fit();
+  /* instrument tabs can run to two rows on wide screens: headings below must land clear of the strip */
+  if (t.classList.contains("itabs")) document.documentElement.style.setProperty("--itabsh", t.offsetHeight + "px");
+}
+addEventListener("resize", () => document.querySelectorAll(".tabs, .itabs").forEach(hubFade));
 addEventListener("hashchange", () => setTimeout(hubTabState, 60));
 addEventListener("resize", () => hubTabState());
 addEventListener("load", () => setTimeout(hubTabState, 300));
@@ -983,8 +1028,10 @@ function hubToolbar(el, o) {
     el.innerHTML = `<div class="dtools" role="toolbar" aria-label="Page tools">
       <button type="button" class="btn g sm${on ? " on" : ""}" data-t="watch" aria-pressed="${on}">${on ? I.starOn : I.star} ${on ? "Watching" : "Watch"}</button>
       <button type="button" class="btn g sm" data-t="link">${I.link} Copy link</button>
+      <button type="button" class="btn g sm" data-t="share" aria-expanded="false">${I.share} Share</button>
       <button type="button" class="btn g sm" data-t="cite">${I.quote} Copy citation</button>
       <button type="button" class="btn g sm" data-t="print">${I.print} Print or save PDF</button>${o.collItem ? `<button type="button" class="btn g sm" data-t="coll">${I.bookmark} Add to collection</button>` : ""}<a class="lnk rerr" href="${HUB_ROOT}feedback/?type=error&amp;from=${encodeURIComponent(location.pathname + location.hash)}">Report an error on this page</a></div>
+      <div class="dshare" hidden>${hubShareLinks(o.url, o.title)}</div>
       <div class="printonly">${esc(o.printLine || "")}</div>`;
   };
   draw();
@@ -993,12 +1040,27 @@ function hubToolbar(el, o) {
     const t = b.dataset.t;
     if (t === "watch") { const on = Watch.toggle(o.key, o.watchInfo); if (on && o.changeDate) Watch.seen(o.key, o.changeDate); draw(); hubToast(on ? "Added to your watchlist" : "Removed from your watchlist"); }
     else if (t === "link") hubCopy(o.url, "Link copied");
+    else if (t === "share") {
+      /* phones and tablets offer their own share sheet; elsewhere three plain links open */
+      if (navigator.share && matchMedia("(pointer:coarse)").matches) { navigator.share({ title: o.title || document.title, url: o.url }).catch(() => {}); return; }
+      const box = $(".dshare", el); box.hidden = !box.hidden; b.setAttribute("aria-expanded", box.hidden ? "false" : "true");
+    }
     else if (t === "cite") hubCopy(o.cite, "Citation copied");
     else if (t === "print") hubPrint();
     else if (t === "coll") hubCollect(b, Object.assign({ added: new Date().toISOString().slice(0, 10), note: "" }, o.collItem));
   };
 }
 const pageUrl = hash => location.origin + location.pathname + hash;
+/* the plain page of one instrument or judgment: the address to share, because link previews read its own title and description */
+const staticUrl = (sec, id) => HUB_ROOT + (sec === "jud" ? "judgments/j/" : secPath(sec) + "/i/") + encodeURIComponent(id) + "/";
+I.share = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="m8.3 10.8 7.4-4.4M8.3 13.2l7.4 4.4"/></svg>';
+function hubShareLinks(url, title) {
+  const u = encodeURIComponent(url || ""), t = String(title || document.title);
+  return `<span class="tag">Share this page:</span>
+    <a class="lnk" href="https://wa.me/?text=${encodeURIComponent(t + " " + (url || ""))}" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="lnk" href="https://www.linkedin.com/sharing/share-offsite/?url=${u}" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="lnk" href="mailto:?subject=${encodeURIComponent(t)}&amp;body=${encodeURIComponent(t + "\n" + (url || ""))}">Email</a>`;
+}
 const todayLong = () => fmtDate(new Date().toISOString().slice(0, 10));
 
 /* Instrument timeline: the dates the site records for one instrument, oldest first. It states events only,
@@ -1036,7 +1098,7 @@ function hubTabs(o) {
   $$(".tocm, .itabs").forEach(x => x.parentNode.removeChild(x));
   const nav = document.createElement("nav"); nav.className = "itabs"; nav.setAttribute("aria-label", "Sections of this page");
   nav.innerHTML = old.map(a => tab(a.dataset.sec, TAB_NAMES[a.dataset.sec] || a.textContent)).join("");
-  tools.after(nav);
+  tools.after(nav); hubFade(nav);
   const ft = $("#s-text"); if (ft) ft.textContent = "Official text";
   /* rulings that interpret this instrument */
   const hist = $("#s-history");
@@ -1053,7 +1115,7 @@ function hubTabs(o) {
       /* the new section sits above Amendments and Official text, so re-land on the section the link asked for */
       const tgt = o.anchor === "rulings" ? h : (o.anchor === "history" || o.anchor === "text") && scrollY > 50 ? $("#s-" + o.anchor) : null;
       if (tgt) tgt.scrollIntoView();
-      const at = nav.querySelector('[data-sec="history"]'); if (at && !nav.querySelector('[data-sec="rulings"]')) at.insertAdjacentHTML("beforebegin", `<a href="#d/${id}/rulings" data-sec="rulings">${TAB_NAMES.rulings}<i>${hits.length}</i></a>`);
+      const at = nav.querySelector('[data-sec="history"]'); if (at && !nav.querySelector('[data-sec="rulings"]')) { at.insertAdjacentHTML("beforebegin", `<a href="#d/${id}/rulings" data-sec="rulings">${TAB_NAMES.rulings}<i>${hits.length}</i></a>`); hubFade(nav); }
     });
   }
   /* keep the current tab marked while reading */
@@ -1072,7 +1134,7 @@ async function hubDocMount(o) {
   const ch = await hubChanges(), changeDate = ch[key] || it.updated || "";
   const citeFor = label => `${title}${label ? ", " + unitLabel(unit, label) : ""}${it.ref && !label ? ` (${lawText(it.ref, sec.id, true)})` : ""}${upd}.${official ? " " + official : ""}`;
   hubToolbar($("#hubtools"), {
-    key, url: pageUrl(`#d/${id}`), cite: citeFor(""), changeDate,
+    key, url: staticUrl(sec.id, id), title: it.label + " · The Geeky Lawyer", cite: citeFor(""), changeDate,
     watchInfo: { t: it.label, s: sec.short, h: secPath(sec.id) + "/#d/" + id },
     printLine: `The Geeky Lawyer · ${pageUrl(`#d/${id}`)} · printed ${todayLong()}. Not legal advice; the official text governs.`,
     collItem: { key, sec: sec.id, id, slug: "", lab: "", title: it.label, text: "", h: "", url: pageUrl(`#d/${id}`), official, cite: citeFor("") },
@@ -1175,7 +1237,7 @@ async function hubJudMount(o) {
   const j = o.j; if (!j) return;
   const key = "jud/" + j.id, ch = await hubChanges();
   const cite = `${j.title}, ${j.court}, decided ${fmtDate(j.date)}${j.neutral_citation ? `, ${j.neutral_citation}` : ""}${j.report_citation && j.report_citation !== j.neutral_citation ? `, ${j.report_citation}` : ""}.${j.url ? " " + j.url : ""}`;
-  hubToolbar($("#hubtools"), { key, url: pageUrl(`#j/${j.id}`), cite, changeDate: ch[key] || "",
+  hubToolbar($("#hubtools"), { key, url: staticUrl("jud", j.id), title: j.title + " · The Geeky Lawyer", cite, changeDate: ch[key] || "",
     watchInfo: { t: j.title, s: "Judgments", h: "judgments/#j/" + j.id },
     printLine: `The Geeky Lawyer · ${pageUrl(`#j/${j.id}`)} · printed ${todayLong()}. A summary, not the judgment; read the judgment before relying on it.` });
   if (Watch.has(key)) Watch.seen(key, ch[key]);
