@@ -198,7 +198,16 @@
   });
   /* keyboard readers: focusing the list stops the roll and lets the arrow keys scroll it */
   $("#lst").addEventListener("focus", () => { if ($("#lst").classList.contains("auto")) { $("#lfeed").classList.add("paused"); const pb = $("#lpause"); pb.innerHTML = I_PLAY; pb.setAttribute("aria-label", "Resume scrolling"); } });
+  /* a link from the home page (#n=<official url>) opens that item's note */
+  const want = decodeURIComponent((location.hash.match(/^#n=(.+)$/) || [])[1] || "");
   draw();
+  if (want) requestAnimationFrame(() => requestAnimationFrame(() => {
+    const i = ALL.findIndex(x => x.src === want), b = i >= 0 && $(`.lit:not([aria-hidden]) .lt[data-x="${i}"]`);
+    if (!b) return;
+    b.click();
+    const lst = $("#lst"), r = b.closest(".lit"); if (!full) lst.scrollTop = r.offsetTop - 6;
+    $("#lfeed").scrollIntoView({ block: "start" });
+  }));
   const newest = ALL.filter(x => x.date <= today).map(x => x.date).sort().pop();
   $("#asof").textContent = newest ? `Latest change recorded ${fmtDate(newest)}` : "";
 })();
