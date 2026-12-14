@@ -19,11 +19,17 @@ jobs:
           python-version: "3.12"
       - name: Fetch official headlines
         run: python3 -I tools/fetch_news.py
+      - name: Write short notes for new headlines
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -n "$ANTHROPIC_API_KEY" ]; then pip install --quiet anthropic; fi
+          python3 tools/summarise_news.py || echo "notes step failed; headlines still published"
       - name: Commit if changed
         run: |
-          git diff --quiet -- news.json && { echo "No change"; exit 0; }
+          git diff --quiet -- news.json summaries.json && { echo "No change"; exit 0; }
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add news.json
+          git add news.json summaries.json
           git commit -m "Refresh latest-updates band"
           git push
