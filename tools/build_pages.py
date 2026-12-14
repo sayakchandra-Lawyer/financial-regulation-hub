@@ -278,9 +278,9 @@ def home_static(hub, counts, base):
         if sec.get("status") != "live" or not sec.get("href"):
             continue
         sid = sec["id"]
-        name = {"jud": "Financial Law Reporter", "exchanges": "NSE / BSE", "laws": "Other laws"}.get(sid, sec.get("short"))
+        name = {"jud": "Financial Law Reporter", "exchanges": "Stock exchanges", "laws": "Other laws"}.get(sid, sec.get("short"))
         cnt = counts.get(sid, sec.get("count") or 0)
-        what = "in force" if sid in counts else sec.get("countLabel") or "rulings"
+        what = sec.get("countLabel") or "rulings" if sid == "jud" else "in force" if sid in counts else sec.get("countLabel") or "rulings"
         tiles.append(f'<a class="lt" href="{E(sec["href"])}" style="--c:var(--{sid})" title="{E(sec.get("full"))}"><b>{E(name)}</b>'
                      f'<span>{E(TILE_LINE.get(sid) or sec.get("full"))}</span>{f"<i><span class=dt>{cnt}</span> {E(what)}</i>" if cnt else ""}</a>')
     s = put_block(s, STATIC_START, STATIC_END, "".join(tiles), r'<div class="lib" id="regs">')
@@ -364,6 +364,9 @@ def main():
         set_og(os.path.join(ROOT, sdir, "index.html"), stitle, html.unescape(sdesc.group(1)) if sdesc else stitle, base + sdir + "/", base)
         urls.append((base + sdir + "/", None))
         links = []
+        if "judgments" in d:                # count rulings from the data, not a number typed into hub.json
+            try: counts[sec["id"]] = len(json.load(open(os.path.join(ROOT, d["judgments"]), encoding="utf-8")).get("judgments", []))
+            except (OSError, ValueError): pass
         if "register" in d:
             reg = json.load(open(os.path.join(ROOT, d["register"]), encoding="utf-8"))
             counts[sec["id"]] = sum(1 for it in reg.get("instruments", []) if not is_old(it))
