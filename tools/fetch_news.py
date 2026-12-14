@@ -27,7 +27,9 @@ FEEDS = {
 OTHER_ENTITY = re.compile(r"\((?:Commercial|Small Finance|Payments|Regional Rural|Local Area|Urban Co-?operative|Rural Co-?operative|State Co-?operative|Central Co-?operative|Co-?operative)\s+Banks?\b|All India Financial Institutions", re.I)
 # Press releases are mostly market operations; keep only regulatory ones.
 PR_KEEP = re.compile(r"\b(NBFCs?|non-banking|housing finance|HFCs?|directions?|circulars?|framework|master|regulations?|guidelines?|draft|consultation|discussion paper|comments|FEMA|foreign exchange management|external commercial|ECB|KYC|digital lending|fair practices|monetary policy|statement on developmental|policy rates?|amendment|notification|scheme)\b", re.I)
-PR_DROP = re.compile(r"\b(auction|money market operations|treasury bills?|T-bills?|repo|reverse repo|reserve money|money supply|weekly statistical|bulletin|survey|forex reserves|foreign exchange reserves|government stock|state government securities|SDL|underwriting|sovereign gold|result of|data on|lending and deposit rates|penalty|penalt|cancel|cancellation|certificate of registration|section 35A|all inclusive directions|imposes|withdraws|lifts)\b", re.I)
+PR_DROP = re.compile(r"\b(auction|money market operations|treasury bills?|T-bills?|repo|reverse repo|reserve money|money supply|weekly statistical|bulletin|survey|forex reserves|foreign exchange reserves|government stock|state government securities|SDL|underwriting|sovereign gold|result of|data on|lending and deposit rates|penalty|penalt|cancel|cancellation|certificate of registration|section\s*35\s*-?\s*A|all inclusive directions|imposes|withdraws|lifts)\b", re.I)
+# Actions against a named entity, dropped from every feed (also from items kept from earlier runs).
+NAMES_ENTITY = re.compile(r"\bsection\s*35\s*-?\s*A\b|\bin the matter of\b|\bin respect of m/s\b", re.I)
 SEBI_DROP = re.compile(r"\b(order in the matter|adjudication|settlement order|recovery|attachment|penalty|show cause|in respect of m/s|in the matter of)\b", re.I)
 
 def fetch(url):
@@ -88,7 +90,7 @@ def main(argv):
     cutoff = (today - timedelta(days=KEEP_DAYS)).isoformat()
     by = {}
     for x in old + got:                       # keep earlier items if a feed fails today
-        if x.get("date", "") >= cutoff: by[x["url"]] = x
+        if x.get("date", "") >= cutoff and not NAMES_ENTITY.search(x.get("title", "")): by[x["url"]] = x
     out = sorted(by.values(), key=lambda x: (x["date"], x.get("time", "")), reverse=True)[:60]
     data = {"updated": datetime.now(IST).strftime("%Y-%m-%dT%H:%M+05:30"), "items": out}
     if old == out and os.path.exists(OUT):
