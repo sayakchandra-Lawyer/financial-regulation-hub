@@ -88,9 +88,14 @@ def main(argv):
             print(f"warn: {key}: {e}", file=sys.stderr)
     today = datetime.now(IST).date()
     cutoff = (today - timedelta(days=KEEP_DAYS)).isoformat()
-    by = {}
+    by, same = {}, {}
     for x in old + got:                       # keep earlier items if a feed fails today
-        if x.get("date", "") >= cutoff and not NAMES_ENTITY.search(x.get("title", "")): by[x["url"]] = x
+        if x.get("date", "") >= cutoff and not NAMES_ENTITY.search(x.get("title", "")):
+            # the same notice can come through two feeds or under two addresses: one entry per
+            # regulator, date and title; the first one seen keeps its place (and its summary)
+            k = (x.get("reg", ""), x["date"], re.sub(r"[^a-z0-9]+", " ", x.get("title", "").lower()).strip())
+            if k in same and same[k] != x["url"]: continue
+            same[k] = x["url"]; by[x["url"]] = x
     out = sorted(by.values(), key=lambda x: (x["date"], x.get("time", "")), reverse=True)[:60]
     data = {"updated": datetime.now(IST).strftime("%Y-%m-%dT%H:%M+05:30"), "items": out}
     if old == out and os.path.exists(OUT):

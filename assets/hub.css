@@ -437,3 +437,5 @@ main{min-height:calc(100vh - 360px)}
 .navl details[open]>summary.dh::after{transform:rotate(-135deg)}
 .navl details.dgrp>.mgrp:last-child{margin-bottom:12px}
 .navl .dhome{flex:none;margin-bottom:6px}
+/* related-rule and mention chips: full name, at most two lines (D6) */
+.chip.c2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;max-width:100%;line-height:1.35}

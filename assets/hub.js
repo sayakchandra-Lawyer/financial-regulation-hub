@@ -231,6 +231,19 @@ function lawRender(text, sec, o) {
 const lawText = (t, sec, ref) => lawRender(t, sec, { ref });
 const lawHtml = (t, sec, o) => lawRender(t, sec, Object.assign({ html: true }, o || {}));
 const cleanPowers = arr => (arr || []).filter(x => !/^\s*UNVERIFIED\b/i.test(x));
+/* "Mentions" row on an instrument: codes of instruments in this section become named links,
+   codes already listed under Related rules are left out, plain names go through the law linker */
+function hubMentions(M, it, links, sec) {
+  const shown = new Set((links || []).map(l => l.id)), seen = new Set(), chips = [], text = [];
+  (it.xrefs || []).forEach(x => {
+    const k = String(x || "").trim(); if (!k || seen.has(k) || k === it.id) return; seen.add(k);
+    const t = M.byId.get(k);
+    if (t) { if (!shown.has(k)) chips.push(`<a class="chip c2" href="#d/${encodeURIComponent(k)}" title="${esc(t.label)}">${esc(t.label)}</a>`); }
+    else text.push(k);
+  });
+  if (!chips.length && !text.length) return "";
+  return `<div class="ob"><span style="min-width:130px" class="tag">Mentions</span><span style="font-size:14px;flex:1;min-width:0">${chips.length ? `<span class="filter" style="margin:0">${chips.join("")}</span>` : ""}${text.length ? `<span style="display:block${chips.length ? ";margin-top:6px" : ""}">${lawHtml(text.join("; "), sec, { first: true })}</span>` : ""}</span></div>`;
+}
 /* every law an instrument cites, in order, leaving out the instrument's own Act */
 function lawsCited(it, sec) {
   const ids = [], add = (t, ref) => lawSegs(t, sec, ref).forEach(s => { if (typeof s !== "string") s.ids.forEach(id => { if (!ids.includes(id)) ids.push(id); }); });
