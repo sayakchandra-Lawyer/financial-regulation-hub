@@ -4,7 +4,7 @@ official headline in news.json, into summaries.json.
 
 Notes already in summaries.json are never overwritten, so a note written or
 corrected by hand stays. For a new item the script reads the regulator's own
-page and asks Claude (Opus 5.5) for a plain-language note. With no
+page and asks Claude (Haiku 5.5) for a plain-language note. With no
 ANTHROPIC_API_KEY set it does nothing, and the Latest changes page shows the
 headline with a link to the official text instead.
 
@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NEWS = os.path.join(ROOT, "news.json")
 OUT = os.path.join(ROOT, "summaries.json")
 KEEP_DAYS = 120
-MODEL = "claude-opus-5-5"
+MODEL = "claude-haiku-5-5"
 
 SYSTEM = """You write short notes on Indian financial regulatory updates for compliance and legal teams at NBFCs, housing finance companies (HFCs) and other regulated entities.
 
