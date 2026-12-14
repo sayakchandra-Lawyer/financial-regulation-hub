@@ -196,7 +196,7 @@ details.cg summary{cursor:pointer;color:var(--accent-text);font-weight:600;font-
     if (document.activeElement !== $("#q")) $("#q").value = raw;
     const P = parseQuery(M, raw), docs = rankDocs(M, P, { layer: L < 0 ? undefined : L }), defs = matchDefs(M, P).slice(0, 6);
     return `<div class="pg" style="margin-top:28px"><h2>Results for “${esc(raw)}”</h2>${lensBar()}
-      ${P.gl.length ? `<div class="callout"><b>${esc(P.gl[0].term)}</b>${P.gl[0].full ? ` (${esc(P.gl[0].full)})` : ""}: ${esc(P.gl[0].def)}</div>` : ""}
+      ${P.gl.length ? `<div class="callout"><b>${esc(P.gl[0].term)}</b>${P.gl[0].full && P.gl[0].full.toLowerCase() !== P.gl[0].term.toLowerCase() ? ` (${esc(P.gl[0].full)})` : ""}: ${esc(P.gl[0].def)}</div>` : ""}
       ${hub.ai_endpoint ? `<p style="margin:14px 0"><button class="btn g" type="button" id="askai">${JUDGE_SVG.replace('class="jsvg"', 'width="22" height="22"')} Ask Counsel’s Clerk about this</button></p>` : ""}
       ${defs.length ? `<h3 style="font-size:19px;margin-top:18px">Defined terms</h3><div class="card" style="overflow:hidden;margin-top:8px">${defs.map(x => `<a class="res" href="#d/${x.d.id}/definitions"><div class="t">“${esc(x.d.term)}”</div><div class="m">${esc(x.it ? x.it.label : x.d.id)} · ${esc(x.d.para)}</div><div class="s">${hl(x.d.def, P)}</div></a>`).join("")}</div>` : ""}
       <h3 style="font-size:19px;margin-top:22px">Instruments <span class="tag">${docs.length}</span></h3>

@@ -205,7 +205,7 @@ details.defs>summary{cursor:pointer;color:var(--accent-text);font-weight:600;fon
     if (document.activeElement !== $("#q")) $("#q").value = raw;
     const P = parseQuery(M, raw), docs = rankDocs(M, P, { layer: L < 0 ? undefined : L }), defs = matchDefs(M, P).slice(0, 6);
     return `<div class="pg" style="margin-top:28px"><h2>Results for “${esc(raw)}”</h2>${lensBar()}
-      ${P.gl.length ? `<div class="callout"><b>${esc(P.gl[0].term)}</b>${P.gl[0].full ? ` (${esc(P.gl[0].full)})` : ""}: ${esc(P.gl[0].def)}</div>` : ""}
+      ${P.gl.length ? `<div class="callout"><b>${esc(P.gl[0].term)}</b>${P.gl[0].full && P.gl[0].full.toLowerCase() !== P.gl[0].term.toLowerCase() ? ` (${esc(P.gl[0].full)})` : ""}: ${esc(P.gl[0].def)}</div>` : ""}
       ${hub.ai_endpoint ? `<p style="margin:14px 0"><button class="btn g" type="button" id="askai">${JUDGE_SVG.replace('class="jsvg"', 'width="22" height="22"')} Ask Counsel’s Clerk about this</button></p>` : ""}
             <h3 style="font-size:19px;margin-top:22px">Instruments <span class="tag">${docs.length}</span></h3>
       <div class="card" style="overflow:hidden;margin-top:8px">${docs.slice(0, 40).map(d => `<a class="res" href="#d/${d.it.id}"><div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><div class="t">${hl(d.it.label, P)} ${d.it.sc === "old" ? '<span class="pill p-old">Superseded</span>' : ""}</div><div class="m">${esc(d.it.type)} · ${esc(M.themeOf.get(d.it.id)?.nice || "")} · ${d.hits.length} matching line${d.hits.length > 1 ? "s" : ""}</div></div><span class="bar"><i style="width:${Math.round(d.rel * 100)}%"></i></span></div>

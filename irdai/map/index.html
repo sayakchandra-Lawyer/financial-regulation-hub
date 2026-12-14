@@ -792,7 +792,7 @@ function renderHeader(){
     `<button class="stat" data-s="inforce" aria-pressed="false"><span class="dot" style="background:var(--st-inforce)"></span><b>${n("inforce")}</b> in force</button>`+
     `<button class="stat" data-s="amended" aria-pressed="false"><span class="dot" style="background:var(--st-amended)"></span><b>${n("amended")}</b> in force, amended</button>`+
     `<button class="stat" data-s="superseded" aria-pressed="false"><span class="dot" style="background:none;border:1.5px dashed var(--st-superseded);box-sizing:border-box"></span><b>${n("superseded")}</b> superseded</button>`+
-    `<button class="stat" data-s="unv" aria-pressed="false"><span class="tri"></span><b>${u}</b> with unverified items</button>`;
+    (u ? `<button class="stat" data-s="unv" aria-pressed="false"><span class="tri"></span><b>${u}</b> with unverified items</button>` : "");
   $("#stats").onclick = e => {
     const b = e.target.closest(".stat"); if (!b) return;
     const s = b.dataset.s;
