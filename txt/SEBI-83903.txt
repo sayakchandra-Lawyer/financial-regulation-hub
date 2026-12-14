@@ -1,0 +1,177 @@
+section: sebi
+date: 2026-12-03
+kind: Circular
+title: Additional measures to strengthen Business Continuity Plan (BCP) and Disaster Recovery (DR) of Market Infrastructure Institutions (MIIs)
+ref: HO/47/17/12(55)2026-MRD/POD4/I/27007/2026
+applies_to: All Stock Exchanges All Clearing Corporations All Depositories
+url: https://www.sebi.gov.in/legal/circulars/dec-2026/additional-measures-to-strengthen-business-continuity-plan-bcp-and-disaster-recovery-dr-of-market-infrastructure-institutions-miis-_83903.html
+pdf_url: https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796295889062.pdf
+file: SEBI-83903.txt
+======================================================================
+Circular  December 03, 2026
+
+HO/47/17/12(55)2026-MRD/POD4/I/27007/2026
+
+To,
+All Stock Exchanges
+All Clearing Corporations
+All Depositories
+
+Dear Sir/ Madam,
+
+           Subject: Additional measures to strengthen Business Continuity Plan
+          (BCP) and Disaster Recovery (DR) of Market Infrastructure Institutions
+
+                                                         (MIIs)
+
+A. Background
+1. The framework for BCP – DR for MIIs is stipulated in the following Circulars:
+
+    1.1. Clause 9.1 of Chapter 2 of Master Circular for Stock Exchanges and Clearing
+         Corporations dated December 30, 2024;
+
+    1.2. Clause 4.31 of Master Circular for Depositories dated December 03, 2024;
+    1.3. Clause 16.4 of Master Circular for Commodity Derivatives Segment dated
+
+         August 04, 2023;
+    1.4. Circular dated November 28, 2024 captioned “Business Continuity for
+
+         Interoperable Segments of Stock Exchanges”.
+2. There have been various learnings over time with regard to practices followed by
+
+    MIIs in the areas of DR drills, operational resilience, data recovery etc. Based on
+    the experience gained, representations received from MIIs and subsequent
+    discussions held with Technical Advisory Committee of SEBI, additional
+    enhancements are stipulated in the following three areas:
+    2.1. Shortening time for DR drills (Para 3 and 4 of the Circular);
+    2.2. Strengthening operational resilience at primary site/Primary Data Center
+
+         (PDC) of MIIs (Para 5 of the Circular) and;
+
+Page 1 of 5
+    2.3. Strengthening trade data recovery for Stock Exchange in case of disruption
+         (Para 6 and 7 of the Circular).
+
+B. Shortening time for DR Drills
+3. With an objective to enhance ease of conducting DR drills by MIIs, while increasing
+
+    efficacy of DR drills, following is stipulated:
+    3.1. The DR Drill shall involve initiating operations at Primary Site and switching
+
+         over operations to Disaster Recovery Site (DRS) intraday, after creating
+         disruption in operations at the primary site. Such DR drill shall be carried out
+         on a non-working day.
+    3.2. MII shall prepare exhaustive list of scenarios impacting their IT systems on the
+         basis of its system architecture and line of business. Further, MII shall prepare
+         a plan to test these scenarios in different drills over a period of time. This will
+         enhance the preparedness of MIIs to handle any issues with their IT systems
+         during live operations.
+    3.3. The drill shall involve running market operations for at least 4 hours, which
+         includes time taken to shift operations to DRS in compliance with SEBI
+         stipulated Recovery Time Objective (RTO) and Recovery Point Objective
+         (RPO).
+    3.4. All the scenarios of market operations shall be tested during the DR drill along
+         with simulation of real life load / participation.
+    3.5. MIIs shall formulate a Standard Operating Procedure (SOP) with respect to
+         stipulations prescribed under para 3.1. to para 3.4, covering various
+         operational modalities under the guidance of their SCOT.
+
+4. Considering that systems of Depositories remain operational and available to
+    market participants on all days, the aforesaid framework of DR drill on a non-
+    working day to switch operations to the DR site is not made applicable to them
+    (para 3.1 to 3.5). Depositories test the resilience of DR site by carrying out live
+    operations from DR sites. The comparable mechanism of DR drill for depositories
+
+                                                       Page 2 of 5
+    shall be stipulated after due consultations with Depositories / Depository
+    Participants.
+
+C. Strengthening operational resilience of Primary Site/PDC of MIIs
+5. With an objective to enhance operational resilience of MIIs, following is stipulated-
+
+    5.1. MIIs shall plan and regularly test the fault tolerance of their PDC / DRS to test
+         if a component / switch / server / etc. fails, the redundant component / switch /
+         server / etc. at the same site, automatically takes over operations, ensuring
+         business continuity.
+
+    5.2. MIIs shall proactively identify, document and monitor all boundary conditions/
+         upper limits / thresholds (such as configuration, table size, counter limits etc.)
+         to prevent disruptions in smooth operations through breach of such
+         conditions/limits. This is stipulated with the objective of proactively identifying
+         possible system bottlenecks as the activity / participation increases.
+
+    5.3. The comprehensive stress testing for MIIs, stipulated vide SEBI circulars dated
+         Dec 10, 2024 and Feb 11, 2026 requires stressing the existing load scenarios
+         to various multiples and observe the impact thereof. It is further stipulated that
+         the stress testing shall include stressing transactions volumes, orders
+         volumes, various master tables, existing table sizes, exchange matching
+         engine load, other non-transactional components etc. to holistically assess
+         system performance for scaled up activity level / load / database records
+         across various dimensions.
+
+    5.4. MIIs shall ensure adequacy of logging of errors at application / component level
+         and also prepare a ready reckoner for interpreting such errors. This is
+         stipulated with the objective of speeding up trouble shooting in case of
+         disruption of any component / software during ongoing market operations.
+
+    5.5. MIIs shall have periodic tests / alerts verifying component / application level
+         controls / configurations pertaining to IT systems of PDC and DRS to ensure
+         that there is no drift in the configuration / settings at individual component level.
+         This is stipulated with the objective of ensuring identical configuration / settings
+
+                                                       Page 3 of 5
+         between PDC and DRS as required and eliminate possibility of accidental
+         configuration mismatch.
+    5.6. MIIs shall formulate SOP with respect to stipulation prescribed under para 5.1.
+         to para 5.5 covering various operational modalities under the guidance of their
+         SCOT. The SOP shall also include periodicity of carrying out such examination
+         mentioned at Para 5.1 to 5.5, on an ongoing basis.
+
+D. Strengthening trade data recovery for Stock Exchange in case of any
+   disruption
+
+6. In case of disruption in operations of a Stock Exchange, the existing business
+    continuity protocol involves attempting recovery of trade data from Near Site (NS)
+    or DRS. It may be possible that the disruption scenario impacted replication to NS
+    or DRS of stock exchange.
+
+7. Considering that the connectivity arrangement between a Stock Exchange and a
+    CC is different from the link connectivity of a stock exchange with its NS / DRS, it
+    is stipulated that the Stock Exchanges shall put in place a framework to recover
+    the lost trade data from the CCs in case of disruption. This is stipulated with the
+    objective of providing an additional avenue to stock exchanges to recover lost trade
+    data in case of a disruption. Necessary SOPs shall be put in place by stock
+    exchanges / CCs in this regard.
+
+E. Implementation Time
+8. The timeline of implementation shall be as under:
+
+    8.1. Stipulations mentioned at Sections B and D shall be implemented within 3
+         months from date of issuance of this circular i.e by March 01, 2027. This shall
+         include necessary amendments to the relevant bye-laws/ rules and
+         regulations/ internal policies, preparing SOPs as required and updating the
+         Business Continuity Plan. Further, the SOPs mentioned at Para 3.5, 5.6 and 7
+         of the circulars shall follow annual review cycle, with modified SOPs coming
+         into force from start of ensuing financial year.
+
+                                                       Page 4 of 5
+8.2. Stipulations mentioned at Section C of the circular shall be implemented within
+     6 months from date of issuance of this circular i.e. by June 01, 2027.
+
+8.3. This circular is issued in exercise of the powers conferred under section 11(1)
+     of the Securities and Exchange Board of India Act 1992 read with
+     Regulation 51 of the Securities Contracts (Regulation) (Stock Exchanges
+     and Clearing Corporations) Regulations, 2018 and section 26(3) of the
+     Depositories Act, 1996 read with Regulation 97 of Securities and
+     Exchange Board of India (Depositories and Participants) Regulations, 2018
+     to protect the interests of investors in securities and to promote the
+     development of, and to regulate the securities market.
+                                                                                      Yours faithfully,
+                                                                                      Darshil D. Bhatt
+                                                                         Deputy General Manager
+                                                     Division of Policy and Development – 4
+                                                                 Market Regulation Department
+                                                                                     +91-22-26449735
+                                                                    Email: darshilb@sebi.gov.in
+
+                                                  Page 5 of 5

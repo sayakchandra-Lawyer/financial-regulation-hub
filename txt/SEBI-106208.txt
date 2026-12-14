@@ -1,0 +1,280 @@
+section: sebi
+date: 2026-12-10
+kind: Consultation paper
+title: Consultation Paper on Review of Financial Disincentives w.r.t Error Account Transactions
+url: https://www.sebi.gov.in/reports-and-statistics/reports/dec-2026/consultation-paper-on-review-of-financial-disincentives-w-r-t-error-account-transactions_106208.html
+pdf_url: https://www.sebi.gov.in/sebi_data/attachdocs/dec-2026/1796906927861.pdf
+deadline: December 31, 2026
+file: SEBI-106208.txt
+======================================================================
+Reports & Statistics
+ Reports & Statistics▼ 
+
+ Consultation Paper on Review of Financial Disincentives w.r.t Error Account Transactions Click here to provide your comments 
+
+Dec 10, 2026
+|
+
+Reports : 
+Reports for Public Comments
+
+ Click here to provide your comments " allowfullscreen webkitallowfullscreen>Consultation Paper on Review of Financial Disincentives w.r.t Error Account Transactions Click here to provide your comments
+
+===== [attached PDF] =====
+    Consultation Paper on Review of Financial Disincentives w.r.t Error
+                                    Account Transactions
+
+Background
+1. Paragraph 14 of Chapter 1 of Master Circular for Stock Exchanges and Clearing
+
+    Corporations dated December 30, 2024 (‘MSECC’) and paragraph 1.5 of SEBI Master
+    Circular for Commodity Derivatives Segment, dated August 04, 2023 (‘MCD’) pertain to
+    client code modification (CCM). The aforesaid framework on CCM prescribes a penalty
+    structure to curb suspected tax evasion practices in securities market. However, it also
+    allows waiver of penalty for modifications of client codes to rectify a genuine error in entry
+    of client code at the time of placing/ modifying the related order in all segments
+    (derivatives as well as cash). Genuine errors for this purpose are:
+    1.1. Error due to communication and/or punching or typing such that the original client
+
+          code/name and the modified client code/name are similar to each other.
+    1.2. Modification within relatives (‘Relative’ for this purpose would mean as defined under
+
+          Companies Act, 2013)
+
+2. Further, client code modifications within same PAN, those carried out from Market Makers
+    to Asset Management Companies (viz. associated ETF scheme(s)) and OTR (Obligation
+    Transfer Request) allocation across FPIs within the same Investment Manager are inter
+    alia proposed to be permitted without penalty along with enhancing waiver from penalty
+    for genuine errors for other cases from once in a quarter to once in a month per client
+    codes combination (proposed vide “Consultation Paper on Circular for Trading at Stock
+    Exchanges” dated January 09, 2026).
+
+3. Further, the CCM framework also contains provisions on Error Account. Designated Error
+    account of broker is intended to temporarily hold trades executed with genuine,
+    unintentional mistakes—such as wrong client codes, typographical errors etc.
+
+4. In respect of Error accounts, para 14.3.3.1 of MSECC and para 1.5.3 (i) of MCD, prescribe
+    the following:
+
+                                                                                                                      Page 1 of 7
+“Shifting of trades to the ‘Error account’ of broker would not be treated as modification of
+client code, provided that trades in ‘Error account’ are subsequently liquidated in the
+market and not shifted to some other code.”
+
+5. In this regard, revised financial disincentives have been applied by the Stock Exchanges
+    vide their circular dated April 17, 2026 on “Ease of Doing Business - Rationalization and
+    Standardization of penalties levied on Trading Members” for the following cases:
+    5.1. Liquidation of trade in "Error" account before transfer of trade in "Error" account
+    5.2. Transfer of both legs of trades to "Error" account, instead of transferring original trade
+         to error account, followed by liquidation from error account.
+
+Current market practices
+6. As observed from the information obtained from the exchanges, the current market
+
+    practices followed w.r.t sequencing of liquidation for error account transactions are
+    illustrated as under:
+    6.1. Instances where both buy and sell sides are having same client code and quantities
+
+         are set off amongst themselves and no liquidation is performed from the error account
+         directly:
+
+       Buy leg              Sell leg      Error   Practice
+                                          result
+100 shares bought     100 shares sold
+from client code A.  from client code A.  Cancels After netting off against each
+(Time – 10:00am)     (Time – 10:05am)       to 0. other, trades are transferred to
+                                                        error account later in the day
+
+6.2. Instances where both buy and sell sides are having different client codes and
+     quantities are set off amongst themselves and no liquidation is performed from the
+     error account directly:
+
+       Buy leg              Sell leg      Error   Practice
+                                          result
+100 shares bought     100 shares sold
+from client code A.  from client code B.  Cancels After netting off against each
+(Time – 10:00am)     (Time – 10:05am)       to 0. other, trades are transferred to
+                                                        error account later in the day
+
+                                                            Page 2 of 7
+6.3. Instances where partial buy side transaction (1st leg) is liquidated in the market from
+     the original client code and partial sell side transaction (2nd leg) is set off with another
+     client.
+
+Time   Code                   Action                 Qty                 Result
+10:00
+10:15  Client A               Buy                    100              Trades are
+10:20                                                            transferred to error
+11:00  Client B               Partial Sell           40          account later in the
+
+       Client A               Partial Sell           60                    day
+
+       A and B All legs shifted to Error                      -
+
+6.4. Liquidation of erroneous trade executed in Error account before actual transfer of the
+     erroneous trade to Error Account.
+
+       Buy leg                      Sell leg    Error result     Practice
+
+100 shares bought              100 shares sold  Cancels to 0     Liquidation trade executed
+from client code A.           from Error Code.                       in error code before
+(Time – 10:00am)              (Time – 10:05am)
+                                                                   transferring erroneous
+                                                                    trade to error account
+
+6.5. The current method which is prescribed and acceptable as per aforesaid circular of
+     Exchanges is as follows:
+
+     1. Error found             2. Shift to Error             3. Exit in market from
+  Wrong client, quantity       Designated account,                 Error Account
+or scrip at order entry etc.  disclosed to exchange
+                                                                Close out at live price
+                                                                  within the time limit
+
+                              4. Broker bears P&L
+
+                                                                                         Page 3 of 7
+Consultation with market participants
+7. Various representations have been received from the market participants, inter alia,
+
+    highlighting the following operational challenges and difficulties in complying with the
+    sequencing requirements for liquidation of trades from error account:
+
+Section Broad aspect      Operational Challenge
+
+                          Mid-execution errors in large baskets may take longer to
+
+7.1. Basket Execution correct via the mandatory two-step process, leading to
+      Errors              spread erosion, financial losses, and difficulties in
+
+                          squaring off before market close.
+
+7.2.  Genuine Netting     Simultaneously transferring both legs to the Error
+
+      Flagged as          Account for operational efficiency is incorrectly flagged
+
+      Violation           as a sequencing violation.
+
+7.3. Market Risk During The mandatory time gap between the two-step process exposes members to unmitigated price risk and direct
+      Mandatory Gap
+                          financial losses.
+
+7.4.  Margin Pre-         Members need to maintain standing margin buffers in
+                            Error Accounts to avoid short-allocation penalties,
+      Funding
+                          creating a financial burden, especially for high-volume
+      Requirement                                       baskets.
+
+7.5. Time Lag Between Delays may occur because client code changes (trading terminal) and CP code changes (separate system)
+      NSE and NCMS
+                          cannot be executed simultaneously.
+
+      Post-Market Errors  Late-day errors—like client rejections or excess
+
+7.6.  & Practical         executions identified aftermarket hours—cannot
+
+      Constraints         practically be resolved within the strict same-day CCM
+
+                          timeline.
+
+7.7. Therefore, the key issue is that transfer to the Error Account is an administrative
+     process at the end of stock broker, often involving internal controls and approvals
+     from the stock broker’s back office, whereas squaring off an erroneous position is an
+     immediate risk-management action by the dealers of the broker. Mandating the dealer
+     to wait for the administrative transfer may leave the broker exposed to the market risk
+     due to the erroneous trade being open.
+
+Regulatory Concerns
+8. Following regulatory concerns were observed in respect of liquidation of erroneous trades
+
+    from the designated error accounts:
+
+                                                                                                                      Page 4 of 7
+    8.1. Shifting of trades to error account is intended solely for addressing genuine mistakes
+         during order entry.
+
+    8.2. There are risks associated with misuse of error account including use of margin of
+         clients for execution of trade and profit/loss booked in the account of the broker
+         without intimation to client.
+
+    8.3. Even if the client is intimated for such shifting of trades, it may lead to disputes as well
+         as it is prone to oversight by the client. Further, the current regulatory practice of
+         addressing the risks at system level without relying on post facto sample based
+         discretionary supervisions needs to be maintained. The risk of such misuse is more
+         prominent in case of non-institutional client category.
+
+    8.4. Netting of erroneous trade with trade executed on another client code (i.e. linked to a
+         different PAN) may not be desirable as it would have tax evasion implications as
+         associated with client code modifications.
+
+    8.5. It is also understood that currently, in case liquidation trade is carried out from the
+         same client code, clients generally agree for profitable erroneous trades, however,
+         loss arising out of such erroneous trades are borne by the brokers. In case liquidation
+         is carried out from designated error account, both profit and loss on account of such
+         erroneous trades pertain to the broker.
+
+Deliberations of the Secondary Market Advisory Committee and Proposals:
+
+9. The representations received from market participants were examined and an agenda in
+    this regard was taken to Secondary Market Advisory Committee (SMAC) for its
+    deliberations and recommendation. The aforesaid agenda aimed at proposing a solution
+    towards removing any economic incentive through misuse of designated error accounts
+    of brokers while not permitting partial or complete liquidation of an erroneous trade against
+    another client code (i.e. linked to a different PAN).
+
+10. SMAC deliberated the proposals in detail in the meeting held on November 05, 2026. The
+    Committee, in principal agreed with the proposal and recommended that SEBI may take
+    it ahead. Based on the proposals taken to SMAC, considering the views expressed by the
+    committee members and further internal deliberations, following are proposed:
+
+                                                                                                                      Page 5 of 7
+10.1. For non-institutional trades, net profits accrued at the PAN level of each client
+     within the same symbol resulting from the liquidation of erroneous trades transferred
+     to the designated Error Account of broker on the same trading day shall be credited
+     to the Investor Protection Fund (IPF) of the respective stock exchange. However,
+     netting of profit and loss across symbols at client PAN level may be allowed only
+     between equity and equity derivatives segment for error account transactions keeping
+     in view the concerns of market participants pertaining to erroneous trades while
+     executing hedging, arbitrage strategies etc.
+
+10.2. Any net financial loss accrued at PAN level of each client from the execution
+     and subsequent liquidation of such erroneous trades as mentioned above shall be
+     borne exclusively by the broker which is also the case presently.
+
+    The above measures will alleviate the economic incentive associated with misuse of
+    error account transactions. In such case, sequencing of liquidation will not matter and
+    the broker can liquidate the erroneous trade as per its administrative convenience to
+    avoid any market risk.
+
+10.3. Keeping in view greater operational difficulties in case of institutional trades (ex-
+     basket execution errors etc.) and that institutional clients have generally stronger
+     safeguards to prevent misuse of their accounts, the above measures shall not be
+     applicable for institutional trades and erroneous institutional trade may be liquidated
+     in any sequence including before transferring it to designated error account without
+     any financial disincentives.
+
+10.4. For both institutional and non-institutional trades, partial or complete liquidation
+     of an erroneous trade against another client code (i.e. linked to a different PAN,
+     instances as described in paragraphs 6.2 and 6.3 above) may not be permitted to be
+     shifted to designated error account as they are non-genuine client code modifications.
+
+                                                                                                                 Page 6 of 7
+Public Comments:
+11. Questions for public comments:
+
+    11.1. Do you agree with the proposals at paragraph 10 above in the consultation
+         paper?
+
+    11.2. Any other comments or alternative method to address the issue.
+12. You may submit your comments / suggestions on the proposal along with rationale for the
+
+    same by December 31, 2026, by using the following link:
+    https://www.sebi.gov.in/sebiweb/publiccommentv2/PublicCommentAction.do?doPublicC
+    omments=yes
+13. Only in cases where you face any technical issue in submitting your comment along with
+    rationale through the web based public comments form, you may email to
+    mrd_pod3@sebi.gov.in with the subject: "Public Comments on Review of Financial
+    Disincentives w.r.t Error Account Transactions".
+
+                                                                                                                      Page 7 of 7
+
