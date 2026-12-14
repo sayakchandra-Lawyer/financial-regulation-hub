@@ -83,6 +83,9 @@
 .nb .it b{font-weight:500;max-width:56ch;overflow:hidden;text-overflow:ellipsis}
 .nb .it .w{font-size:12.5px;color:var(--muted)}
 .nb .it .x{width:12px;height:12px;color:var(--muted);flex:none}
+.nb .it{position:relative}.nb .it .ia{color:inherit;text-decoration:none;display:contents}.nb .it .ia::after{content:"";position:absolute;inset:0}
+.nb .it .ia:focus-visible b{outline:2px solid var(--accent);outline-offset:2px}
+.nb .it .xo{position:relative;z-index:1;display:inline-flex;padding:4px;margin:-4px;border-radius:4px}.nb .it .xo:hover .x{color:var(--accent-text)}
 .nb .ctl{display:flex;align-items:center;gap:6px;padding:0 10px;border-left:1px solid var(--line);flex:none}
 .nb .ctl .iconbtn{width:32px;height:32px}
 .nb .ctl a{font-size:13px;padding:0 6px;white-space:nowrap}
@@ -671,18 +674,19 @@
     const seenUrl = new Set(own.map(o => o.u.url).filter(Boolean)), seenT = new Set(own.map(o => norm(o.u.title)));
     const all = [
       ...own.map(({ k, u }) => ({ k, kind: u.kind, title: u.title, date: String(u.date), href: `${secs[k].href}#changes/${encodeURIComponent(u.id)}`, ext: false })),
-      ...feed.filter(f => secs[f.reg] && !seenUrl.has(f.url) && !seenT.has(norm(f.title))).map(f => ({ k: f.reg, kind: f.kind, title: f.title, date: f.date, time: f.time, href: f.url, ext: true }))
+      ...feed.filter(f => secs[f.reg] && !seenUrl.has(f.url) && !seenT.has(norm(f.title))).map(f => ({ k: f.reg, kind: f.kind, title: f.title, date: f.date, time: f.time, href: "latest/#n=" + encodeURIComponent(f.url), src: f.url, ext: true }))
     ].filter(x => x.date <= today).sort((a, b) => (b.date + (b.time || "")).localeCompare(a.date + (a.time || "")));
     const win = all.filter(x => x.date >= from);
     const yday = new Date(Date.parse(today) - 864e5).toISOString().slice(0, 10);
     const rel = s => s === today ? "Today" : s === yday ? "Yesterday" : fmtDate(s, false);
     const ext = `<svg class="x" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5"/></svg>`;
-    const item = (x, dup) => `<a class="it" style="--c:var(--${x.k})" href="${esc(x.href)}"${x.ext ? ` target="_blank" rel="noopener" title="Opens on the ${esc(NAME[x.k])} website"` : ""}${dup ? ` tabindex="-1" aria-hidden="true"` : ""}><span class="d"></span><span class="r">${esc(NAME[x.k])}</span><span class="w">${esc(trunc(x.kind, 40))}</span><b>${esc(x.title)}</b><span class="w dt">${rel(x.date)}</span>${x.ext ? ext : ""}</a>`;
+    /* the title opens the short note on this site; the small arrow opens the regulator's own page */
+    const item = (x, dup) => `<div class="it" style="--c:var(--${x.k})"${dup ? ` aria-hidden="true" inert` : ""}><span class="d"></span><span class="r">${esc(NAME[x.k])}</span><span class="w">${esc(trunc(x.kind, 40))}</span><a class="ia" href="${esc(x.href)}"><b>${esc(x.title)}</b></a><span class="w dt">${rel(x.date)}</span>${x.ext ? `<a class="xo" href="${esc(x.src)}" target="_blank" rel="noopener" title="Official headline on the ${esc(NAME[x.k])} website" aria-label="Official headline on the ${esc(NAME[x.k])} website">${ext}</a>` : ""}</div>`;
     const lbl = c => `<div class="nbl"><span class="live" aria-hidden="true"></span>Latest <span class="tag">· last 2 working days</span></div>`;
     el.classList.remove("mv", "paused");
     if (!win.length) {
       const L = all[0]; if (!L) { el.hidden = true; return; }
-      el.innerHTML = lbl(0) + `<div class="empty">Nothing new in the last 2 working days. Most recent: <a class="lnk" href="${esc(L.href)}"${L.ext ? ` target="_blank" rel="noopener"` : ""}>${esc(NAME[L.k])} · ${esc(trunc(L.title, 90))}</a> (${fmtDate(L.date, false)}). <a class="lnk" href="latest/">All latest changes&nbsp;→</a></div>`;
+      el.innerHTML = lbl(0) + `<div class="empty">Nothing new in the last 2 working days. Most recent: <a class="lnk" href="${esc(L.href)}">${esc(NAME[L.k])} · ${esc(trunc(L.title, 90))}</a> (${fmtDate(L.date, false)}). <a class="lnk" href="latest/">All latest changes&nbsp;→</a></div>`;
       el.hidden = false; return;
     }
     /* every update in the window, newest first, rolling upward on its own; hover, focus or the pause button stops it */
