@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-14",
   "window_from": "2026-01-01",
-  "window_to": "2026-12-03",
+  "window_to": "2026-12-14",
   "entities": [
    {
     "key": "ibu",
@@ -32,6 +32,74 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-12-11-ODICMI",
+   "date": "2026-12-11",
+   "kind": "Circular",
+   "title": "No separate IFSCA approval for each overseas direct investment in an IFSC capital market intermediary",
+   "ref": "F. No. IFSCA-CMIR/63/2026-CMIR",
+   "url": "https://ifsca.gov.in/CommonDirect/DownloadFile?id=fc2cfb582037f82d92801abc7778f04d&fileName=Circular_Clarification_regarding_approval_requirement_on_Overseas_Direct_Investment_made_in_Capital_Market_Intermediaries__20261211_0629.pdf",
+   "effective": "2026-12-11",
+   "instrument": "",
+   "applies": "Indian financial services entities investing in capital market intermediaries registered with IFSCA.",
+   "changes": [
+    "Clarifies when an Indian entity engaged in financial services needs IFSCA approval or a no-objection certificate for an ODI transaction in an IFSC capital market intermediary under the Overseas Investment Rules."
+   ],
+   "impact": {
+    "cmi": {
+     "level": "Low",
+     "text": "Fewer approvals for group investment into IFSC intermediaries."
+    }
+   },
+   "actions": [],
+   "weight": 1
+  },
+  {
+   "id": "U-2026-12-10-GAP",
+   "date": "2026-12-10",
+   "kind": "Consultation paper",
+   "title": "Consultation on additional safeguards for Global Access Providers and Introducing Brokers",
+   "ref": "F. No. IFSCA-DSI/12/2025-Capital Markets",
+   "url": "https://ifsca.gov.in/CommonDirect/DownloadFile?id=fc2cfb582037f82d92801abc776bc292&fileName=Consultation_Paper_on_Additional_Safeguards_for_Global_Access_Providers_and_Introducing_Brokers_in_IFSC_20261210_0351.pdf",
+   "effective": "",
+   "instrument": "",
+   "applies": "Global Access Providers and Introducing Brokers in IFSC.",
+   "changes": [
+    "Proposes uniform client safeguards: multi-factor authentication, geo-location limits, client notifications, device binding, a kill switch and account limits, and clarifies responsibility for adverts by introducing brokers."
+   ],
+   "impact": {
+    "cmi": {
+     "level": "Low",
+     "text": "Platforms giving access to overseas markets would need these controls once final."
+    }
+   },
+   "actions": [],
+   "weight": 1
+  },
+  {
+   "id": "U-2026-12-04-REINV",
+   "date": "2026-12-04",
+   "kind": "Consultation paper",
+   "title": "Consultation: let treasury centres buy and sell goods in their own name for re-invoicing",
+   "ref": "No. IFSCA/24/2024-Banking",
+   "url": "https://ifsca.gov.in/CommonDirect/DownloadFile?id=fc2cfb582037f82d92801abc774202f5&fileName=Approved_Public_Consultation_Reinvoicing_definition_04_12_26_20261204_0234.pdf",
+   "effective": "",
+   "instrument": "",
+   "applies": "Finance companies and finance units set up as Global or Regional Corporate Treasury Centres.",
+   "changes": [
+    "Follows the November 2026 notifications treating commodity trading as a financial service in IFSC.",
+    "Proposes to revise the definition of re-invoicing so the treasury centre may buy and sell goods in its own name.",
+    "Comments by 26-12-2026."
+   ],
+   "impact": {
+    "fc": {
+     "level": "Medium",
+     "text": "Treasury centres could run re-invoicing as principal; check structures and comment by 26-12-2026."
+    }
+   },
+   "actions": [],
+   "weight": 2
+  },
   {
    "id": "U-2026-11-30-DIGIADV",
    "date": "2026-11-30",

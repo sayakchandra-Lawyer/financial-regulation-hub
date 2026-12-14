@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-14",
   "window_from": "2026-09-01",
-  "window_to": "2026-12-03",
+  "window_to": "2026-12-14",
   "entities": [
    {
     "key": "equity",
@@ -32,6 +32,54 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-12-10-ERRACC",
+   "date": "2026-12-10",
+   "kind": "Consultation paper",
+   "title": "Consultation on review of penalties for client code modification and error account trades",
+   "ref": "",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/reports/dec-2026/consultation-paper-on-review-of-financial-disincentives-w-r-t-error-account-transactions_106208.html",
+   "effective": "",
+   "instrument": "",
+   "applies": "Stock brokers, stock exchanges and clearing corporations.",
+   "changes": [
+    "SEBI proposes to review the financial disincentives on client code modifications and transfers to error accounts, which today allow waivers only for listed genuine errors."
+   ],
+   "impact": {
+    "broker": {
+     "level": "Low",
+     "text": "Possible change to penalties on error-account trades; no rule has changed yet."
+    }
+   },
+   "actions": [],
+   "weight": 1
+  },
+  {
+   "id": "U-2026-12-10-ERP",
+   "date": "2026-12-10",
+   "kind": "Consultation paper",
+   "title": "Consultation on a separate regulatory framework for ESG rating providers",
+   "ref": "",
+   "url": "https://www.sebi.gov.in/reports-and-statistics/reports/dec-2026/consultation-paper-on-review-of-the-regulatory-framework-for-esg-rating-providers_106200.html",
+   "effective": "",
+   "instrument": "",
+   "applies": "ESG rating providers; listed issuers that are rated by them.",
+   "changes": [
+    "Proposes stand-alone SEBI (ESG Rating Providers) Regulations to replace Chapter IVA of the Credit Rating Agencies Regulations, with operational rules to follow by circular."
+   ],
+   "impact": {
+    "equity": {
+     "level": "Low",
+     "text": "For information; no change to issuer obligations proposed."
+    },
+    "debt": {
+     "level": "Low",
+     "text": "Same."
+    }
+   },
+   "actions": [],
+   "weight": 1
+  },
   {
    "id": "U-2026-12-02-UNREG",
    "date": "2026-12-02",

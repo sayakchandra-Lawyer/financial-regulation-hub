@@ -1,8 +1,8 @@
 {
  "meta": {
-  "as_of": "2026-12-03",
+  "as_of": "2026-12-14",
   "window_from": "2026-11-01",
-  "window_to": "2026-12-03",
+  "window_to": "2026-12-14",
   "entities": [
    {
     "key": "UL NBFC",
@@ -17,6 +17,193 @@
   ]
  },
  "updates": [
+  {
+   "id": "U-2026-12-11-GRDRAFT",
+   "date": "2026-12-11",
+   "kind": "Draft Amendment Directions (for comment)",
+   "title": "Draft amendments on internal grievance redress: one framework for the whole life of a complaint",
+   "ref": "Press Release 2026-2027/1709",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64187",
+   "effective": "",
+   "instrument": "MD-RBC",
+   "applies": "Drafts for each class of regulated entity, including NBFCs. HFCs are not named in the release.",
+   "changes": [
+    "Amends the Responsible Business Conduct Directions to cover a complaint from lodging to closure.",
+    "Themes: governance and accountability, easier lodging and tracking, timely and better-quality resolution, public disclosures, preventing repeat grievances and help for vulnerable customers.",
+    "Comments by 01-01-2027 through Connect 2 Regulate or by email."
+   ],
+   "impact": {
+    "UL NBFC": {
+     "level": "Medium",
+     "text": "Grievance policy, complaint system, escalation to the Internal Ombudsman and disclosures may need changes once final."
+    },
+    "HFC": {
+     "level": "Low",
+     "text": "Not named in the release; watch whether the final text extends to HFCs."
+    }
+   },
+   "actions": [
+    "Compare the NBFC draft with the grievance redress policy, complaint system and disclosures.",
+    "Send comments by 01-01-2027 if needed."
+   ],
+   "weight": 2
+  },
+  {
+   "id": "U-2026-12-10-ACQDRAFT",
+   "date": "2026-12-10",
+   "kind": "Draft Amendment Directions (for comment)",
+   "title": "Draft amendments to the NBFC rules on acquisition of shareholding or control",
+   "ref": "Press Release 2026-2027/1693",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64171",
+   "effective": "",
+   "instrument": "MD-ACQ",
+   "applies": "NBFCs, and anyone planning to acquire a significant stake in or control of an NBFC.",
+   "changes": [
+    "RBI proposes changes to the Directions on acquisition of shareholding or control in NBFCs, aiming for clearer rules, a streamlined approval framework and fit and proper shareholders.",
+    "Draft title: Reserve Bank of India (Non-Banking Financial Companies – Acquisition of Shareholding or Control) Amendment Directions, 2026.",
+    "Comments by 31-12-2026 through Connect 2 Regulate or by email."
+   ],
+   "impact": {
+    "UL NBFC": {
+     "level": "High",
+     "text": "Prior-approval triggers, timelines and fit and proper checks on shareholders may change; relevant to any planned stake sale, merger or group restructuring."
+    },
+    "HFC": {
+     "level": "High",
+     "text": "Same, where the HFC follows the change-of-control rules."
+    }
+   },
+   "actions": [
+    "Read the draft against any pending or planned change in shareholding, control or management.",
+    "Send comments by 31-12-2026 if needed."
+   ],
+   "weight": 3
+  },
+  {
+   "id": "U-2026-12-10-RAAI",
+   "date": "2026-12-10",
+   "kind": "Guidance",
+   "title": "Guidance on Responsible Adoption of Artificial Intelligence in the financial sector (voluntary)",
+   "ref": "RBI/2026-27/327; CO.FD.PSD.No.S208/08-13-193/2026-2027",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0",
+   "effective": "2026-12-10",
+   "instrument": "",
+   "applies": "Entities involved in AI-enabled financial services, including regulated entities, FinTechs, technology service providers and AI model developers.",
+   "changes": [
+    "Voluntary, non-prescriptive guidance built on seven principles (Sutras), covering the AI lifecycle, third-party AI, generative and agentic AI, customer protection, security and assurance.",
+    "Expects a Board-approved AI strategy and policy, oversight scaled to the risk tier of each use, and an inventory of AI systems.",
+    "Customers should be told when they deal with an AI system; reliance on a third party does not reduce the entity's accountability."
+   ],
+   "impact": {
+    "UL NBFC": {
+     "level": "Medium",
+     "text": "Not binding, but a clear signal of supervisory expectations for AI in credit, collections and customer service."
+    },
+    "HFC": {
+     "level": "Medium",
+     "text": "Same."
+    }
+   },
+   "actions": [
+    "Map where AI is used and check it against the guidance.",
+    "Consider a Board-approved AI policy and an AI inventory."
+   ],
+   "weight": 2
+  },
+  {
+   "id": "U-2026-12-08-IRDDRAFT",
+   "date": "2026-12-08",
+   "kind": "Draft Amendment Directions (for comment)",
+   "title": "Draft harmonised rules on disclosure of interest rates on loans, including microfinance",
+   "ref": "Press Release 2026-2027/1672",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64150",
+   "effective": "",
+   "instrument": "MD-RBC",
+   "applies": "All regulated entities; separate drafts for banks, for NBFCs and All India Financial Institutions, and for HFCs.",
+   "changes": [
+    "Nine draft amendments to the Responsible Business Conduct Directions set one framework for disclosing interest rates on loans.",
+    "Reviews the existing loan interest-rate disclosure instructions and the microfinance disclosure instructions.",
+    "Comments by 29-12-2026 through Connect 2 Regulate or by email."
+   ],
+   "impact": {
+    "UL NBFC": {
+     "level": "Medium",
+     "text": "Rate disclosures, key facts statements, website and loan documents may need changes once final."
+    },
+    "HFC": {
+     "level": "Medium",
+     "text": "Same, under the HFC draft."
+    }
+   },
+   "actions": [
+    "Compare the NBFC or HFC draft with current rate disclosures and the interest rate policy.",
+    "Send comments by 29-12-2026 if needed."
+   ],
+   "weight": 2
+  },
+  {
+   "id": "U-2026-12-04-MPC",
+   "date": "2026-12-04",
+   "kind": "Monetary policy",
+   "title": "Repo rate raised by 50 basis points to 6.00%",
+   "ref": "Press Release 2026-2027/1638",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+   "effective": "2026-12-04",
+   "instrument": "",
+   "applies": "Monetary policy decision; LAF rates apply to banks and other LAF participants.",
+   "changes": [
+    "The Monetary Policy Committee raised the repo rate by 50 basis points to 6.00%; SDF 5.75%, MSF and Bank Rate 6.25%.",
+    "Stance of calibrated tightening retained. CPI inflation for 2026-27 projected at 5.3% and GDP growth at 7.5%."
+   ],
+   "impact": {
+    "UL NBFC": {
+     "level": "Medium",
+     "text": "Bank borrowing, bond and CP costs are likely to rise; floating-rate loan resets and ALM assumptions need review."
+    },
+    "HFC": {
+     "level": "Medium",
+     "text": "Same; home loan rate resets and borrower notices."
+    }
+   },
+   "actions": [
+    "Review cost of funds, pricing of new loans and floating-rate resets.",
+    "Check interest rate risk limits and borrower communication on rate changes."
+   ],
+   "weight": 3
+  },
+  {
+   "id": "U-2026-12-03-MRM",
+   "date": "2026-12-03",
+   "kind": "Guidance",
+   "title": "Final guidance on model risk management, including AI and third-party models",
+   "ref": "Press Release 2026-2027/1635",
+   "url": "https://www.rbi.org.in/scripts/bs_viewcontent.aspx?Id=5240",
+   "effective": "2026-12-03",
+   "instrument": "",
+   "applies": "Regulated entities including NBFCs in the Base, Middle, Upper and Top Layers; applies to all models, built in-house or bought from third parties.",
+   "changes": [
+    "Final version of the June 2026 draft. Sets broad expectations for managing risks from models used for credit, pricing, liquidity, fraud and customer service, including AI models.",
+    "A Board-approved model risk management policy, risk-based tiering of models, a model inventory, independent validation, approval and ongoing monitoring.",
+    "Validation findings go to the Board risk committee or model risk committee within three months; contracts for third-party models need documentation, audit rights and exit arrangements.",
+    "Rule-based tools with fixed logic are not models, but scoring tools that infer outcomes from data (such as probability-of-default scores) are."
+   ],
+   "impact": {
+    "UL NBFC": {
+     "level": "High",
+     "text": "Credit scoring, pricing, ALM and collection models need a policy, inventory, tiering and validation; vendor contracts may need new clauses."
+    },
+    "HFC": {
+     "level": "High",
+     "text": "Same."
+    }
+   },
+   "actions": [
+    "Build an inventory of models in use and tier them by risk.",
+    "Adopt a Board-approved model risk policy and plan validation of material models.",
+    "Review contracts for third-party and AI models."
+   ],
+   "weight": 3
+  },
   {
    "id": "U-2026-12-02-DEPDRAFT",
    "date": "2026-12-02",
