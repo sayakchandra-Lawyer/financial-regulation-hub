@@ -4,7 +4,7 @@ official headline in news.json, into summaries.json.
 
 Notes already in summaries.json are never overwritten, so a note written or
 corrected by hand stays. For a new item the script reads the regulator's own
-page and asks Claude (Haiku) for a plain-language note. With no
+page and asks Claude (Opus 5.5) for a plain-language note. With no
 ANTHROPIC_API_KEY set it does nothing, and the Latest changes page shows the
 headline with a link to the official text instead.
 
@@ -18,7 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NEWS = os.path.join(ROOT, "news.json")
 OUT = os.path.join(ROOT, "summaries.json")
 KEEP_DAYS = 120
-MODEL = "claude-haiku-5-5"
+MODEL = "claude-opus-5-5"
 
 SYSTEM = """You write short notes on Indian financial regulatory updates for compliance and legal teams at NBFCs, housing finance companies (HFCs) and other regulated entities.
 
@@ -49,11 +49,11 @@ def page_text(url):
 
 def note(client, item, text):
     msg = client.messages.create(
-        model=MODEL, max_tokens=2000, system=SYSTEM,
-        output_config={"format": {"type": "json_schema", "schema": SCHEMA}},
+        model=MODEL, max_tokens=16000, system=SYSTEM,
+        output_config={"effort": "medium", "format": {"type": "json_schema", "schema": SCHEMA}},
         messages=[{"role": "user", "content": f"Headline: {item['title']}\nType: {item.get('kind', '')}\nDate: {item.get('date', '')}\n\nOfficial text:\n{text}"}],
     )
-    if msg.stop_reason != "end_turn":
+    if msg.stop_reason != "end_turn":           # refusal or cut off: no note, the page shows the official link instead
         raise RuntimeError(f"stopped: {msg.stop_reason}")
     out = json.loads(next(b.text for b in msg.content if b.type == "text"))
     return {k: re.sub(r"\s+", " ", out[k]).strip() for k in ("about", "impact", "todo")}
