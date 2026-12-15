@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-14T12:07+05:30",
+ "updated": "2026-12-16T02:12+05:30",
  "items": [
+  {
+   "reg": "rbi",
+   "kind": "Press release",
+   "title": "RBI Issues Amendment Directions on ‘Branch Authorisation’",
+   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64201",
+   "date": "2026-12-15",
+   "time": "19:20"
+  },
+  {
+   "reg": "rbi",
+   "kind": "Notification",
+   "title": "Swap Facility for FCNR (B) Deposits",
+   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13786&Mode=0",
+   "date": "2026-12-15",
+   "time": "17:05"
+  },
   {
    "reg": "rbi",
    "kind": "Press release",
@@ -56,70 +72,6 @@
    "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13780&Mode=0",
    "date": "2026-12-08",
    "time": "09:15"
-  },
-  {
-   "reg": "rbi",
-   "kind": "Press release",
-   "title": "RBI invites public comments on the draft Framework for Issuance of Bonds by banks",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64132",
-   "date": "2026-12-04",
-   "time": "19:20"
-  },
-  {
-   "reg": "rbi",
-   "kind": "Directions",
-   "title": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
-   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13779&Mode=0",
-   "date": "2026-12-04",
-   "time": "17:40"
-  },
-  {
-   "reg": "rbi",
-   "kind": "Directions",
-   "title": "Reserve Bank of India (Non-resident Investment in Debt Instruments) Directions, 2026",
-   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13778&Mode=0",
-   "date": "2026-12-04",
-   "time": "17:40"
-  },
-  {
-   "reg": "rbi",
-   "kind": "Notification",
-   "title": "Penal Interest on shortfall in CRR and SLR requirements - Change in Bank Rate",
-   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13777&Mode=0",
-   "date": "2026-12-04",
-   "time": "15:55"
-  },
-  {
-   "reg": "rbi",
-   "kind": "Notification",
-   "title": "Standing Liquidity Facility for Primary Dealers",
-   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13776&Mode=0",
-   "date": "2026-12-04",
-   "time": "11:20"
-  },
-  {
-   "reg": "rbi",
-   "kind": "Notification",
-   "title": "Liquidity Adjustment Facility- Change in rates",
-   "url": "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13775&Mode=0",
-   "date": "2026-12-04",
-   "time": "11:05"
-  },
-  {
-   "reg": "rbi",
-   "kind": "Press release",
-   "title": "Statement on Developmental and Regulatory Policies December 4, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64118",
-   "date": "2026-12-04",
-   "time": "10:30"
-  },
-  {
-   "reg": "rbi",
-   "kind": "Press release",
-   "title": "Monetary Policy Statement, 2026-27 Resolution of the Monetary Policy Committee December 2 to 4, 2026",
-   "url": "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64116",
-   "date": "2026-12-04",
-   "time": "10:20"
   }
  ]
 }
