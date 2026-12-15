@@ -2,7 +2,7 @@
  "meta": {
   "title": "Key judgments for financial services",
   "as_of": "2026-11-30",
-  "count": 145,
+  "count": 181,
   "sectors": [
    {
     "key": "lending",
@@ -604,6 +604,144 @@
    "area": "arb"
   },
   {
+   "id": "HARI-DUTTA",
+   "title": "Hari Dutta Sharma v. State of U.P.",
+   "court": "Supreme Court",
+   "date": "2026-09-16",
+   "neutral_citation": "2026 INSC 998",
+   "report_citation": "[2026] 10 SCR 132",
+   "case_no": "Civil Appeal No. 12950 of 2026",
+   "bench": "Pamidighantam Sri Narasimha and Alok Aradhe JJ.",
+   "topic": "Vehicle repossession, RBI recovery guidelines and compensation",
+   "sectors": [
+    "lending"
+   ],
+   "issue": "Was a vehicle financier's night time repossession of a truck without notice, and its sale, unauthorised and arbitrary in light of RBI guidelines on recovery practices and the repossession clause in the loan agreement?",
+   "holding": [
+    "A financier's right to repossess a financed vehicle is a matter of contract and may be exercised unless the contract is unconscionable or opposed to public policy, but because it operates outside court supervision it must be construed with great circumspection.",
+    "Directions issued by RBI under section 35-A of the Banking Regulation Act possess statutory force and bind banking companies; the Court treated the RBI guidelines on recovery as carrying statutory force against the NBFC lender.",
+    "Article 11 of the loan agreement was neither in line with the RBI guidelines nor the Indian Contract Act: it ended the borrower's rights ipso facto without notice, let agents enter any place, laid down no procedure for taking possession or sale, and let the lender waive notice at its discretion.",
+    "No seven day notice under Article 11(a)(i) was issued, so the right to repossess never accrued; seizure at about 1 a.m. by breaking the steering lock was not peaceful and bore the marks of goonda-ism condemned in Prakash Kaur.",
+    "The sale was not set aside, but the lender's action violated Articles 14 and 21; it was directed to close the loan accounts, refund the sale price of Rs 4,50,000 with 6% interest, pay Rs 10,00,000 compensation and costs of Rs 50,000.",
+    "The High Court's dismissal for delay was unsustainable, as the borrower had lodged an FIR the same day and pursued a criminal complaint believing the truck stolen.",
+    "RBI's guidelines on recovery have existed only on paper; RBI was directed to take effective steps to secure genuine compliance by NBFCs and Scheduled Commercial Banks alike."
+   ],
+   "impact": [
+    "Lenders and NBFCs financing vehicles or other movable assets should review repossession clauses for a notice period, a defined possession and sale procedure, a final chance to repay and limits on waiving notice.",
+    "Recovery agent conduct (night seizures, force, no signed possession memorandum) can lead to the repossession being treated as unauthorised, with compensation and refund of sale proceeds.",
+    "The ten point framework in para 21 is likely to be cited by borrowers and by RBI supervision; expect closer RBI scrutiny of recovery practices."
+   ],
+   "statutes": [
+    "Banking Regulation Act, 1949, s. 35-A",
+    "Indian Contract Act, 1872",
+    "Constitution of India, Arts. 14, 21",
+    "Code of Criminal Procedure, 1973, s. 156(3)"
+   ],
+   "links": [
+    {
+     "section": "laws",
+     "id": "ACT-ICA",
+     "label": "Indian Contract Act: guarantee, indemnity, pledge, lien",
+     "href": "../other-laws/#d/ACT-ICA"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2026/english/2026_10_132_153_EN.pdf",
+   "facts": "The borrower took a commercial vehicle loan from Cholamandalam Investment and Finance Company for a truck and defaulted. On 9 April 2023 the truck was taken at about 1 a.m. by breaking its steering lock, without notice, and sold on 31 August 2023 for Rs 4,50,000. The Allahabad High Court dismissed his writ petition for delay.",
+   "forum": "sc",
+   "area": "recovery"
+  },
+  {
+   "id": "TRUPTI-MEHTA",
+   "title": "Kotak Mahindra Bank Ltd v. Trupti Sanjay Mehta",
+   "court": "Supreme Court",
+   "date": "2026-09-02",
+   "neutral_citation": "2026 INSC 943",
+   "report_citation": "[2026] 9 SCR 369",
+   "case_no": "Civil Appeal No. 8531 of 2015 with Civil Appeal Nos. 12161 and 12162 of 2026",
+   "bench": "Sanjay Kumar and Sanjeev Sachdeva JJ.",
+   "topic": "SARFAESI for loans a bank buys from a non-notified NBFC",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Can a bank use the SARFAESI Act to recover a secured loan it took over from an NBFC that was not a notified financial institution when the loan was made?",
+   "holding": [
+    "Once a claim is live and owing, the SARFAESI Act is available as and when it becomes applicable to the institution holding the loan. When a bank under section 2(1)(c), to which the Act already applies, acquires a non-performing secured loan from an entity outside the Act, the loan at once becomes a secured debt that the bank can enforce under the Act. It makes no difference whether the institution or only the loan comes within the Act.",
+    "Following M.D. Frozen Foods and Indiabulls, borrowers cannot nit-pick the definitions in section 2(1) to escape SARFAESI recovery. Their argument would give borrowers of non-notified NBFCs a greater freedom to default and had no legal foundation.",
+    "The Bombay High Court was wrong to hold otherwise in the Mehtas' case. Its judgment and the DRT and Appellate Tribunal orders were set aside, and the borrowers' securitisation application was restored for decision on its other grounds, on a further deposit of Rs. 25 lakh.",
+    "In the connected appeals, the bank was entitled to take possession under section 14 against the other borrowers, and the Bombay High Court's later decision that the issue was covered by M.D. Frozen Foods and Indiabulls was upheld."
+   ],
+   "impact": [
+    "Lenders: banks that buy secured loan books or NPAs from NBFCs outside the SARFAESI Act can enforce the security under the Act, which supports a secondary market in stressed assets.",
+    "HFCs and NBFCs: the purchaser's SARFAESI status, not the originator's, decides whether the Act is available; borrowers cannot resist enforcement on the ground that the original lender was not notified.",
+    "No direct effect on insurers, mutual funds or brokers beyond their role as lenders or purchasers of loan portfolios."
+   ],
+   "statutes": [
+    "SARFAESI Act, 2002, ss. 2(1)(c), 2(1)(m)(iv), 13(2), 13(4), 14",
+    "Banking Regulation Act, 1949"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "ACT-SARFAESI",
+     "label": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act",
+     "href": "../rbi/#d/ACT-SARFAESI"
+    }
+   ],
+   "status": "Current",
+   "status_note": "The loans were made and assigned to the bank in 2012 and 2013, before the NBFC that made them was itself notified as a financial institution under section 2(1)(m)(iv) on 27.08.2018.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2026/english/2026_9_369_390_EN.pdf",
+   "facts": "A borrower took a home loan from an NBFC that was not then a notified financial institution under the SARFAESI Act. Kotak Mahindra Bank took over the loan account in 2012 and enforced the mortgage under sections 13 and 14. The DRT, the Appellate Tribunal and the Bombay High Court held that the bank could not use the Act for a debt assigned by a lender outside it. Two connected appeals by other borrowers of the same NBFC raised the same point.",
+   "forum": "sc",
+   "area": "security"
+  },
+  {
+   "id": "NILESH-SHAH",
+   "title": "Nilesh Shah v. SEBI",
+   "court": "Supreme Court",
+   "date": "2026-07-13",
+   "neutral_citation": "2026 INSC 681",
+   "report_citation": "[2026] 8 SCR 160",
+   "case_no": "Civil Appeal No. 6529 of 2026 with Civil Appeal Nos. 4681 and 6527 of 2026",
+   "bench": "Dipankar Datta and Satish Chandra Sharma JJ.",
+   "topic": "Mutual funds: FMP maturity and no-loss defence",
+   "sectors": [
+    "mf"
+   ],
+   "issue": "Can an AMC that delayed full redemption of close-ended schemes beyond maturity escape penalty because unitholders suffered no loss and in fact gained?",
+   "holding": [
+    "No. The Mutual Funds Regulations make no distinction between a breach that results in profit and one that results in loss. Market integrity is paramount, so profit or loss to investors is irrelevant to whether a breach occurred, and the investors' gain cannot be used as a shield against penalty.",
+    "Under regulations 33(4) and 39(1), a close-ended scheme must be fully redeemed and wound up at maturity unless it is rolled over with disclosure to unitholders, filing with SEBI and written consent. No roll over was notified, so the breach was clear. It is no defence that complying would have caused loss.",
+    "The AMC could not rely on the SEBI circular of 28 December 2018 on segregated portfolios without following its procedure, including provision in the Scheme Information Document. Regulation 33(4) requires information to unitholders and SEBI, and SEBI was told only after maturity.",
+    "Investment in the Essel group debentures lacked due diligence under regulation 25(16) and the Fifth Schedule. The trustee had to assess the course independently, and the fund managers' penalties were not waived. All appeals were dismissed with costs of Rs. 30 lakh and Rs. 20 lakh on the AMC and the trustee."
+   ],
+   "impact": [
+    "AMCs must redeem fixed maturity plans on the maturity date or follow the roll over or segregation procedure exactly; a credit event in the portfolio does not justify holding back redemption money, however good the intention.",
+    "Trustees and senior fund managers are personally exposed to penalties where they go along with an AMC's departure from the regulations, and a no-loss outcome will not reduce the penalty."
+   ],
+   "statutes": [
+    "SEBI (Mutual Funds) Regulations, 1996, regs. 25(16), 33(4), 39(1), Fifth Schedule",
+    "Securities and Exchange Board of India Act, 1992, ss. 11(1), 11B, 15D(b), 15HB, 15Z",
+    "SEBI circular SEBI/HO/IMD/DF2/CIR/P/2018/160 dated 28 December 2018 (segregated portfolio)"
+   ],
+   "links": [
+    {
+     "section": "sebi",
+     "id": "REG-MF-OLD",
+     "label": "Mutual Funds Regulations 1996",
+     "href": "../sebi/#d/REG-MF-OLD"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2026/english/2026_8_160_184_EN.pdf",
+   "facts": "Six Kotak Mahindra Mutual Fund fixed maturity plans maturing in April and May 2019 had invested Rs. 266 crore in zero coupon debentures of Essel group companies, backed by a pledge of Zee Entertainment shares. When the share cover fell, the AMC agreed with other lenders to extend the debentures beyond the schemes' maturity and withheld part of the maturity proceeds, about Rs. 376 crore, paying it later. SEBI penalised the AMC, the trustee and six senior executives, and the Securities Appellate Tribunal upheld the penalties except the fee refund direction.",
+   "forum": "sc",
+   "area": "markets"
+  },
+  {
    "id": "BHADRA",
    "title": "Bhadra International (India) Pvt Ltd v. Airports Authority of India",
    "court": "Supreme Court",
@@ -735,6 +873,73 @@
    "status_note": "",
    "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2025/english/2025_7_1041_1052_EN.pdf",
    "facts": "",
+   "forum": "sc",
+   "area": "security"
+  },
+  {
+   "id": "NSEL-2025",
+   "title": "National Spot Exchange Ltd v. Union of India",
+   "court": "Supreme Court",
+   "date": "2025-05-15",
+   "neutral_citation": "2025 INSC 694",
+   "report_citation": "[2025] 7 SCR 252",
+   "case_no": "Writ Petition (Civil) No. 995 of 2019",
+   "bench": "Bela M. Trivedi and Satish Chandra Sharma JJ.",
+   "topic": "MPID Act attachment versus secured creditors and IBC",
+   "sectors": [
+    "lending",
+    "hfc",
+    "broking"
+   ],
+   "issue": "Do secured creditors have priority under SARFAESI and the RDB Act over property attached under the Maharashtra depositor-protection Act, and does an IBC moratorium stop execution against that property?",
+   "holding": [
+    "No priority. The MPID Act, validly made under Entries 1, 30 and 32 of the State List, prevails in Maharashtra over SARFAESI and the RDB Act (made under Entry 45, Banking, of the Union List) under Article 246(3). The Central Acts cannot override it merely because Parliament enacted them, since they operate in separate fields.",
+    "Section 26E of SARFAESI does not help secured creditors. Monies of depositors defrauded by a financial establishment, which the MPID Act exists to recover, are not a \"debt\" within section 26E.",
+    "Property attached under section 4 of the MPID Act remains available for executing decrees against the judgment debtors despite a moratorium under section 14 of the IBC. The MPID Act (State List) and the IBC (Entry 9, Concurrent List) raise no Article 254 repugnancy, there is no inconsistency between them, and section 238 of the IBC is not attracted.",
+    "The Court upheld both orders of its Committee, including the order of 10 August 2023 which had also held that secured creditors could claim no priority over property attached under the PMLA as proceeds of crime. Article 142 powers should not ordinarily be used against express statutory provisions."
+   ],
+   "impact": [
+    "Lenders and housing finance companies with security over assets of a deposit-taking or financial establishment in Maharashtra rank behind a depositor-protection attachment of those assets, and cannot rely on SARFAESI, the RDB Act or section 26E to recover first.",
+    "An IBC moratorium against the borrower or guarantor does not, on this ruling, pull MPID-attached property back into the insolvency estate. Creditors should check for State depositor-protection attachments when taking or enforcing security."
+   ],
+   "statutes": [
+    "Maharashtra Protection of Interest of Depositors (in Financial Establishments) Act, 1999, ss. 2(c), 4, 5, 7",
+    "SARFAESI Act, 2002, s. 26E",
+    "Recovery of Debts and Bankruptcy Act, 1993, s. 34",
+    "Insolvency and Bankruptcy Code, 2016, ss. 14, 238",
+    "Prevention of Money Laundering Act, 2002",
+    "Constitution of India, Arts. 142, 246, 254, Seventh Schedule"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    },
+    {
+     "section": "rbi",
+     "id": "ACT-SARFAESI",
+     "label": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act",
+     "href": "../rbi/#d/ACT-SARFAESI"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-RDB",
+     "label": "RDB Act: Debts Recovery Tribunals",
+     "href": "../other-laws/#d/ACT-RDB"
+    },
+    {
+     "section": "rbi",
+     "id": "ACT-PMLA",
+     "label": "Prevention of Money-laundering Act",
+     "href": "../rbi/#d/ACT-PMLA"
+    }
+   ],
+   "status": "Under reconsideration",
+   "status_note": "In State Bank of India v. State of Maharashtra (2026 INSC 1279, 26-11-2026) a two-judge Bench doubted this ruling on section 26E of the SARFAESI Act and on the primacy of the MPID Act over the SARFAESI and RDB Acts, and directed that the questions be placed before the Chief Justice for a three-judge Bench. The reference is pending and does not overrule this ruling.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2025/english/2025_7_252_306_EN.pdf",
+   "facts": "Payment defaults of about Rs. 5,600 crore on the NSEL commodity platform led the Enforcement Directorate to attach assets under the PMLA and Maharashtra to attach assets under the MPID Act. The Supreme Court had earlier set up a Committee under Article 142 to execute NSEL's decrees and awards, with power to sell attached property. Secured creditors of some judgment debtors claimed priority, and some judgment debtors were under IBC moratoriums.",
    "forum": "sc",
    "area": "security"
   },
@@ -935,6 +1140,62 @@
    "area": "markets"
   },
   {
+   "id": "INDEP-SUGAR",
+   "title": "Independent Sugar Corporation Ltd v. Girish Sriram Juneja",
+   "court": "Supreme Court",
+   "date": "2025-01-29",
+   "neutral_citation": "2025 INSC 124",
+   "report_citation": "[2025] 1 SCR 1782",
+   "case_no": "Civil Appeal No. 6071 of 2023",
+   "bench": "Hrishikesh Roy, Sudhanshu Dhulia and S.V.N. Bhatti JJ.",
+   "topic": "Competition approval before creditors' vote",
+   "sectors": [
+    "lending"
+   ],
+   "issue": "Must the Competition Commission's approval of a combination in a resolution plan be obtained before the creditors' committee approves the plan?",
+   "holding": [
+    "Yes, by majority. The proviso to section 31(4) requires the Competition Commission's approval to be obtained 'prior' to approval by the committee of creditors. The requirement is mandatory, and reading it to allow approval afterwards would rewrite the provision.",
+    "A plan with a combination that may cause an appreciable adverse effect on competition, approved by the committee before the Commission's approval, cannot be enforced, and the omission cannot be cured later. Such a plan contravenes the law in force and sections 30(2)(e), 30(3), 30(4) and 34(4)(a).",
+    "The model timelines in Regulation 40A of the CIRP Regulations cannot override the statutory proviso. The NCLAT was wrong to treat the proviso as directory to avoid delay.",
+    "The committee's approval of the successful applicant's plan was set aside, actions under it were nullified, and the committee was directed to reconsider the appellant's plan and any other plan that had Commission approval on the voting date. S.V.N. Bhatti J. dissented and would have held the proviso directory."
+   ],
+   "impact": [
+    "Lenders in a creditors' committee should not vote on a resolution plan involving a notifiable combination until the Competition Commission has approved it. An early vote can be undone even after the NCLT has approved the plan.",
+    "Resolution professionals cannot relax this requirement in the process documents, and bidders must build Commission approval into their timetable before the vote."
+   ],
+   "statutes": [
+    "Insolvency and Bankruptcy Code, 2016, ss. 30(2)(e), 30(3), 30(4), 31(4), 34(4)(a)",
+    "IBBI (Insolvency Resolution Process for Corporate Persons) Regulations, 2016, reg. 40A",
+    "Competition Act, 2002"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    },
+    {
+     "section": "ibc",
+     "id": "REG-CIRP",
+     "label": "CIRP Regulations",
+     "href": "../ibc/#d/REG-CIRP"
+    },
+    {
+     "section": "ibc",
+     "id": "AMDACT-2026",
+     "label": "IBC (Amendment) Act, 2026",
+     "href": "../ibc/#d/AMDACT-2026"
+    }
+   ],
+   "status": "Law since changed",
+   "status_note": "The IBC (Amendment) Act, 2026 rewrote the proviso to section 31(4) with effect from 26 May 2026: approval of the Competition Commission, where needed, must now be obtained before the resolution plan is submitted to the NCLT under section 30(6), not before the committee of creditors approves it.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2025/english/2025_1_1782_1908_EN.pdf",
+   "facts": "In the insolvency of a glass packaging company with about 60% of the market, started by a bank under section 7, the creditors' committee approved the plan of the second largest competitor with 98% of the vote before the Competition Commission had approved the combination. The Commission later approved it subject to divesting one plant. A rival bidder challenged the approval, and the NCLT and NCLAT upheld it, treating the proviso as directory.",
+   "forum": "sc",
+   "area": "ibc-process"
+  },
+  {
    "id": "NCLAT-ESSDEE",
    "title": "State Bank of India v. IDBI Bank Ltd",
    "court": "National Company Law Appellate Tribunal",
@@ -1016,6 +1277,58 @@
    "facts": "The tax department's admitted claim of about Rs 11.77 crore for excise and GST dues was given Rs 1 lakh under the approved resolution plan. It appealed, relying on Rainbow Papers to argue it was a secured creditor.",
    "forum": "nclat",
    "area": "ibc-creditors"
+  },
+  {
+   "id": "PRABHA-JAIN",
+   "title": "Central Bank of India v. Prabha Jain",
+   "court": "Supreme Court",
+   "date": "2025-01-09",
+   "neutral_citation": "2025 INSC 95",
+   "report_citation": "[2025] 2 SCR 263",
+   "case_no": "Civil Appeal No. 1876 of 2016 with connected appeals",
+   "bench": "J.B. Pardiwala and R. Mahadevan JJ.",
+   "topic": "Section 34 bar: third-party title suits against secured assets",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Does section 34 of the SARFAESI Act bar a civil suit by a third party who claims title to a mortgaged property and challenges the sale deed and mortgage on which the bank's security rests?",
+   "holding": [
+    "Reliefs challenging the sale deed and the mortgage relate to transactions before the secured creditor stepped in, not to measures under section 13(4). The DRT cannot grant them under section 17 because the Act is not a mechanism to decide validity of documents or questions of title, so the civil court has jurisdiction under section 9 CPC and section 34 does not bar them.",
+    "Under section 17(3) as it stood before the 2016 amendment, the DRT could only restore possession to the borrower or someone claiming through the borrower. A third party with an adverse claim who was never in possession could not get possession from the DRT, so her claim for possession was not barred by section 34 either.",
+    "There is no partial rejection of a plaint under Order VII Rule 11 CPC. If one relief survives, the plaint must survive, and the court should not comment on whether the other reliefs are barred.",
+    "Banks should be careful with inadequate title clearance reports. The Court said the Reserve Bank of India and other stakeholders should develop a standard approach to title search reports before sanctioning loans, including the liability of the officer who approves the loan."
+   ],
+   "impact": [
+    "Lenders and HFCs: section 34 will not shield a secured creditor from a civil suit by a third party who says the borrower never had good title; such suits can run alongside SARFAESI enforcement and may cloud the security.",
+    "Lenders and HFCs: the Court's call for standard title search practice and officer accountability signals closer scrutiny of title due diligence at sanction.",
+    "No direct effect on insurers, mutual funds or brokers except where they hold mortgage security."
+   ],
+   "statutes": [
+    "SARFAESI Act, 2002, ss. 13(4), 17(1), 17(3), 34",
+    "Code of Civil Procedure, 1908, s. 9 and Order VII Rule 11",
+    "Recovery of Debts Due to Banks and Financial Institutions Act, 1993"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "ACT-SARFAESI",
+     "label": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act",
+     "href": "../rbi/#d/ACT-SARFAESI"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-RDB",
+     "label": "RDB Act: Debts Recovery Tribunals",
+     "href": "../other-laws/#d/ACT-RDB"
+    }
+   ],
+   "status": "Current",
+   "status_note": "The suit was filed in 2011, so the Court applied section 17 as it stood before the 2016 amendment. It noted that the amended provision also speaks of restoring possession and gives no power to hand over property to someone never in possession, but said the amended provision did not arise for decision.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2025/english/2025_2_263_312_EN.pdf",
+   "facts": "The plaintiff inherited a one-third share in family land. Her brother-in-law divided the land into plots without partition and sold them; one buyer mortgaged a plot to the bank, defaulted, and the bank took possession under SARFAESI. The plaintiff sued to declare the sale deed and mortgage void and for possession. The trial court rejected the plaint under section 34; the High Court restored the suit.",
+   "forum": "sc",
+   "area": "security"
   },
   {
    "id": "HSBC-AWAZ",
@@ -1194,6 +1507,116 @@
    "area": "arb"
   },
   {
+   "id": "JET-JALAN",
+   "title": "State Bank of India v. Consortium of Murari Lal Jalan and Florian Fritsch",
+   "court": "Supreme Court",
+   "date": "2024-11-07",
+   "neutral_citation": "2024 INSC 852",
+   "report_citation": "[2024] 11 SCR 2039",
+   "case_no": "Civil Appeal Nos. 5023-5024 of 2024",
+   "bench": "D.Y. Chandrachud CJI, J.B. Pardiwala and Manoj Misra JJ.",
+   "topic": "Failure to implement an approved plan",
+   "sectors": [
+    "lending"
+   ],
+   "issue": "Could the successful resolution applicant adjust its performance bank guarantee against the first tranche payment due under the approved resolution plan for Jet Airways, and what follows when a successful resolution applicant fails to implement an approved plan?",
+   "holding": [
+    "No. The NCLAT order allowing the Rs 150 crore performance bank guarantee to be adjusted against the Rs 350 crore first tranche was perverse and was set aside. Under regulation 36B(4A) and the plan, the guarantee had to be kept alive until the plan was fully implemented. The Rs 200 crore already paid by the applicant was forfeited and the lenders could encash the guarantee.",
+    "Once the NCLT has approved a plan under section 31(1), it binds all stakeholders and cannot be modified by the NCLT, the committee of creditors or the successful resolution applicant. The lenders' offer could not depart from the approved plan.",
+    "Failure by the successful resolution applicant to implement the plan must lead to liquidation under section 33(3). Timely liquidation is preferred to an endless resolution process, and the NCLT and NCLAT must not extend implementation timelines mechanically under rule 15 of their rules.",
+    "Because the plan could no longer be implemented after almost five years, the Court used Article 142 to direct liquidation itself, without a fresh application under section 33(3). Glas Trust v. Byju Raveendran does not bar the Court from departing from the statutory procedure where extraordinary circumstances require it."
+   ],
+   "impact": [
+    "Lenders should keep the successful bidder's performance guarantee in force until the plan is fully implemented and may invoke it on default; tribunals cannot treat it as part payment of the bid.",
+    "Where a successful bidder fails to pay as the plan requires, lenders can press for liquidation under section 33(3) and resist repeated extensions, rather than wait indefinitely while costs mount."
+   ],
+   "statutes": [
+    "Insolvency and Bankruptcy Code, 2016, ss. 7, 30(6), 31(1), 33(3)",
+    "IBBI (Insolvency Resolution Process for Corporate Persons) Regulations, 2016, reg. 36B(4A)",
+    "National Company Law Tribunal Rules, 2016, rr. 11, 15",
+    "National Company Law Appellate Tribunal Rules, 2016, r. 15",
+    "Constitution of India, Art. 142"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    },
+    {
+     "section": "ibc",
+     "id": "REG-CIRP",
+     "label": "CIRP Regulations",
+     "href": "../ibc/#d/REG-CIRP"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2024/english/2024_11_2039_2172_EN.pdf",
+   "facts": "State Bank of India started insolvency against Jet Airways in 2019, and the NCLT approved the plan of the Jalan Fritsch consortium on 22 June 2021. The consortium paid Rs 200 crore of the Rs 350 crore first tranche but did not pay the rest despite extensions, including a Supreme Court order to pay Rs 150 crore by 31 January 2024. The NCLAT allowed its Rs 150 crore performance bank guarantee to be adjusted towards the first tranche, and the lenders appealed.",
+   "forum": "sc",
+   "area": "ibc-process"
+  },
+  {
+   "id": "GLAS-BYJU",
+   "title": "GLAS Trust Company LLC v. Byju Raveendran",
+   "court": "Supreme Court",
+   "date": "2024-10-23",
+   "neutral_citation": "2024 INSC 811",
+   "report_citation": "[2024] 10 SCR 1802",
+   "case_no": "Civil Appeal No. 9986 of 2024",
+   "bench": "D.Y. Chandrachud CJI, J.B. Pardiwala and Manoj Misra JJ.",
+   "topic": "Withdrawal and settlement after admission",
+   "sectors": [
+    "lending"
+   ],
+   "issue": "Once an insolvency application is admitted but before the creditors' committee is formed, can the NCLAT approve a settlement and close the process using its inherent powers?",
+   "holding": [
+    "Rule 8 of the NCLT Rules, section 12A and Regulation 30A of the CIRP Regulations together lay down an exhaustive procedure for withdrawal at four stages: before admission, after admission but before the committee of creditors is formed, after it is formed, and after expressions of interest are invited. Given this framework, Rule 11 of the NCLT or NCLAT Rules, or Article 142, need no longer be invoked.",
+    "After admission and before the committee is formed, the application for withdrawal must be made through the interim resolution professional and placed before the NCLT. This is not a mere technicality. Once the process starts it is a collective proceeding in rem, and the NCLT must hear the concerned parties and not act as a post office.",
+    "Inherent powers under Rule 11 cannot be used to get round this procedure. The NCLAT erred in approving a settlement raised directly before it by a former director, without an application through the interim resolution professional, and in brushing aside a financial creditor's objections to the source of the settlement funds.",
+    "A financial creditor whose claim the interim resolution professional has verified is a 'person aggrieved' under section 62 and can appeal. Kamal K. Singh v. Dinesh Gupta and Ashok G. Rajani v. Beacon Trusteeship were held per incuriam for overlooking Regulation 30A."
+   ],
+   "impact": [
+    "Lenders who are not the applicant creditor can object to a settlement that would close an admitted insolvency, and can appeal if the NCLT or NCLAT approves one without following section 12A and Regulation 30A.",
+    "A debtor's promoters cannot settle with one creditor and ask the appellate tribunal to set aside admission. Any withdrawal must go through the resolution professional to the NCLT, and after the committee is formed it needs 90 per cent of its voting share."
+   ],
+   "statutes": [
+    "Insolvency and Bankruptcy Code, 2016, ss. 7, 9, 10, 12A, 61, 62",
+    "IBBI (Insolvency Resolution Process for Corporate Persons) Regulations, 2016, reg. 30A",
+    "National Company Law Tribunal Rules, 2016, rr. 8, 11",
+    "National Company Law Appellate Tribunal Rules, 2016, r. 11",
+    "Constitution of India, Art. 142"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    },
+    {
+     "section": "ibc",
+     "id": "REG-CIRP",
+     "label": "CIRP Regulations",
+     "href": "../ibc/#d/REG-CIRP"
+    },
+    {
+     "section": "ibc",
+     "id": "AMDACT-2026",
+     "label": "IBC (Amendment) Act, 2026",
+     "href": "../ibc/#d/AMDACT-2026"
+    }
+   ],
+   "status": "Law since changed",
+   "status_note": "Section 12A was substituted by the IBC (Amendment) Act, 2026 with effect from 26 May 2026. Withdrawal is now on the resolution professional's application with the approval of 90% of the voting share of the committee of creditors, and is not allowed before the committee is constituted or after the first invitation for resolution plans is issued.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2024/english/2024_10_1802_1854_EN.pdf",
+   "facts": "The cricket board's section 9 application against an ed-tech company for about Rs 158 crore under a sponsorship agreement was admitted. Before the creditors' committee was formed, a former director settled with the board, and the NCLAT approved the settlement under its inherent powers and set aside admission. The administrative agent for lenders to the company's US subsidiary, whose loan the company had guaranteed, appealed as a financial creditor.",
+   "forum": "sc",
+   "area": "ibc-process"
+  },
+  {
    "id": "BHOWMICK",
    "title": "State Bank of India v. Pallabh Bhowmick",
    "court": "Gauhati High Court",
@@ -1231,6 +1654,55 @@
    "facts": "After a data breach at an online retailer, a fraudster posing as its customer care persuaded a customer to install a mobile application. Rs 94,204.80 was then taken from his bank account in October 2021. He reported it within a day. The bank refused a refund, alleging that he must have shared his one-time passwords, and the Banking Ombudsman closed his complaint. A single judge directed the bank to refund the amount.",
    "forum": "hc",
    "area": "consumer"
+  },
+  {
+   "id": "PRO-KNITS",
+   "title": "Pro Knits v. Board of Directors of Canara Bank",
+   "court": "Supreme Court",
+   "date": "2024-08-01",
+   "neutral_citation": "2024 INSC 565",
+   "report_citation": "[2024] 8 SCR 140",
+   "case_no": "Civil Appeal No. 8332 of 2024 with Civil Appeal Nos. 8333 to 8337 of 2024",
+   "bench": "Bela M. Trivedi and R. Mahadevan JJ.",
+   "topic": "MSME Framework mandatory before NPA",
+   "sectors": [
+    "lending"
+   ],
+   "issue": "Is the Framework for Revival and Rehabilitation of MSMEs notified on 29 May 2015 mandatory for banks before they classify an MSME's loan account as NPA?",
+   "holding": [
+    "Yes. The Framework notified on 29 May 2015 under section 9 of the MSMED Act, as revised by the RBI communication of 17 March 2016 and the Reserve Bank of India (Lending to Micro, Small and Medium Enterprises Sector) Directions, 2016 issued under sections 21 and 35A of the Banking Regulation Act, has statutory force and is binding.",
+    "Banks must carry out the Framework, including identifying incipient stress through the three Special Mention Account sub-categories, before classifying an MSME's account as NPA. Enforcement under Chapter III of SARFAESI can begin only after NPA classification under section 13(2).",
+    "The MSME must also produce authenticated and verifiable material showing that it is an MSME before its account is classified as NPA. If it does not, the bank may enforce under SARFAESI, and an MSME cannot raise the plea at a belated stage to thwart enforcement."
+   ],
+   "impact": [
+    "Banks should build MSME status checks and SMA based stress identification into their NPA classification process for MSME borrowers.",
+    "MSME borrowers should put their registration and eligibility on record with the lender early, as a late claim will not undo completed SARFAESI action."
+   ],
+   "statutes": [
+    "Micro, Small and Medium Enterprises Development Act, 2006, ss. 9, 10",
+    "Banking Regulation Act, 1949, ss. 21, 35A",
+    "SARFAESI Act, 2002, ss. 2(zd), 13(2), 35, Chapter III"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "ACT-SARFAESI",
+     "label": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act",
+     "href": "../rbi/#d/ACT-SARFAESI"
+    },
+    {
+     "section": "rbi",
+     "id": "MD-STRESS",
+     "label": "Resolution of Stressed Assets",
+     "href": "../rbi/#d/MD-STRESS"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2024/english/2024_8_140_153_EN.pdf",
+   "facts": "Several MSMEs challenged SARFAESI action by banks and NBFCs on the ground that their accounts were classified as NPA without following the 2015 Framework. The Bombay High Court dismissed their writ petitions, holding that banks need not start the restructuring process without an application from the MSME.",
+   "forum": "sc",
+   "area": "stress"
   },
   {
    "id": "BRS",
@@ -1360,6 +1832,55 @@
    "facts": "A former joint managing director of an infrastructure finance group received a show cause notice from a bank proposing to declare him a wilful defaulter for the group's borrowings. The notice did not enclose the material relied on, and the orders of the bank's identification and review committees gave no real reasons.",
    "forum": "hc",
    "area": "wd"
+  },
+  {
+   "id": "DBS-RUCHI",
+   "title": "DBS Bank Ltd Singapore v. Ruchi Soya Industries Ltd",
+   "court": "Supreme Court",
+   "date": "2024-01-03",
+   "neutral_citation": "2024 INSC 14",
+   "report_citation": "[2024] 1 SCR 114",
+   "case_no": "Civil Appeal No. 9133 of 2019 with Civil Appeal No. 787 of 2020",
+   "bench": "Sanjiv Khanna and S.V.N. Bhatti JJ.",
+   "topic": "Dissenting secured creditor: value of security",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Does section 30(2)(b)(ii), as amended in 2019, entitle a dissenting financial creditor to be paid at least the value of its security interest?",
+   "holding": [
+    "The Bench decided that under Explanation 2 to section 30(2)(b), the amended clause applied when the NCLAT heard the appeals filed under section 61, because the 2019 Amendment Act applies to proceedings pending before the adjudicating authority, the appellate authority or a court. It also rejected the argument that DBS was not a dissenting financial creditor because it objected only to the distribution.",
+    "In the Bench's view, section 30(2)(b)(ii) assures a dissenting financial creditor, in money, a minimum equal to the value of its security interest payable under section 53(1) on liquidation, read with section 52. The dissenting creditor relinquishes and cannot enforce the security, and is placed like a secured creditor that has relinquished security and is paid under section 53(1)(b)(ii).",
+    "The Bench found a contradiction between India Resurgence ARC v. Amit Metaliks and the three-Judge Bench rulings in Essar Steel and Jaypee Kensington, and held parts of paragraphs 17, 21 and 22 of India Resurgence to be incorrect or in conflict. Because it took a different view, it referred the question to a larger Bench and did not finally decide the appeals."
+   ],
+   "impact": [
+    "Until the larger Bench rules, two-Judge Bench decisions point in different directions on whether a dissenting secured lender with superior or exclusive security must get at least the liquidation value of that security or only a pro rata share. Lenders deciding whether to dissent, and CoCs designing distribution, should provide for both outcomes.",
+    "Lenders and resolution applicants should note that the 2019 amendment to section 30(2)(b) applies to plans still under appeal."
+   ],
+   "statutes": [
+    "Insolvency and Bankruptcy Code, 2016, ss. 30(2)(b), 30(4), 52, 53(1), 61",
+    "Insolvency and Bankruptcy Code (Amendment) Act, 2019, s. 6"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    },
+    {
+     "section": "ibc",
+     "id": "AMDACT-2026",
+     "label": "IBC (Amendment) Act, 2026",
+     "href": "../ibc/#d/AMDACT-2026"
+    }
+   ],
+   "status": "Under reconsideration",
+   "status_note": "The question whether section 30(2)(b)(ii) entitles a dissenting financial creditor to the minimum value of its security interest was referred to a larger Bench (para 49). Separately, the IBC (Amendment) Act, 2026 added section 30(2)(ba), under which dissenting financial creditors must get at least the lower of their liquidation entitlement under section 53 and what they would get if the plan amount were distributed in the section 53 order; it does not apply where, before the amendment, the committee of creditors had already approved a plan or liquidation had been ordered or resolved on.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2024/english/2024_1_114_139_EN.pdf",
+   "facts": "DBS Bank held a sole and exclusive first charge for a debt of about Rs 243 crore owed by Ruchi Soya. The CoC approved a resolution plan with pro rata distribution, under which DBS would get about Rs 119 crore against a liquidation value of its security of about Rs 217.86 crore. DBS voted against the plan and the NCLT and NCLAT rejected its challenge to the distribution.",
+   "forum": "sc",
+   "area": "ibc-creditors"
   },
   {
    "id": "YEZDANI",
@@ -1617,6 +2138,58 @@
    "facts": "",
    "forum": "sc",
    "area": "security"
+  },
+  {
+   "id": "PASCHIMANCHAL",
+   "title": "Paschimanchal Vidyut Vitran Nigam Ltd v. Raman Ispat Pvt Ltd",
+   "court": "Supreme Court",
+   "date": "2023-07-17",
+   "neutral_citation": "2023 INSC 625",
+   "report_citation": "[2023] 10 SCR 1221",
+   "case_no": "Civil Appeal No. 7976 of 2019",
+   "bench": "S. Ravindra Bhat and Dipankar Datta JJ.",
+   "topic": "Liquidation waterfall: government and secured dues",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "In liquidation, do electricity dues of a State-owned distribution company with a charge on the debtor's assets override the IBC waterfall or rank as government dues?",
+   "holding": [
+    "Section 238 of the IBC overrides the Electricity Act, 2003 even though sections 173 and 174 of that Act contain non obstante clauses. The distributor could not recover its dues outside the liquidation.",
+    "Under section 53 a secured creditor that relinquishes security ranks high, immediately after process costs, while one that enforces its security ranks lower under section 53(1)(e)(ii) for any shortfall. Amounts due to the Central and State Government rank with that shortfall, below unsecured financial creditors. A secured creditor must make a calculated choice at the outset of liquidation.",
+    "Dues of a statutory or government-owned corporation are not government dues merely because of government participation. Such a corporation may be a financial, operational or secured creditor depending on the transaction. Here the distributor held a charge under the Supply Code and its agreement and was a secured creditor, but its dues were not government dues.",
+    "Rainbow Papers did not notice the section 53 waterfall and arose in a resolution process, not liquidation, so it was confined to its own facts. The appeal was dismissed and the liquidator was directed to decide the claim within 10 weeks."
+   ],
+   "impact": [
+    "Secured lenders in liquidation can rely on government and statutory dues, including those backed by a statutory charge, ranking below them in the waterfall rather than alongside them, and should weigh carefully whether to relinquish or enforce security under section 52.",
+    "Claims of public sector utilities and other government companies are classified by the nature of the transaction, not by ownership, so they do not automatically compete as government dues."
+   ],
+   "statutes": [
+    "Insolvency and Bankruptcy Code, 2016, ss. 3(31), 36(4), 52, 53(1), 238",
+    "Electricity Act, 2003, ss. 56, 173, 174",
+    "Uttar Pradesh Electricity Supply Code, 2005, cl. 4.3(f)(iv)",
+    "Companies Act, 2013, ss. 77, 78"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    },
+    {
+     "section": "ibc",
+     "id": "AMDACT-2026",
+     "label": "IBC (Amendment) Act, 2026",
+     "href": "../ibc/#d/AMDACT-2026"
+    }
+   ],
+   "status": "Current",
+   "status_note": "The IBC (Amendment) Act, 2026 added an Explanation to section 53 with effect from 26 May 2026: government dues for the two years before liquidation rank under section 53(1)(e) whether or not they are secured. Its effect on this ruling's treatment of dues of a government company has not been tested in court.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2023/english/2023_10_1221_1267_EN.pdf",
+   "facts": "A State electricity distributor supplied power to a steel company under an agreement making outstanding dues a charge on its assets, and had the company's property attached for unpaid bills. After a failed resolution process the company went into liquidation. The NCLT and NCLAT directed release of the attached property to the liquidator for sale and distribution under the IBC.",
+   "forum": "sc",
+   "area": "ibc-creditors"
   },
   {
    "id": "AHUJA",
@@ -2263,6 +2836,55 @@
    "area": "consumer"
   },
   {
+   "id": "VMC-PMLA",
+   "title": "Vijay Madanlal Choudhary v. Union of India",
+   "court": "Supreme Court",
+   "date": "2022-07-27",
+   "neutral_citation": "2022 INSC 757",
+   "report_citation": "[2022] 6 SCR 382",
+   "case_no": "Special Leave Petition (Criminal) No. 4634 of 2014",
+   "bench": "A.M. Khanwilkar, Dinesh Maheshwari and C.T. Ravikumar JJ.",
+   "topic": "PMLA: validity, attachment and ED powers",
+   "sectors": [
+    "lending",
+    "hfc",
+    "mf",
+    "broking",
+    "health",
+    "life"
+   ],
+   "issue": "Are the PMLA's provisions on proceeds of crime, provisional attachment, possession, search and seizure, arrest and bail valid, and how are they to be read?",
+   "holding": [
+    "Only property derived or obtained, directly or indirectly, from criminal activity relating to a scheduled offence is proceeds of crime under section 2(1)(u); the Explanation does not widen it. The authorities cannot act on an assumption that a scheduled offence was committed unless it is registered or pending before a competent forum, and if the person is finally discharged, acquitted or the case quashed, there can be no money laundering action against that person or anyone claiming through them in relation to the property.",
+    "Provisional attachment under section 5 is constitutionally valid. It needs recorded reasons to believe based on material in the officer's possession, lasts no more than 180 days, and must be followed by a complaint to the Adjudicating Authority within 30 days. Unlike prosecution, provisional attachment does not need a pre-registered scheduled offence case.",
+    "Taking possession of attached property under section 8(4) before a formal confiscation order, merely on confirmation of provisional attachment, should be an exception and not the rule, decided case by case. Section 5(4) allows the person interested to continue enjoying attached immovable property.",
+    "Sections 17 (search and seizure), 19 (arrest), 45 (twin bail conditions, as amended in 2018), 50 (summons and statements) and 63 were upheld. An ECIR is an internal document and not an FIR, and a copy need not be supplied if the grounds are disclosed at arrest."
+   ],
+   "impact": [
+    "Lenders whose security is attached can test whether the property is actually derived from a scheduled offence, and gain if the predicate case ends in discharge, acquittal or quashing. They should also resist early dispossession under section 8(4), which the Court made exceptional.",
+    "Because provisional attachment may precede any registered predicate case, banks, insurers, fund houses and brokers should expect attachment and freezing requests early in an investigation, and must comply with section 50 summons and information requests given the penalty in section 63."
+   ],
+   "statutes": [
+    "Prevention of Money-Laundering Act, 2002, ss. 2(1)(u), 3, 5, 8(4), 17, 18, 19, 44, 45, 50, 63",
+    "Code of Criminal Procedure, 1973, ss. 436A, 438",
+    "Constitution of India, Arts. 20(3), 21"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "ACT-PMLA",
+     "label": "Prevention of Money-laundering Act",
+     "href": "../rbi/#d/ACT-PMLA"
+    }
+   ],
+   "status": "Review pending",
+   "status_note": "Review petitions against this ruling are pending. A reconstituted Bench took them up in August 2026, as reported by LiveLaw on 20-08-2026; no decision had been reported when this entry was prepared.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2022/english/2022_6_382_726_EN.pdf",
+   "facts": "A large batch of petitions, appeals and transferred cases challenged the validity and interpretation of many PMLA provisions and the Enforcement Directorate's procedures. Many followed the 2018 amendment of section 45, made after Nikesh Tarachand Shah had struck down the earlier twin bail conditions.",
+   "forum": "sc",
+   "area": "other"
+  },
+  {
    "id": "VIDARBHA",
    "title": "Vidarbha Industries Power Ltd v. Axis Bank Ltd",
    "court": "Supreme Court",
@@ -2674,6 +3296,55 @@
    "area": "security"
   },
   {
+   "id": "BIJNOR",
+   "title": "Bijnor Urban Cooperative Bank Ltd v. Meenal Agarwal",
+   "court": "Supreme Court",
+   "date": "2021-12-15",
+   "neutral_citation": "2021 INSC 899",
+   "report_citation": "[2021] 9 SCR 416",
+   "case_no": "Civil Appeal No. 7411 of 2021",
+   "bench": "M.R. Shah and B.V. Nagarathna JJ.",
+   "topic": "OTS: no right to settlement",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Can a High Court issue a writ of mandamus directing a bank to grant a defaulting borrower the benefit of a one-time settlement scheme?",
+   "holding": [
+    "No. A borrower cannot claim the benefit of an OTS scheme as a matter of right. It is always subject to the eligibility criteria in the scheme and the guidelines issued from time to time.",
+    "A High Court cannot, under Article 226, issue a mandamus directing a bank or financial institution to grant OTS to a borrower.",
+    "A bank is justified in refusing OTS if it considers that the borrower can pay or that it can recover the whole loan by selling the mortgaged or secured property. That decision is left to the bank's commercial wisdom, and no bank can be compelled to accept a lesser amount."
+   ],
+   "impact": [
+    "Lenders may decline settlement where recovery through enforcement of security is realistic, provided the decision is a conscious one taken under the scheme and recorded.",
+    "Borrowers who can pay but withhold instalments in the hope of a settlement cannot use the courts to force one."
+   ],
+   "statutes": [
+    "Constitution of India, Art. 226",
+    "SARFAESI Act, 2002"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "ACT-SARFAESI",
+     "label": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act",
+     "href": "../rbi/#d/ACT-SARFAESI"
+    },
+    {
+     "section": "rbi",
+     "id": "MD-STRESS",
+     "label": "Resolution of Stressed Assets",
+     "href": "../rbi/#d/MD-STRESS"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2021/english/2021_9_416_432_EN.pdf",
+   "facts": "A borrower of an urban co-operative bank paid nothing on a loan of about Rs. 1 crore that became an NPA, while servicing two other loans. The bank and its Settlement Advisory Committee refused OTS because the dues were recoverable from the mortgaged property, and the Allahabad High Court directed the bank to consider OTS positively.",
+   "forum": "sc",
+   "area": "stress"
+  },
+  {
    "id": "PUNNEN",
    "title": "Jacob Punnen v. United India Insurance Co. Ltd",
    "court": "Supreme Court",
@@ -2908,6 +3579,58 @@
    "facts": "A life policy with an accident benefit rider lapsed in October 2011 for non-payment of premium. The life assured met with an accident on 6 March 2012. The overdue premium was paid on 9 March 2012 without mentioning the accident, and he died later that month. The insurer paid the basic sum assured of Rs 3.75 lakh but refused the additional accident benefit. The consumer fora awarded it.",
    "forum": "sc",
    "area": "insurance"
+  },
+  {
+   "id": "EBIX",
+   "title": "Ebix Singapore Pvt Ltd v. Committee of Creditors of Educomp Solutions Ltd",
+   "court": "Supreme Court",
+   "date": "2021-09-13",
+   "neutral_citation": "2021 INSC 468",
+   "report_citation": "[2021] 14 SCR 321",
+   "case_no": "Civil Appeal No. 3224 of 2020",
+   "bench": "D.Y. Chandrachud and M.R. Shah JJ.",
+   "topic": "No withdrawal of plan after filing",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Can a successful resolution applicant withdraw or modify its resolution plan after the committee of creditors has approved it and the resolution professional has filed it with the NCLT for approval?",
+   "holding": [
+    "No. The IBC provides no scope for a successful resolution applicant to withdraw or modify a plan approved by the committee of creditors once it has been submitted to the NCLT. The only route out of the process is withdrawal under section 12A and regulation 30A. A submitted plan is binding and irrevocable as between the committee and the resolution applicant, and a validity period in the plan does not let the applicant impose a deadline on the NCLT.",
+    "A plan approved by the committee of creditors is not a contract governed by the Contract Act before the NCLT approves it under section 31. It is a product of the IBC, so the applicant cannot rely on frustration, force majeure or similar contract remedies, and can seek only the reliefs the IBC provides.",
+    "The NCLT's residual powers, including under section 60(5), cannot be used to create a right of withdrawal or modification that has substantive effects on the insolvency process. Any such right is for the legislature to provide.",
+    "The appeals of Ebix and Seroco were dismissed. In the Kundan Care appeal, because both the applicant and the creditors' committee asked for the plan to be modified after the Court's ruling on the power purchase agreement in Gujarat Urja, the Court gave one-time relief under Article 142, stating that this was not a finding on the law."
+   ],
+   "impact": [
+    "Lenders can rely on a plan they have approved: once it is filed with the NCLT the bidder cannot walk away or reprice it, even if NCLT approval is delayed or the business deteriorates, and its performance guarantee remains at risk.",
+    "Bidders must price risks, including pending investigations and delay, into their plans before the committee votes, because later contractual escape clauses and contract law defences will not be enforced."
+   ],
+   "statutes": [
+    "Insolvency and Bankruptcy Code, 2016, ss. 12, 12A, 29, 30, 31, 33(1)(b), 60(5), 74(3)",
+    "IBBI (Insolvency Resolution Process for Corporate Persons) Regulations, 2016, regs. 30A, 39",
+    "National Company Law Tribunal Rules, 2016, r. 11",
+    "Constitution of India, Art. 142"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    },
+    {
+     "section": "ibc",
+     "id": "REG-CIRP",
+     "label": "CIRP Regulations",
+     "href": "../ibc/#d/REG-CIRP"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2021/english/2021_14_321_502_EN.pdf",
+   "facts": "Ebix's plan for Educomp Solutions, a bid of Rs 400 crore, was approved by the creditors' committee and filed with the NCLT on 7 March 2018. After investigations into Educomp's accounts began and approval was delayed, Ebix applied in July 2019 to withdraw the plan. Two other bidders, Kundan Care for Astonfield and Seroco for Arya Filaments, sought to withdraw or modify their plans, Seroco citing the COVID-19 slowdown.",
+   "forum": "sc",
+   "area": "ibc-process"
   },
   {
    "id": "DENA",
@@ -3181,6 +3904,102 @@
    "area": "insurance"
   },
   {
+   "id": "BISHAL",
+   "title": "Asset Reconstruction Company (India) Ltd v. Bishal Jaiswal",
+   "court": "Supreme Court",
+   "date": "2021-04-15",
+   "neutral_citation": "2021 INSC 254",
+   "report_citation": "[2021] 3 SCR 524",
+   "case_no": "Civil Appeal No. 323 of 2021",
+   "bench": "Rohinton Fali Nariman, B.R. Gavai and Hrishikesh Roy JJ.",
+   "topic": "Balance sheet acknowledgements and limitation for section 7 applications",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Can entries in a corporate debtor's balance sheet amount to an acknowledgement of debt under section 18 of the Limitation Act, so as to extend limitation for a financial creditor's section 7 application under the IBC?",
+   "holding": [
+    "Section 18 of the Limitation Act applies to proceedings under the IBC through section 238A. The Court held this question was no longer open, since its recent judgments had applied sections 14 and 18 of the Limitation Act to the IBC.",
+    "An entry in the books of account, including the balance sheet, can amount to an acknowledgement of liability within section 18. Although filing a balance sheet is compelled by law, the acknowledgement of a debt in it is not necessarily so.",
+    "Whether a particular entry is an acknowledgement depends on the facts of each case. Notes to the financial statements (recognised by section 134(7) of the Companies Act, 2013) and caveats in the auditor's report must be read with the balance sheet to see whether the entry is unequivocal.",
+    "The majority decision of the NCLAT Full Bench in V. Padmakumar v. Stressed Assets Stabilisation Fund, which held that balance sheet entries are not acknowledgements, was contrary to the Court's earlier judgments and was set aside. The NCLAT judgment that had followed it without reconsideration was also set aside.",
+    "In the connected appeals, the matters were remanded, and creditors who had not pleaded acknowledgement were given one further chance to amend their pleadings on payment of costs."
+   ],
+   "impact": [
+    "Lenders and ARCs filing section 7 applications on old NPA accounts can rely on the borrower's signed balance sheets to extend limitation, but should plead the acknowledgement expressly and check the notes and auditor's report for qualifications before relying on an entry.",
+    "The decision does not make every balance sheet entry an acknowledgement. A debtor can still show that the entry was qualified, so creditors should not treat this as automatic."
+   ],
+   "statutes": [
+    "Insolvency and Bankruptcy Code, 2016, ss. 3(12), 7, 238A",
+    "Limitation Act, 1963, ss. 9, 18, Art. 137",
+    "Companies Act, 2013, ss. 2(40), 92, 128, 129, 134(7), 137"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-LIM",
+     "label": "Limitation Act: time limits for recovery suits",
+     "href": "../other-laws/#d/ACT-LIM"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2021/english/2021_3_524_575_EN.pdf",
+   "facts": "An ARC, as assignee of several lenders to Corporate Power Ltd, filed a section 7 application relying on the debtor's balance sheets to show the debt was acknowledged. The NCLT admitted it. On appeal, the NCLAT's Full Bench decision in V. Padmakumar was relied on; a three-member bench doubted it and referred it, but a five-member bench refused to answer the reference.",
+   "forum": "sc",
+   "area": "recovery"
+  },
+  {
+   "id": "GHANASHYAM",
+   "title": "Ghanashyam Mishra and Sons Pvt Ltd v. Edelweiss Asset Reconstruction Co. Ltd",
+   "court": "Supreme Court",
+   "date": "2021-04-13",
+   "neutral_citation": "2021 INSC 250",
+   "report_citation": "[2021] 13 SCR 737",
+   "case_no": "Civil Appeal No. 8129 of 2019",
+   "bench": "R.F. Nariman, B.R. Gavai and Hrishikesh Roy JJ.",
+   "topic": "Approved resolution plan extinguishes other claims",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Once a resolution plan is approved, can creditors, including government authorities, pursue claims that the plan does not provide for?",
+   "holding": [
+    "Once the NCLT approves a resolution plan under section 31(1), the claims as provided in the plan are frozen and bind the corporate debtor, its employees, members, creditors, including the Central and State Governments and local authorities, guarantors and other stakeholders. All claims not in the plan are extinguished, and no proceedings can be started or continued on them.",
+    "The purpose is that the successful resolution applicant starts on a clean slate and is not met with surprise claims after approval.",
+    "The 2019 amendment to section 31 is clarificatory and declaratory and applies from the date the Code came into force. Statutory dues owed to government are operational debts, so even without the amendment the government would be bound by an approved plan.",
+    "The NCLAT's observation that an asset reconstruction company whose claim was not in the plan could still invoke the corporate guarantee or go to another forum was beyond its powers under section 61(3) and contrary to Sashidhar and later cases."
+   ],
+   "impact": [
+    "Lenders and ARCs must file every claim, including contingent claims on corporate guarantees, in the insolvency process. Anything not provided for in the approved plan is lost against the corporate debtor.",
+    "Acquirers of stressed companies take them free of past tax and statutory demands not in the plan, which supports bids for distressed assets."
+   ],
+   "statutes": [
+    "Insolvency and Bankruptcy Code, 2016, ss. 3(10), 5(20), 5(21), 30(2), 31(1), 61(3)",
+    "Insolvency and Bankruptcy Code (Amendment) Act, 2019, s. 7"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2021/english/2021_13_737_822_EN.pdf",
+   "facts": "In the lead appeal, the NCLT approved a resolution plan for a mining company. An asset reconstruction company, assignee of a lender's corporate guarantee, had its claim rejected by the resolution professional, and the NCLAT said it could still pursue the guarantee elsewhere. Connected cases concerned state and central demands for periods before plan approval.",
+   "forum": "sc",
+   "area": "ibc-process"
+  },
+  {
    "id": "NCLAT-TDB",
    "title": "Technology Development Board v. Anil Goel",
    "court": "National Company Law Appellate Tribunal",
@@ -3257,6 +4076,63 @@
    "facts": "An investor holding optionally convertible redeemable preference shares in Indus Biotech filed a section 7 application, claiming a default on redemption. Indus Biotech asked the tribunal to refer the dispute to arbitration under section 8 of the Arbitration Act.",
    "forum": "sc",
    "area": "arb"
+  },
+  {
+   "id": "SURANA",
+   "title": "Laxmi Pat Surana v. Union Bank of India",
+   "court": "Supreme Court",
+   "date": "2021-03-26",
+   "neutral_citation": "2021 INSC 220",
+   "report_citation": "[2021] 2 SCR 924",
+   "case_no": "Civil Appeal No. 2734 of 2020",
+   "bench": "A.M. Khanwilkar, B.R. Gavai and Krishna Murari JJ.",
+   "topic": "Corporate guarantor of a non-corporate borrower: section 7 and limitation",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Can a lender start insolvency under section 7 of the IBC against a company that guaranteed a loan to a borrower who is not a corporate person, and do acknowledgments of the debt extend limitation for that application?",
+   "holding": [
+    "Yes. When the principal borrower defaults, a corporate guarantor becomes a 'corporate debtor' under section 3(8), because its liability is co-extensive with the borrower's under section 128 of the Contract Act. This holds even where the borrower, here a proprietary firm, is not a corporate person.",
+    "The definition of 'corporate guarantor' in section 5(5A), inserted in 2018, does not narrow section 7. The guarantor's liability is a 'debt' under section 3(11) and a 'financial debt' under section 5(8).",
+    "Section 18 of the Limitation Act applies to section 7 applications through section 238A. A written acknowledgment by the borrower or the corporate guarantor, made before limitation runs out, starts a fresh period of limitation.",
+    "An acknowledgment by the principal borrower alone keeps the guarantor's liability alive, unless the guarantee or mortgage expressly provides otherwise. A letter marked without prejudice still acknowledged the debt here, and the application filed on 13 February 2019 was within limitation."
+   ],
+   "impact": [
+    "Lenders to proprietorships, individuals and firms can use section 7 against a company that guaranteed the loan, without first proceeding against the borrower.",
+    "Balance confirmations and letters from the borrower or guarantor that admit the debt can keep a section 7 application in time even years after the NPA date, so lenders should keep and diarise them. Guarantors should note that a without prejudice label did not prevent an acknowledgment here."
+   ],
+   "statutes": [
+    "Insolvency and Bankruptcy Code, 2016, ss. 3(8), 3(11), 3(12), 5(5A), 5(8), 7, 238A",
+    "Indian Contract Act, 1872, s. 128",
+    "Limitation Act, 1963, s. 18, Art. 137"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-ICA",
+     "label": "Indian Contract Act: guarantee, indemnity, pledge, lien",
+     "href": "../other-laws/#d/ACT-ICA"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-LIM",
+     "label": "Limitation Act: time limits for recovery suits",
+     "href": "../other-laws/#d/ACT-LIM"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2021/english/2021_2_924_963_EN.pdf",
+   "facts": "A bank lent to a proprietary firm of the appellant, and a listed company of which he was a promoter guaranteed the loans. The accounts became NPA in January 2010 and the bank filed a section 7 application against the guarantor company in February 2019. The NCLT admitted it and the NCLAT agreed.",
+   "forum": "sc",
+   "area": "guarantees"
   },
   {
    "id": "SSIMA",
@@ -3973,6 +4849,51 @@
    "area": "stress"
   },
   {
+   "id": "CHAUGULE",
+   "title": "Pandurang Ganpati Chaugule v. Vishwasrao Patil Murgud Sahakari Bank Ltd",
+   "court": "Supreme Court",
+   "date": "2020-05-05",
+   "neutral_citation": "2020 INSC 382",
+   "report_citation": "[2020] 5 SCR 1038",
+   "case_no": "Civil Appeal No. 5674 of 2009",
+   "bench": "Arun Mishra, Indira Banerjee, Vineet Saran, M.R. Shah and Aniruddha Bose JJ.",
+   "topic": "SARFAESI applies to co-operative banks",
+   "sectors": [
+    "lending"
+   ],
+   "issue": "Can co-operative banks registered under State laws or the Multi-State Co-operative Societies Act use the SARFAESI Act to recover their dues, and did Parliament have the power to extend it to them?",
+   "holding": [
+    "Co-operative banks under State laws and multi-State co-operative banks are governed, as to banking, by laws under Entry 45 of List I. Their incorporation, regulation and winding up, outside Entry 45, fall under Entry 32 of List II.",
+    "Co-operative banks doing banking are 'banking companies' under section 5(c) read with section 56(a) of the Banking Regulation Act, 1949, and cannot operate without complying with that Act and the RBI Act.",
+    "They are 'banks' under section 2(1)(c) of SARFAESI. Recovery is an essential part of banking, so the section 13 procedure applies to them and Parliament was competent under Entry 45 of List I to provide it.",
+    "Section 2(1)(c)(iva), which adds multi-State co-operative banks, and the notification of 28 January 2003 covering co-operative banks registered under State laws are not ultra vires."
+   ],
+   "impact": [
+    "Co-operative banks can enforce security under section 13 of SARFAESI alongside remedies under co-operative societies laws. Borrowers cannot resist enforcement on the ground that a co-operative bank is outside SARFAESI.",
+    "Co-operative banks are confirmed as subject to the Banking Regulation Act and RBI regulation for their banking activity."
+   ],
+   "statutes": [
+    "SARFAESI Act, 2002, ss. 2(1)(c), 2(1)(c)(iva), 2(1)(c)(v), 2(1)(d), 13",
+    "Banking Regulation Act, 1949, ss. 5(b), 5(c), 6, 56(a)",
+    "Multi-State Co-operative Societies Act, 2002",
+    "Constitution of India, Seventh Schedule, List I Entry 45, List II Entry 32, Art. 243ZL"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "ACT-SARFAESI",
+     "label": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act",
+     "href": "../rbi/#d/ACT-SARFAESI"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2020/english/2020_5_1038_1170_EN.pdf",
+   "facts": "A borrower sued in a civil court to challenge a co-operative bank's action under SARFAESI, and other borrowers challenged the 2003 notification bringing co-operative banks under the Act and the 2013 insertion of multi-State co-operative banks. Because of conflicting three-judge decisions, including Greater Bombay Co-op Bank v. United Yarn Tex, the matters were referred to a five-judge Bench.",
+   "forum": "sc",
+   "area": "security"
+  },
+  {
    "id": "TRANSCON",
    "title": "Transcon Skycity Pvt Ltd v. ICICI Bank Ltd",
    "court": "Bombay High Court",
@@ -4209,6 +5130,58 @@
    "facts": "The contract allowed the chairman and managing director of HSCC, a public sector company, to appoint the sole arbitrator. A dispute arose and the foreign contractor asked the Supreme Court to appoint an independent arbitrator.",
    "forum": "sc",
    "area": "arb"
+  },
+  {
+   "id": "ESSAR-COC",
+   "title": "Committee of Creditors of Essar Steel India Ltd v. Satish Kumar Gupta",
+   "court": "Supreme Court",
+   "date": "2019-11-15",
+   "neutral_citation": "2019 INSC 1256",
+   "report_citation": "[2019] 16 SCR 275",
+   "case_no": "Civil Appeal Nos. 8766-67 of 2019",
+   "bench": "R.F. Nariman, Surya Kant and V. Ramasubramanian JJ.",
+   "topic": "Creditors' committee and distribution under a plan",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Can the NCLAT override the creditors' committee and require all financial and operational creditors to be paid the same proportion of their claims under a resolution plan?",
+   "holding": [
+    "No. The NCLAT judgment, which substituted its own wisdom for the commercial wisdom of the committee of creditors and redistributed the plan proceeds equally, was set aside. The resolution process was to proceed under the plan as accepted by the committee on 27 March 2019.",
+    "The NCLT cannot interfere on merits with the committee's commercial decision. Its limited review is to see that the committee considered keeping the debtor a going concern, maximising the value of its assets and the interests of all stakeholders, including operational creditors. If not, it may send the plan back to the committee.",
+    "The equality principle cannot be stretched to treat unequals equally. Creditors are to be treated equitably according to their class: secured or unsecured, financial or operational. The committee does not act in a fiduciary capacity for any group of creditors, and its majority decision binds dissenting creditors.",
+    "An approved plan binds guarantors under section 31(1), so a plan term extinguishing guarantors' subrogation claims applies. Claims not submitted to and decided by the resolution professional cannot be pursued later. In section 12, the word 'mandatorily' was struck down: 330 days is ordinarily the outer limit, but time may be extended in exceptional cases where delay is due to the tribunals."
+   ],
+   "impact": [
+    "Secured financial creditors can negotiate and vote for a plan that pays them more than unsecured and operational creditors, provided the plan meets section 30(2) and the regulations. A dissenting lender cannot insist on equal treatment with assenting lenders of a different class.",
+    "Lenders must file all claims within the process. A guarantor of the corporate debtor cannot rely on subrogation rights that the approved plan extinguishes."
+   ],
+   "statutes": [
+    "Insolvency and Bankruptcy Code, 2016, ss. 12, 21, 24, 28, 30(2), 30(4), 31(1), 60(6), 61(3)",
+    "IBBI (Insolvency Resolution Process for Corporate Persons) Regulations, 2016, regs. 37, 38",
+    "Insolvency and Bankruptcy Code (Amendment) Act, 2019, ss. 4, 6",
+    "Constitution of India, Arts. 14, 19(1)(g)"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    },
+    {
+     "section": "ibc",
+     "id": "REG-CIRP",
+     "label": "CIRP Regulations",
+     "href": "../ibc/#d/REG-CIRP"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2019/english/2019_16_275_423_EN.pdf",
+   "facts": "ArcelorMittal's plan for Essar Steel offered an upfront payment of Rs 35,000 crore against debts of about Rs 42,213 crore, and the creditors' committee distributed it giving secured financial creditors a higher share. The NCLAT redistributed the proceeds so that financial and operational creditors received about 60.7% of their admitted claims irrespective of security. The committee and others appealed, and writ petitions challenged the 2019 amendments to sections 12 and 30.",
+   "forum": "sc",
+   "area": "ibc-process"
   },
   {
    "id": "JIGNESH",
@@ -4688,6 +5661,57 @@
    "area": "other"
   },
   {
+   "id": "SASHIDHAR",
+   "title": "K. Sashidhar v. Indian Overseas Bank",
+   "court": "Supreme Court",
+   "date": "2019-02-05",
+   "neutral_citation": "2019 INSC 148",
+   "report_citation": "[2019] 3 SCR 845",
+   "case_no": "Civil Appeal No. 10673 of 2018",
+   "bench": "A.M. Khanwilkar and Ajay Rastogi JJ.",
+   "topic": "Commercial wisdom of the creditors' committee",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Can the NCLT or NCLAT question financial creditors' decision to reject a resolution plan that failed to get the required voting share?",
+   "holding": [
+    "When a resolution plan is rejected, the NCLT must start liquidation under section 33(1). It has no jurisdiction to analyse the committee's commercial decision or to enquire into the justness of the dissenting financial creditors' rejection.",
+    "The commercial wisdom of the committee of creditors is given paramount status and is non-justiciable. The NCLT's review under section 31, read with section 30(2), and the NCLAT's review under section 61(3), are limited to testing a plan that has been approved, not to approving a plan the committee has rejected.",
+    "A plan that does not get the required voting share is deemed rejected, however many creditors supported it. The 2018 amendment reducing the threshold from 75% to 66% in section 30(4) is not clarificatory and applies only to committee decisions taken on or after 6 June 2018.",
+    "The Court declined to use Article 142 to send the cases back to be decided under the lower threshold, and held that a revised plan cannot be entertained after the 270-day period. The NCLAT's order for liquidation was upheld."
+   ],
+   "impact": [
+    "Lenders voting in a committee of creditors need not give reasons and cannot be second-guessed on the commercial merits of approving or rejecting a plan. A minority that blocks a plan by holding enough of the vote decides the outcome.",
+    "Resolution applicants and promoters cannot ask the NCLT to approve a plan that has failed in the committee on the ground that the dissenting creditors acted unreasonably."
+   ],
+   "statutes": [
+    "Insolvency and Bankruptcy Code, 2016, ss. 30(2), 30(4), 31, 33(1), 61(3)",
+    "IBBI (Insolvency Resolution Process for Corporate Persons) Regulations, 2016, regs. 25, 39",
+    "Constitution of India, Art. 142"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    },
+    {
+     "section": "ibc",
+     "id": "REG-CIRP",
+     "label": "CIRP Regulations",
+     "href": "../ibc/#d/REG-CIRP"
+    }
+   ],
+   "status": "Current",
+   "status_note": "Decided on the 75% voting threshold that applied in October 2017; section 30(4) has required 66% since 6 June 2018.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2019/english/2019_3_845_912_EN.pdf",
+   "facts": "In two corporate insolvencies, resolution plans put to the creditors' committees in October 2017 received about 55.73% (rising to about 66% with later email votes) and 66.57% of the voting share, below the 75% then required. The NCLAT held the plans rejected and that liquidation must follow. The resolution applicant and supporters appealed.",
+   "forum": "sc",
+   "area": "ibc-process"
+  },
+  {
    "id": "VK-JAIN",
    "title": "Vijay Kumar Jain v. Standard Chartered Bank",
    "court": "Supreme Court",
@@ -4893,6 +5917,57 @@
    "url": "https://sayakchandra-lawyer.github.io/financial-regulation-hub/judgments/pdf/NCLAT-BINANI.pdf",
    "facts": "In Binani Cement's insolvency the committee of creditors approved a plan that treated some financial and operational creditors less favourably than others. A rival bidder then offered a higher plan that paid creditors more fairly.",
    "forum": "nclat",
+   "area": "ibc-process"
+  },
+  {
+   "id": "BK-EDU",
+   "title": "B.K. Educational Services Pvt Ltd v. Parag Gupta and Associates",
+   "court": "Supreme Court",
+   "date": "2018-10-11",
+   "neutral_citation": "2018 INSC 956",
+   "report_citation": "[2018] 12 SCR 794",
+   "case_no": "Civil Appeal No. 23988 of 2017",
+   "bench": "R.F. Nariman and Navin Sinha JJ.",
+   "topic": "Limitation for insolvency applications",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Does the Limitation Act apply to applications under sections 7 and 9 of the Code filed before section 238A was inserted in June 2018?",
+   "holding": [
+    "Section 238A, inserted with effect from 6 June 2018, is clarificatory and procedural and applies retrospectively. Otherwise applications to revive time-barred claims would have to be allowed.",
+    "The Limitation Act applied to applications under sections 7 and 9 from the start of the Code, because section 433 of the Companies Act, 2013 applies to the NCLT when it decides those applications.",
+    "'Debt' and 'default' in sections 3(11) and 3(12) refer to debts due in law, that is, not time-barred. The insolvency process can be started only for debts that have not become time-barred.",
+    "Article 137 of the Limitation Act applies. The right to sue accrues when a default occurs, and an application filed more than three years after the default is barred, unless delay can be condoned under section 5 of the Limitation Act. The NCLAT's contrary view was set aside and the appeals were remanded."
+   ],
+   "impact": [
+    "Lenders must file a section 7 application within three years of the date of default, or show a ground that extends or saves limitation. The Code cannot be used to revive a stale debt.",
+    "Condonation of delay under section 5 of the Limitation Act is available only on the facts of a case, so lenders should not rely on it."
+   ],
+   "statutes": [
+    "Insolvency and Bankruptcy Code, 2016, ss. 3(11), 3(12), 7, 9, 238A",
+    "Limitation Act, 1963, s. 5, Art. 137",
+    "Companies Act, 2013, s. 433"
+   ],
+   "links": [
+    {
+     "section": "ibc",
+     "id": "CODE",
+     "label": "IBC, 2016",
+     "href": "../ibc/#d/CODE"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-LIM",
+     "label": "Limitation Act: time limits for recovery suits",
+     "href": "../other-laws/#d/ACT-LIM"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2018/english/2018_12_794_828_EN.pdf",
+   "facts": "Section 238A was inserted into the Code from 6 June 2018 to apply the Limitation Act to proceedings before the NCLT and NCLAT. The NCLAT had held that the Limitation Act did not apply to applications filed before then, so that old debts could found an application. Several corporate debtors appealed.",
+   "forum": "sc",
    "area": "ibc-process"
   },
   {
@@ -5234,6 +6309,63 @@
    "facts": "Kirusa, which provided tele-voting services, sent Mobilox a demand notice for unpaid invoices and applied under section 9 of the IBC. Mobilox replied that Kirusa had breached a non-disclosure agreement, so the amounts were disputed.",
    "forum": "sc",
    "area": "ibc-process"
+  },
+  {
+   "id": "MD-FROZEN",
+   "title": "M.D. Frozen Foods Exports Pvt Ltd v. Hero Fincorp Ltd",
+   "court": "Supreme Court",
+   "date": "2017-09-21",
+   "neutral_citation": "2017 INSC 976",
+   "report_citation": "[2017] 13 SCR 800",
+   "case_no": "Civil Appeal No. 15147 of 2017",
+   "bench": "R.F. Nariman and Sanjay Kishan Kaul JJ.",
+   "topic": "NBFCs: SARFAESI alongside arbitration and for old loans",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Can a lender pursue SARFAESI enforcement while arbitration on the same debt is pending, and can a newly notified NBFC use SARFAESI for loans and NPAs that pre-date its notification?",
+   "holding": [
+    "SARFAESI and arbitration can go hand in hand. This is not a case of election of remedies: the choice is between a civil court, an arbitral tribunal or the DRT, and SARFAESI is a remedy in addition to the Arbitration Act. SARFAESI proceedings are enforcement proceedings, while arbitration is adjudication.",
+    "A bank's or financial institution's money claim is a right in personam and is arbitrable even though matters covered by the RDDB Act are barred from civil courts. The Full Bench of the Delhi High Court in HDFC Bank v. Satpal Singh Bakshi lays down the correct law.",
+    "SARFAESI provides a procedural remedy against security interests already created. It applies to all debts owing and live when the Act became applicable to the lender, so an NBFC notified as a financial institution under section 2(1)(m)(iv) can use it for earlier loan agreements and mortgages.",
+    "The date on which the account was declared an NPA makes no difference. The appeal, which the Court saw as an attempt to delay payment, was dismissed with costs."
+   ],
+   "impact": [
+    "NBFCs and HFCs that become entitled to use SARFAESI can enforce security for their existing book, including accounts already classified as NPAs, and need not abandon pending arbitration to do so.",
+    "Borrowers cannot block SARFAESI action merely because the lender has invoked arbitration or obtained interim orders there."
+   ],
+   "statutes": [
+    "SARFAESI Act, 2002, ss. 2(1)(f), 2(1)(m)(iv), 2(1)(o), 2(1)(zd), 13(2), 31A, 35, 37",
+    "Arbitration and Conciliation Act, 1996, s. 37(2)(b)",
+    "Recovery of Debts Due to Banks and Financial Institutions Act, 1993"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "ACT-SARFAESI",
+     "label": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act",
+     "href": "../rbi/#d/ACT-SARFAESI"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-RDB",
+     "label": "RDB Act: Debts Recovery Tribunals",
+     "href": "../other-laws/#d/ACT-RDB"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-ARB",
+     "label": "Arbitration and Conciliation Act: loan arbitration",
+     "href": "../other-laws/#d/ACT-ARB"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2017/english/2017_13_800_820_EN.pdf",
+   "facts": "The borrowers mortgaged seven properties to an NBFC in 2015 and the account became an NPA in July 2016. In August 2016 a notification brought large NBFCs, including the lender, within SARFAESI. The lender invoked arbitration and obtained interim orders, and also issued section 13(2) notices; the borrowers argued it had elected arbitration and that SARFAESI could not apply to an earlier debt.",
+   "forum": "sc",
+   "area": "security"
   },
   {
    "id": "KANAIYALAL",
@@ -5670,6 +6802,49 @@
    "area": "stress"
   },
   {
+   "id": "SAMPELLY",
+   "title": "Sampelly Satyanarayana Rao v. Indian Renewable Energy Development Agency Ltd",
+   "court": "Supreme Court",
+   "date": "2016-09-19",
+   "neutral_citation": "2016 INSC 887",
+   "report_citation": "[2016] 6 SCR 531",
+   "case_no": "Criminal Appeal No. 867 of 2016",
+   "bench": "Dipak Misra and Adarsh Kumar Goel JJ.",
+   "topic": "Security cheques for loan instalments",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Is the dishonour of a post-dated cheque given for a loan instalment covered by section 138 when the loan agreement describes the cheque as security?",
+   "holding": [
+    "Whether a post-dated cheque is for the discharge of a debt or liability depends on the nature of the transaction. If on the date of the cheque the debt exists or the amount has become legally recoverable, section 138 is attracted. The test is whether the cheque represents an existing enforceable debt or an advance payment with no subsisting debt.",
+    "Although the loan agreement called the post-dated cheques 'security', they were for repayment of instalments. The loan had been disbursed before the cheque dates and the instalments had fallen due, so their dishonour fell under section 138. Indus Airways v. Magnum Aviation, which concerned an advance payment under a cancelled purchase order, was distinguished.",
+    "On a petition to quash, the court proceeds on the averments in the complaint and does not decide disputed facts or the accused's defence. The appeal against the High Court's refusal to quash was dismissed, leaving the director free to contest the case at trial."
+   ],
+   "impact": [
+    "Lenders can prosecute on dishonoured post-dated instalment cheques taken at sanction once the loan has been disbursed and the instalment is due on the cheque date, even where the loan agreement labels them security.",
+    "A borrower's plea that a cheque was only security is a matter for trial, not a ground to quash a complaint that pleads an existing loan debt."
+   ],
+   "statutes": [
+    "Negotiable Instruments Act, 1881, s. 138",
+    "Code of Criminal Procedure, 1973, s. 482"
+   ],
+   "links": [
+    {
+     "section": "laws",
+     "id": "ACT-NI",
+     "label": "NI Act: cheque bounce (s. 138)",
+     "href": "../other-laws/#d/ACT-NI"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2016/english/2016_6_531_540_EN.pdf",
+   "facts": "A government lender agreed in 2001 to lend Rs 11.50 crore to a company for a biomass power project, and took post-dated cheques for the instalments, which the agreement described as security. Eighteen cheques of about Rs 10.3 crore were dishonoured and complaints were filed. A director of the company sought to quash them on the ground that no debt was due when the cheques were given, and the Delhi High Court refused.",
+   "forum": "sc",
+   "area": "other"
+  },
+  {
    "id": "AJMERA",
    "title": "SEBI v. Kishore R. Ajmera",
    "court": "Supreme Court",
@@ -5958,6 +7133,199 @@
    "area": "stress"
   },
   {
+   "id": "MATHEW-VARGHESE",
+   "title": "Mathew Varghese v. M. Amritha Kumar",
+   "court": "Supreme Court",
+   "date": "2014-02-10",
+   "neutral_citation": "",
+   "report_citation": "[2014] 2 SCR 736",
+   "case_no": "Civil Appeal Nos. 1927-1929 of 2014",
+   "bench": "A.K. Patnaik and Fakkir Mohamed Ibrahim Kalifulla JJ.",
+   "topic": "SARFAESI sale: 30 days' notice to borrower",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "What notice must a secured creditor give the borrower before selling the secured asset, and can it sell on a later date relying on an earlier sale notice?",
+   "holding": [
+    "Section 13(8) gives the borrower a valuable right to tender the dues with costs and stop the sale up to the date fixed for sale. The creditor holds the property as a trustee and can sell it only in the manner the Act prescribes. A sale made without informing the borrower of the date and time of sale nullifies the sale.",
+    "Read together, Rule 8(6) and Rule 9(1) require both a clear 30 days' individual notice to the borrower and 30 days' public notice in newspapers. The word 'or' in Rule 9(1) is read as 'and'.",
+    "If a properly notified sale does not take place as scheduled for reasons not solely attributable to the borrower, the earlier notice lapses and the creditor must follow the procedure afresh. Under section 37, Rule 15 of the Income Tax Rules applied through section 29 of the RDDB Act supplements SARFAESI on adjourned sales.",
+    "The bank's sale, made the day after the DRT dismissed the borrowers' application without a fresh notice, was vitiated. The Court still protected the auction purchaser's ownership because the borrowers had not met the High Court's conditions, but directed the purchaser to pay a further Rs. 76 lakh, the difference from the higher price later offered."
+   ],
+   "impact": [
+    "Lenders must serve a 30-day individual sale notice on the borrower as well as publishing the newspaper notice, and must issue a fresh notice whenever a sale is postponed or stayed. A sale on a stale notice is open to challenge.",
+    "Auction purchasers face the risk that a defective sale is reopened or that they are asked to make up the price."
+   ],
+   "statutes": [
+    "SARFAESI Act, 2002, ss. 13(1), 13(8), 35, 37",
+    "Security Interest (Enforcement) Rules, 2002, rr. 8(6), 8(8), 9(1)",
+    "Recovery of Debts Due to Banks and Financial Institutions Act, 1993, s. 29",
+    "Income Tax Rules, 1962, Schedule II, r. 15",
+    "Constitution of India, Art. 300A"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "ACT-SARFAESI",
+     "label": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act",
+     "href": "../rbi/#d/ACT-SARFAESI"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-RDB",
+     "label": "RDB Act: Debts Recovery Tribunals",
+     "href": "../other-laws/#d/ACT-RDB"
+    }
+   ],
+   "status": "Current",
+   "status_note": "Decided on section 13(8) as it then read, under which the borrower could tender the dues 'at any time before the date fixed for sale or transfer'.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2014/english/2014_2_736_796_EN.pdf",
+   "facts": "Guarantors had mortgaged their property to a bank for a business loan. The bank notified a sale in 2007, which was deferred by court order, and on the day after the DRT dismissed the guarantors' application it accepted the appellant's tender of Rs. 1.27 crores without a fresh sale notice. The High Court set aside the sale on conditions and later, by interim orders, allowed a third party to buy the property for Rs. 2.03 crores.",
+   "forum": "sc",
+   "area": "security"
+  },
+  {
+   "id": "NOBLE-KUMAR",
+   "title": "Standard Chartered Bank v. V. Noble Kumar",
+   "court": "Supreme Court",
+   "date": "2013-08-22",
+   "neutral_citation": "2013 INSC 557",
+   "report_citation": "[2013] 10 SCR 762",
+   "case_no": "Criminal Appeal No. 1218 of 2013 with Criminal Appeal No. 1217 of 2013",
+   "bench": "H.L. Gokhale and J. Chelameswar JJ.",
+   "topic": "SARFAESI: section 14 possession without section 13(4)",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Must a secured creditor first try to take possession itself under section 13(4) and Rule 8 before asking the Magistrate for help under section 14, and does a section 14 route deprive the borrower of the section 17 remedy?",
+   "holding": [
+    "No. A secured creditor may first act under section 13(4) and approach the Magistrate under section 14 on meeting resistance, but it is not mandatory to attempt possession on its own before going to the Magistrate.",
+    "However possession is obtained, directly or through the Magistrate under section 14, taking possession is a measure under section 13(4) against which the borrower may apply under section 17. That remedy is like a suit and is available after the measure is taken and before the sale.",
+    "Rule 8 of the Security Interest (Enforcement) Rules governs possession taken by the creditor without the court; it does not bind the Magistrate or the officer the Magistrate appoints. After possession is handed over by any route, the later provisions of Rule 8 on preservation, valuation and sale apply.",
+    "On the facts, the High Court's order was set aside and the Magistrate's order restored. Because the guarantor had not answered the section 13(2) notice and had stalled the matter for almost four years through a writ petition, he could not now invoke section 17, but could still seek his property back under section 13(8)."
+   ],
+   "impact": [
+    "Lenders can apply under section 14 at the outset where resistance is expected, without a failed attempt at self-help possession.",
+    "Borrowers who bypass the DRT and sit on writ petitions risk losing the section 17 remedy."
+   ],
+   "statutes": [
+    "SARFAESI Act, 2002, ss. 13(2), 13(3A), 13(4), 13(8), 14, 17",
+    "Security Interest (Enforcement) Rules, 2002, r. 8",
+    "Code of Criminal Procedure, 1973"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "ACT-SARFAESI",
+     "label": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act",
+     "href": "../rbi/#d/ACT-SARFAESI"
+    }
+   ],
+   "status": "Current",
+   "status_note": "The application under section 14 was made before Act 1 of 2013 inserted the proviso requiring an affidavit and sub-section (1A); the Court noted those provisions were not in force on the date of the Magistrate's order.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2013/english/2013_10_762_792_EN.pdf",
+   "facts": "A guarantor mortgaged property to secure a loan from the bank. After a section 13(2) notice in 2007 went unanswered, the bank applied directly to the Chief Judicial Magistrate under section 14, who appointed an advocate commissioner to take possession. The Madras High Court set this aside on the guarantor's writ petition.",
+   "forum": "sc",
+   "area": "security"
+  },
+  {
+   "id": "SAHARA",
+   "title": "Sahara India Real Estate Corporation Ltd v. SEBI",
+   "court": "Supreme Court",
+   "date": "2012-08-31",
+   "neutral_citation": "2012 INSC 367",
+   "report_citation": "[2012] 12 SCR 1",
+   "case_no": "Civil Appeal No. 9813 of 2011 with Civil Appeal No. 9833 of 2011",
+   "bench": "K.S. Radhakrishnan and Jagdish Singh Khehar JJ.",
+   "topic": "SEBI jurisdiction over unlisted public issues of hybrid securities",
+   "sectors": [
+    "lending",
+    "mf",
+    "broking"
+   ],
+   "issue": "Could two unlisted Sahara companies raise money from millions of people through optionally fully convertible debentures (OFCDs) as a private placement, outside SEBI's control, and must they refund the money?",
+   "holding": [
+    "An offer of shares or debentures to fifty or more persons is an issue to the public. Once the number forty nine is crossed, the proviso to section 67(3) of the Companies Act, 1956 applies, section 73(1) requires an application for listing, and the matter falls under SEBI's administration under section 55A of that Act.",
+    "The OFCDs were hybrids and so securities. SEBI has jurisdiction over them because 'securities' in section 2(45AA) of the Companies Act includes hybrids, and section 55A gives SEBI the administration of securities matters.",
+    "SEBI has a duty under section 11A of the SEBI Act to protect investors in securities that are listed, required to be listed or intended to be listed, and power under section 11B and regulation 107 of the ICDR Regulations 2009 to direct the refund of money raised in breach of the rules.",
+    "The Preferential Allotment Rules of 2003 and 2011 are subordinate legislation. They cannot override sections 67(3) and 73 and must be read subject to them.",
+    "A company that fails to apply for listing is liable under section 73(2) to refund the money collected with interest. Saharas were ordered to deposit the amounts with SEBI with interest at 15% per annum within three months, for SEBI to verify the subscribers and repay them.",
+    "In the concurring opinion, Khehar J. held that a company that withholds basic information SEBI asks for invites an adverse presumption under section 114 of the Evidence Act, and that an offer to about 3 crore persons could not be a private placement."
+   ],
+   "impact": [
+    "Any company, including an NBFC, HFC or other lender raising money through debentures or hybrid instruments, cannot treat an offer to fifty or more persons as private. It is a public issue that must meet listing and SEBI disclosure requirements, whatever the instrument is called.",
+    "Unlisted status does not put a fund raiser beyond SEBI. Brokers, distributors and agents selling such instruments to the public should expect SEBI to act against the issue and to order refunds with interest.",
+    "Refusing to give SEBI information it has asked for can be held against the company, so issuers and intermediaries should answer SEBI's information calls in full."
+   ],
+   "statutes": [
+    "Companies Act, 1956, ss. 2(19A), 2(45AA), 55A, 56, 60B, 67(3), 73(1), 73(2), 81(1A)",
+    "Securities and Exchange Board of India Act, 1992, ss. 11, 11A, 11B",
+    "Securities Contracts (Regulation) Act, 1956, ss. 2(h), 28(1)(b)",
+    "SEBI (Issue of Capital and Disclosure Requirements) Regulations, 2009, reg. 107",
+    "SEBI (Disclosure and Investor Protection) Guidelines, 2000",
+    "Companies (Central Government's) General Rules and Forms, 1956, r. 40",
+    "Indian Evidence Act, 1872, s. 114"
+   ],
+   "links": [],
+   "status": "Current",
+   "status_note": "Decided under the Companies Act, 1956, the DIP Guidelines 2000 and the ICDR Regulations 2009 as they then stood.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2012/english/2012_12_1_255_EN.pdf",
+   "facts": "Two unlisted Sahara group companies, SIRECL and SHICL, issued OFCDs through red herring prospectuses dated 13.3.2008 and 16.10.2009, claiming a private placement. The offer went to about 3 crore persons and the companies were said to have collected about Rs. 27,000 crores. SEBI's whole time member ordered a refund with interest on 23.6.2011, the Securities Appellate Tribunal upheld it on 18.10.2011, and the companies appealed.",
+   "forum": "sc",
+   "area": "markets"
+  },
+  {
+   "id": "ANEETA-HADA",
+   "title": "Aneeta Hada v. Godfather Travels & Tours Pvt Ltd",
+   "court": "Supreme Court",
+   "date": "2012-04-27",
+   "neutral_citation": "2012 INSC 187",
+   "report_citation": "[2012] 5 SCR 503",
+   "case_no": "Criminal Appeal No. 838 of 2008",
+   "bench": "Dalveer Bhandari, Sudhansu Jyoti Mukhopadhaya and Dipak Misra JJ.",
+   "topic": "Cheque bounce: company must be an accused",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Can a director or authorised signatory be prosecuted under section 138 for a company's dishonoured cheque without the company being made an accused?",
+   "holding": [
+    "No. Section 141 makes directors and officers vicariously liable only for an offence committed by the company. Read strictly, commission of the offence by the company is a condition precedent, so arraigning the company as an accused is imperative.",
+    "Sheoratan Agarwal v. State of Madhya Pradesh was overruled. Anil Hada v. Indian Acrylic Ltd was overruled so far as it allowed officers to be prosecuted without the company, except where there is a legal impediment to proceeding against the company.",
+    "The same reasoning applies to section 85 of the Information Technology Act, 2000. The proceedings, brought without the company as an accused, were quashed."
+   ],
+   "impact": [
+    "A lender suing on a corporate borrower's dishonoured cheque must name the company as an accused alongside the directors or signatories. A complaint against individuals alone is liable to be quashed.",
+    "The judgment leaves room for proceeding against officers where there is a legal impediment to prosecuting the company, so lenders should record any such impediment in the complaint."
+   ],
+   "statutes": [
+    "Negotiable Instruments Act, 1881, ss. 7, 138, 139, 141",
+    "Information Technology Act, 2000, ss. 67, 85"
+   ],
+   "links": [
+    {
+     "section": "laws",
+     "id": "ACT-NI",
+     "label": "NI Act: cheque bounce (s. 138)",
+     "href": "../other-laws/#d/ACT-NI"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-IT",
+     "label": "Information Technology Act: e-contracts, e-signatures, data security",
+     "href": "../other-laws/#d/ACT-IT"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2012/english/2012_5_503_546_EN.pdf",
+   "facts": "An authorised signatory of a company issued a company cheque that was dishonoured. The payee filed a section 138 complaint against the signatory without making the company an accused, and the High Court refused to quash it. A two-judge Bench differed on the point and the appeals were placed before three judges.",
+   "forum": "sc",
+   "area": "other"
+  },
+  {
    "id": "CITICORP",
    "title": "Citicorp Maruti Finance Ltd v. S. Vijayalaxmi",
    "court": "Supreme Court",
@@ -6053,6 +7421,57 @@
    "area": "security"
   },
   {
+   "id": "BOOZ-ALLEN",
+   "title": "Booz-Allen & Hamilton Inc v. SBI Home Finance Ltd",
+   "court": "Supreme Court",
+   "date": "2011-04-15",
+   "neutral_citation": "2011 INSC 301",
+   "report_citation": "[2011] 7 SCR 310",
+   "case_no": "Civil Appeal No. 5440 of 2002",
+   "bench": "R.V. Raveendran and J.M. Panchal JJ.",
+   "topic": "Arbitrability of mortgage enforcement suits",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Must a court refer a lender's suit to enforce a mortgage to arbitration under section 8 of the Arbitration Act when the parties' agreement contains an arbitration clause?",
+   "holding": [
+    "On a section 8 application in a pending suit, the court must decide all aspects of arbitrability itself. Even if there is an arbitration agreement covering the dispute, the court will refuse to refer the parties if the subject matter can be decided only by a public forum or the relief can be granted only by a special court or tribunal.",
+    "Every civil or commercial dispute that a court can decide is in principle arbitrable unless excluded expressly or by necessary implication. Disputes about rights in personam are generally arbitrable and disputes about rights in rem are generally for the courts, though this is not a rigid rule.",
+    "A mortgage is a transfer of a right in rem, and a suit for sale, foreclosure or redemption of mortgaged property must be tried by a court, not an arbitral tribunal, because the court must protect the interests of third parties under Order 34 of the Code of Civil Procedure. Specific performance of an agreement to mortgage is arbitrable, but the issues in a mortgage suit cannot be split.",
+    "A reply opposing an interim injunction or receiver application is not the 'first statement on the substance of the dispute' under section 8, and mere delay in applying does not waive the right to arbitrate. The section 8 application still failed because the mortgage suit was not arbitrable."
+   ],
+   "impact": [
+    "Lenders and housing finance companies can enforce a mortgage by a court suit without being forced into arbitration, even where the loan or deposit documents contain an arbitration clause. The Court treated a claim for specific performance of an agreement to mortgage as arbitrable.",
+    "Borrowers who oppose interim relief in a lender's suit do not lose their right to seek arbitration of arbitrable claims merely by filing that reply."
+   ],
+   "statutes": [
+    "Arbitration and Conciliation Act, 1996, ss. 8, 11, 34(2)(b), 48(2)",
+    "Code of Civil Procedure, 1908, O. 34, O. 8 r. 1",
+    "Transfer of Property Act, 1882"
+   ],
+   "links": [
+    {
+     "section": "laws",
+     "id": "ACT-ARB",
+     "label": "Arbitration and Conciliation Act: loan arbitration",
+     "href": "../other-laws/#d/ACT-ARB"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-TPA",
+     "label": "Transfer of Property Act: mortgages, charges, assignment of debts",
+     "href": "../other-laws/#d/ACT-TPA"
+    }
+   ],
+   "status": "Current",
+   "status_note": "Sections 8 and 11 of the Arbitration Act were amended in 2015 and 2019, and Vidya Drolia v. Durga Trading Corporation (2020) later restated the test for when a dispute cannot go to arbitration (see the Drolia entry).",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2011/english/2011_7_310_353_EN.pdf",
+   "facts": "Two companies borrowed from SBI Home Finance against Mumbai flats, which they licensed to the appellant under a tripartite deposit agreement with an arbitration clause. When one loan was not repaid, the lender sued in the High Court to enforce the mortgage and for possession. About 20 months later the appellant applied under section 8 for reference to arbitration, which the High Court rejected.",
+   "forum": "sc",
+   "area": "arb"
+  },
+  {
    "id": "BNY-WOCK",
    "title": "BNY Corporate Trustee Services Ltd v. Wockhardt Ltd",
    "court": "Bombay High Court",
@@ -6089,6 +7508,148 @@
    "facts": "Wockhardt failed to redeem foreign currency convertible bonds on maturity. The bond trustee filed a winding-up petition. Wockhardt argued that it was under corporate debt restructuring and that the trustee lacked standing.",
    "forum": "hc",
    "area": "recovery"
+  },
+  {
+   "id": "APS-STAR",
+   "title": "ICICI Bank Ltd v. Official Liquidator of APS Star Industries Ltd",
+   "court": "Supreme Court",
+   "date": "2010-09-30",
+   "neutral_citation": "2010 INSC 663",
+   "report_citation": "[2010] 12 SCR 644",
+   "case_no": "Civil Appeal No. 8393 of 2010",
+   "bench": "S.H. Kapadia CJI and Swatanter Kumar J.",
+   "topic": "Assignment of NPAs between banks",
+   "sectors": [
+    "lending"
+   ],
+   "issue": "Is the assignment of debts, including NPAs, by one bank to another a permissible banking activity, so that the assignee can be substituted as secured creditor?",
+   "holding": [
+    "Yes. Dealing in NPAs between banks is permissible under the Banking Regulation Act. The RBI guidelines dated 13 July 2005 on purchase and sale of non-performing financial assets, issued under sections 21 and 35A, authorise it and have statutory force as a supplement to the Act.",
+    "A debt is an asset of the bank, which it can transfer with the underlying security. The transfer does not affect the borrower's rights, and under the deed only the receivables passed, not the assignor's obligations to the borrower, so the assignment was valid.",
+    "That the SARFAESI Act lets specified entities buy NPAs from banks does not mean banks cannot transfer their own assets between themselves. The High Court's contrary view was set aside and the matters were remitted on the other issues, including the Registration Act."
+   ],
+   "impact": [
+    "Banks can sell loans and NPAs to other banks, and assignees can step into the assignor's place as secured creditor in pending proceedings, subject to complying with the applicable RBI guidelines.",
+    "Borrowers cannot resist substitution of the assignee merely because their consent to the assignment was not taken."
+   ],
+   "statutes": [
+    "Banking Regulation Act, 1949, ss. 6(1)(a), 6(1)(n), 8, 9, 21, 35A",
+    "SARFAESI Act, 2002",
+    "Registration Act, 1908"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "ACT-SARFAESI",
+     "label": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act",
+     "href": "../rbi/#d/ACT-SARFAESI"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-REG",
+     "label": "Registration Act: which loan documents must be registered",
+     "href": "../other-laws/#d/ACT-REG"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2010/english/2010_12_644_691_EN.pdf",
+   "facts": "ICICI Bank assigned trade credit debts of about Rs. 52.45 crore, with the underlying security, to Kotak Mahindra Bank. When Kotak sought substitution as secured creditor in the winding up of one borrower, the Company Court refused and the Gujarat High Court held that assignment of debts was not an activity permitted to banks.",
+   "forum": "sc",
+   "area": "rbi"
+  },
+  {
+   "id": "TONDON",
+   "title": "United Bank of India v. Satyawati Tondon",
+   "court": "Supreme Court",
+   "date": "2010-07-26",
+   "neutral_citation": "2010 INSC 428",
+   "report_citation": "[2010] 9 SCR 1",
+   "case_no": "Civil Appeal No. 5990 of 2010",
+   "bench": "G.S. Singhvi and Asok Kumar Ganguly JJ.",
+   "topic": "SARFAESI against guarantor; writ petitions barred",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Can a bank take SARFAESI measures against a guarantor's mortgaged property without first proceeding against the borrower, and should a High Court entertain a writ petition against those measures?",
+   "holding": [
+    "Yes. The liability of the guarantor and the principal debtor is co-extensive, so the bank could issue notices to the guarantor under sections 13(2) and 13(4) and apply under section 14 without first trying to recover from the borrower. The High Court misdirected itself in holding otherwise.",
+    "The expression 'any person' in section 17(1) covers the borrower, the guarantor and anyone else affected by action under section 13(4) or section 14. The remedy before the DRT and the Appellate Tribunal, which can pass interim orders, is expeditious and effective.",
+    "The High Court should not have entertained the guarantor's writ petition. Where a statute such as SARFAESI or the DRT Act provides a complete mechanism, the High Court must insist that the person exhaust that remedy before invoking Article 226, a rule applied with greater rigour to the recovery of dues of banks and financial institutions."
+   ],
+   "impact": [
+    "Lenders can enforce a guarantor's security under SARFAESI in parallel with, or before, action against the borrower.",
+    "Borrowers and guarantors challenging possession or section 14 orders should go to the DRT under section 17. Lenders can ask High Courts to decline writ petitions that bypass that route."
+   ],
+   "statutes": [
+    "SARFAESI Act, 2002, ss. 13(2), 13(4), 14, 17(1), 18",
+    "Indian Contract Act, 1872, s. 140",
+    "Constitution of India, Arts. 136, 226"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "ACT-SARFAESI",
+     "label": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act",
+     "href": "../rbi/#d/ACT-SARFAESI"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-ICA",
+     "label": "Indian Contract Act: guarantee, indemnity, pledge, lien",
+     "href": "../other-laws/#d/ACT-ICA"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2010/english/2010_9_1_32_EN.pdf",
+   "facts": "A bank lent to a proprietorship firm and the respondent guaranteed the loan, mortgaging her house. After default the bank served notice under section 13(2), obtained an order under section 14 from the District Magistrate and issued a notice under section 13(4). The High Court, on the guarantor's writ petition, restrained the bank because it had not first proceeded against the borrower.",
+   "forum": "sc",
+   "area": "security"
+  },
+  {
+   "id": "RANGAPPA",
+   "title": "Rangappa v. Sri Mohan",
+   "court": "Supreme Court",
+   "date": "2010-05-07",
+   "neutral_citation": "2010 INSC 289",
+   "report_citation": "[2010] 6 SCR 507",
+   "case_no": "Criminal Appeal No. 1020 of 2010",
+   "bench": "K.G. Balakrishnan CJI, P. Sathasivam and J.M. Panchal JJ.",
+   "topic": "Cheque bounce: presumption of debt and rebuttal",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Does the presumption under section 139 of the Negotiable Instruments Act cover the existence of a legally enforceable debt, and what must the accused show to rebut it?",
+   "holding": [
+    "Section 138 can be attracted when a post-dated cheque is dishonoured because the drawer told the bank to stop payment, whether or not the account had enough funds.",
+    "The presumption under section 139 includes the existence of a legally enforceable debt or liability. It is rebuttable, but there is an initial presumption in favour of the complainant.",
+    "Section 139 is a reverse onus clause that places an evidentiary burden, not a persuasive one, on the accused. The accused rebuts it on a preponderance of probabilities, by raising a probable defence that creates doubt about the debt, and may rely on the complainant's own material.",
+    "On the facts, the accused admitted his signature, raised the defence of a lost blank cheque late and did not reply to the statutory notice. The presumption was not rebutted and the High Court's conviction was left undisturbed."
+   ],
+   "impact": [
+    "A lender holding a signed cheque starts with the presumption of a legally enforceable debt in its favour, and stop payment instructions do not take the dishonour outside section 138.",
+    "Borrowers can defeat the presumption with a probable defence rather than strict proof, so lenders should keep the loan documents and account statements that show the debt, and should note whether the statutory notice was answered."
+   ],
+   "statutes": [
+    "Negotiable Instruments Act, 1881, ss. 118, 138, 139"
+   ],
+   "links": [
+    {
+     "section": "laws",
+     "id": "ACT-NI",
+     "label": "NI Act: cheque bounce (s. 138)",
+     "href": "../other-laws/#d/ACT-NI"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2010/english/2010_6_507_527_EN.pdf",
+   "facts": "The accused had engaged the complainant, a civil engineer, to supervise the construction of his house and issued a cheque to repay money spent on it. The cheque was returned because the drawer had stopped payment. The trial court acquitted, and the High Court convicted on appeal.",
+   "forum": "sc",
+   "area": "other"
   },
   {
    "id": "TRANSCORE",
@@ -6173,6 +7734,50 @@
    "area": "security"
   },
   {
+   "id": "SHRIRAM-MF",
+   "title": "SEBI v. Shriram Mutual Fund",
+   "court": "Supreme Court",
+   "date": "2006-05-23",
+   "neutral_citation": "2006 INSC 353",
+   "report_citation": "[2006] Supp. 2 SCR 833",
+   "case_no": "Civil Appeal Nos. 9523-9524 of 2003",
+   "bench": "Dr. A.R. Lakshmanan and Lokeshwar Singh Panta JJ.",
+   "topic": "No mens rea for SEBI civil penalties",
+   "sectors": [
+    "mf",
+    "broking"
+   ],
+   "issue": "Must SEBI prove that a mutual fund meant to break the regulations before it can impose a penalty under Chapter VI-A of the SEBI Act?",
+   "holding": [
+    "No. Mens rea is not an essential ingredient of a breach of a civil statute. The penalty is attracted as soon as the breach of the statutory obligation is established, and the intention of the party is irrelevant.",
+    "Proceedings under Chapter VI-A of the SEBI Act are not criminal. Penalties there are for breach of civil obligations, and nothing in sections 15D(b) and 15E requires mens rea to be proved. Once the breach is established, penalty must follow and only the amount is discretionary.",
+    "The Securities Appellate Tribunal was wrong to rely on Hindustan Steel v. State of Orissa, which concerned criminal or quasi-criminal proceedings, and wrong to treat redemption pressure as a special circumstance. Every mutual fund must redeem units on request under the scheme terms.",
+    "The limit in regulation 25(7)(a) on business routed through brokers associated with the sponsor exists to stop undue advantage to those brokers. The penalties on the fund and its asset management company were restored."
+   ],
+   "impact": [
+    "Mutual funds, AMCs and other SEBI intermediaries cannot defend a penalty for a regulatory breach by showing there was no intention to break the rules. Mitigating factors go only to the amount.",
+    "Concentration of a fund's dealing with brokers associated with its sponsor is treated as harmful to unit holders, so AMCs should monitor associate broker limits closely."
+   ],
+   "statutes": [
+    "Securities and Exchange Board of India Act, 1992, ss. 15D(b), 15E, 15I, 15J, 15Z, Chapter VI-A",
+    "SEBI (Mutual Funds) Regulations, 1996, reg. 25(7)(a)"
+   ],
+   "links": [
+    {
+     "section": "sebi",
+     "id": "REG-MF-OLD",
+     "label": "Mutual Funds Regulations 1996",
+     "href": "../sebi/#d/REG-MF-OLD"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2006/english/S_2006_2_833_852_EN.pdf",
+   "facts": "Shriram Mutual Fund's asset management company routed business through brokers associated with its sponsor above the 5% limit in regulation 25(7)(a) on 12 occasions over six quarters. SEBI's Adjudicating Officer imposed penalties of Rs. 5 lakh and Rs. 2 lakh. The Securities Appellate Tribunal set them aside for want of mala fide intention, and SEBI appealed.",
+   "forum": "sc",
+   "area": "markets"
+  },
+  {
    "id": "SIDCO",
    "title": "ICICI Bank Ltd v. SIDCO Leathers Ltd",
    "court": "Supreme Court",
@@ -6210,6 +7815,102 @@
    "facts": "ICICI Bank held a first charge over a company's assets and another lender held a second charge. When the company was wound up, the second charge holder argued that section 529A of the Companies Act, which ranks secured creditors pari passu with workmen, also wiped out priority among secured creditors.",
    "forum": "sc",
    "area": "security"
+  },
+  {
+   "id": "MARDIA",
+   "title": "Mardia Chemicals Ltd v. Union of India",
+   "court": "Supreme Court",
+   "date": "2004-04-08",
+   "neutral_citation": "2004 INSC 244",
+   "report_citation": "[2004] 3 SCR 982",
+   "case_no": "Transfer Case (C) Nos. 92-95 of 2002 with connected writ petitions, transfer cases and civil appeals",
+   "bench": "V.N. Khare CJI, Brijesh Kumar and Arun Kumar JJ.",
+   "topic": "SARFAESI: constitutional validity and borrower safeguards",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Is the SARFAESI Act constitutionally valid, and does it give borrowers an adequate way to challenge a secured creditor's enforcement?",
+   "holding": [
+    "The Act and its provisions are valid, except section 17(2), which required a deposit of 75% of the amount claimed before the DRT would entertain the borrower's application. That condition was oppressive, onerous and arbitrary and was struck down under Article 14.",
+    "Under section 13(2) the creditor must serve 60 days' notice, consider the borrower's reply with due application of mind and communicate its reasons for rejecting the objections, however brief, before taking measures under section 13(4). The reasons are for the borrower's information and do not by themselves give a right to go to the DRT.",
+    "Once measures are taken under section 13(4), and before the sale, the borrower may apply to the DRT under section 17, which can grant a stay or interim order. Section 34 bars civil suits on any matter the DRT can decide, but a civil suit lies to a very limited extent, for example where the creditor's action is alleged to be fraudulent.",
+    "The borrower's right of redemption is not completely lost because of section 13(4). Where the amount due is disputed, the difference can be kept open and decided before the sale."
+   ],
+   "impact": [
+    "Lenders must answer objections to a section 13(2) notice with reasons before taking possession or other measures under section 13(4). A bare rejection invites challenge.",
+    "Borrowers' main remedy against enforcement is the DRT under section 17, not a civil suit. Lenders can resist civil suits under section 34 unless fraud or a plainly untenable claim is alleged."
+   ],
+   "statutes": [
+    "SARFAESI Act, 2002, ss. 13(1), 13(2), 13(4), 13(8), 17, 17(2), 34",
+    "Security Interest (Enforcement) Rules, 2002, r. 9",
+    "Transfer of Property Act, 1882, s. 69",
+    "Constitution of India, Art. 14"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "ACT-SARFAESI",
+     "label": "Securitisation and Reconstruction of Financial Assets and Enforcement of Security Interest Act",
+     "href": "../rbi/#d/ACT-SARFAESI"
+    },
+    {
+     "section": "laws",
+     "id": "ACT-TPA",
+     "label": "Transfer of Property Act: mortgages, charges, assignment of debts",
+     "href": "../other-laws/#d/ACT-TPA"
+    }
+   ],
+   "status": "Current",
+   "status_note": "Decided on the Act as originally enacted in 2002, when section 17(2) required a deposit of 75% of the amount claimed before the DRT would entertain the borrower's application.",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2004/english/2004_3_982_1038_EN.pdf",
+   "facts": "Banks and financial institutions served notices under section 13 on defaulting borrowers, including one by IDBI on Mardia Chemicals, demanding the arrears within 60 days, failing which they would enforce their security without going to court. Borrowers challenged the validity of the Act, mainly sections 13, 15, 17 and 34, in the High Courts and the Supreme Court.",
+   "forum": "sc",
+   "area": "security"
+  },
+  {
+   "id": "RAVINDRA",
+   "title": "Central Bank of India v. Ravindra",
+   "court": "Supreme Court",
+   "date": "2001-10-18",
+   "neutral_citation": "2001 INSC 520",
+   "report_citation": "[2001] Supp. 4 SCR 323",
+   "case_no": "Special Leave Petition (C) No. 2421 of 1993 with connected appeals and petitions",
+   "bench": "A.S. Anand CJI, K.T. Thomas, R.C. Lahoti, N. Santosh Hegde and S.N. Variava JJ.",
+   "topic": "Compound interest and section 34 CPC",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "In a bank's recovery suit, can interest capitalised at periodical rests form part of the 'principal sum adjudged' on which the court awards interest under section 34 of the Code of Civil Procedure?",
+   "holding": [
+    "Yes. Subject to a binding stipulation in a voluntary contract or an established practice or usage, interest on loans may be charged at periodical rests and capitalised when unpaid. The amount advanced plus interest so capitalised can be adjudged the principal sum on the date of suit, and it is 'such principal sum' under section 34(1) CPC.",
+    "Interest pendente lite and after decree remains in the court's discretion under section 34. If the interest component is disproportionate to the amount actually advanced, the court may award a lower rate or decline interest, for reasons.",
+    "Penal interest cannot be capitalised, and interest on penal interest cannot be claimed. Interest charged or capitalised in breach of RBI directives on rates or rests must be excluded from the capital sum.",
+    "RBI directions under sections 21 and 35A of the Banking Regulation Act bind those within their scope and serve as the standard for judging whether interest is excessive or usurious. Banks are expected to plead that interest was charged and capitalised as the directives permit and to file a detailed statement of account."
+   ],
+   "impact": [
+    "Lenders may sue for the capitalised balance and seek interest on it, but must be able to show that rates and rests complied with RBI directives and that the borrower was told of the debits.",
+    "Penal charges should be kept out of the capitalised principal, and agricultural loans may be compounded only at annual or six-monthly rests matching crop cycles."
+   ],
+   "statutes": [
+    "Code of Civil Procedure, 1908, s. 34",
+    "Banking Regulation Act, 1949, ss. 21, 35A, 46(4)"
+   ],
+   "links": [
+    {
+     "section": "rbi",
+     "id": "MD-STRESS",
+     "label": "Resolution of Stressed Assets",
+     "href": "../rbi/#d/MD-STRESS"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=2001/english/S_2001_4_323_365_EN.pdf",
+   "facts": "A bank lent at 11% a year with quarterly rests and sued for Rs. 1,51,825, the outstanding including capitalised interest. The High Court allowed future interest only on Rs. 99,000, said to be the principal. A three-Judge Bench referred the meaning of 'principal sum adjudged' in section 34 CPC to a Constitution Bench.",
+   "forum": "sc",
+   "area": "stress"
   },
   {
    "id": "INDIAN-BANK-OL",
@@ -6250,6 +7951,83 @@
    "facts": "Indian Bank obtained a mortgage decree (giving time to pay before sale) against a company. The mortgage had not been registered with the Registrar of Companies. When the company was wound up, the official liquidator asked the court to declare the decree void.",
    "forum": "sc",
    "area": "security"
+  },
+  {
+   "id": "UPCOOP-SINGH",
+   "title": "U.P. Co-operative Federation Ltd v. Singh Consultants and Engineers Pvt Ltd",
+   "court": "Supreme Court",
+   "date": "1987-11-19",
+   "neutral_citation": "1987 INSC 341",
+   "report_citation": "[1988] 1 SCR 1124",
+   "case_no": "Civil Appeal No. 3054 of 1987",
+   "bench": "Sabyasachi Mukharji and K. Jagannatha Shetty JJ.",
+   "topic": "Performance bank guarantees: when courts may restrain invocation",
+   "sectors": [
+    "lending"
+   ],
+   "issue": "Can a court restrain a beneficiary from invoking unconditional performance bank guarantees because of a dispute under the underlying construction contract?",
+   "holding": [
+    "An irrevocable letter of credit, a confirmed letter of credit or a bank guarantee can be restrained only where there is a serious dispute with a good prima facie case of fraud, and special equities in the form of preventing irretrievable injustice. Commitments of banks must be honoured free from interference by the courts.",
+    "A performance guarantee stands on the same footing as a letter of credit. The bank has no defence except fraud, and the fraud must be of an egregious nature that vitiates the entire underlying transaction, and be the beneficiary's own fraud (Shetty J.).",
+    "An injunction against the beneficiary has the same effect as one against the bank, so it makes no difference that the bank was not a party. The contractor's complaints of delay and defective machinery showed neither fraud nor irretrievable injustice, since it could sue for damages. The High Court's injunction was set aside and the trial court's refusal restored."
+   ],
+   "impact": [
+    "Banks that give unconditional or performance guarantees must pay on a demand made in terms of the guarantee, and should not look into whether the contractor actually defaulted. Borrowers cannot get round this by suing only the beneficiary.",
+    "Contractors and borrowers who dispute an invocation are usually left to a damages claim against the beneficiary, unless they can show the beneficiary's egregious fraud or irretrievable injustice."
+   ],
+   "statutes": [
+    "Arbitration Act, 1940, s. 41"
+   ],
+   "links": [],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=1988/english/1988_1_1124_1150_EN.pdf",
+   "facts": "A State co-operative federation engaged a private company to supply and commission a vanaspati plant. A bank gave two guarantees, payable on demand without reference to the contractor, with the federation as sole judge of default. The federation invoked them for delay, and the High Court in revision restrained it from realising the guarantees.",
+   "forum": "sc",
+   "area": "guarantees"
+  },
+  {
+   "id": "DAMODAR-PRASAD",
+   "title": "Bank of Bihar Ltd v. Damodar Prasad",
+   "court": "Supreme Court",
+   "date": "1968-08-08",
+   "neutral_citation": "1968 INSC 184",
+   "report_citation": "[1969] 1 SCR 620",
+   "case_no": "Civil Appeal No. 1109 of 1965",
+   "bench": "S.M. Sikri, R.S. Bachawat and K.S. Hegde JJ.",
+   "topic": "Guarantor's liability: no need to sue borrower first",
+   "sectors": [
+    "lending",
+    "hfc"
+   ],
+   "issue": "Can a court direct a bank to enforce a money decree against the guarantor only after it has exhausted its remedies against the principal borrower?",
+   "holding": [
+    "Under section 128 of the Contract Act, unless the contract provides otherwise, the surety's liability is co-extensive with the principal debtor's. It is immediate and is not deferred until the creditor has exhausted its remedies against the principal debtor.",
+    "Without some special equity, the surety cannot restrain execution of a decree against it until the creditor has exhausted its remedies against the principal, and the principal's solvency is not a ground for doing so. A surety who pays is subrogated to the creditor's rights under section 140 and can then recover from the principal.",
+    "The trial court's direction was set aside. An order under Order XX rule 11(1) CPC postponing payment needs sufficient reasons and must be clear and specific, and this vague direction met neither test. Even assuming an inherent power under section 151, the ends of justice did not require postponement."
+   ],
+   "impact": [
+    "Lenders may sue and execute against guarantors without first pursuing the borrower or its security, unless the guarantee itself says otherwise. A guarantee that tells the lender to exhaust other remedies first would undo this.",
+    "Courts should not dilute a bank's guarantee by vague conditions in the decree. The Court described a guarantee as collateral security usually taken by a banker that becomes useless if the bank's rights can be so easily cut down."
+   ],
+   "statutes": [
+    "Indian Contract Act, 1872, ss. 128, 140",
+    "Code of Civil Procedure, 1908, s. 151, O. XX r. 11(1)"
+   ],
+   "links": [
+    {
+     "section": "laws",
+     "id": "ACT-ICA",
+     "label": "Indian Contract Act: guarantee, indemnity, pledge, lien",
+     "href": "../other-laws/#d/ACT-ICA"
+    }
+   ],
+   "status": "Current",
+   "status_note": "",
+   "url": "https://indian-supreme-court-judgments.s3.amazonaws.com/data/pdf/year=1969/english/1969_1_620_623_EN.pdf",
+   "facts": "A bank lent money to a borrower on the guarantee of a second person and sued both when neither paid. The trial court decreed the suit against both, but directed that the bank could enforce its dues against the guarantor only after exhausting its remedies against the borrower. The High Court dismissed the bank's appeal.",
+   "forum": "sc",
+   "area": "guarantees"
   },
   {
    "id": "STAR-LAKSHMI-R",
