@@ -489,14 +489,17 @@
   function renderRegs(){
     const LINE = { rbi: "Banking and NBFC lending", sebi: "Securities markets", irdai: "Insurance", fema: "Cross-border lending", dpdp: "Data protection", ibc: "Insolvency",
       ifsc: "GIFT City finance", exchanges: "NSE and BSE", companies: "Corporate law for lenders", nhb: "Housing finance", laws: "Contract, security, recovery", jud: "Key judgments" };
+    /* the page builder counts the rulings from the data and writes the number into the judgments tile: read it once, before the tiles are redrawn */
+    if (renderRegs.jn === undefined) { const e = $('#regs a[href="judgments/"] .dt'); renderRegs.jn = e ? +e.textContent || 0 : 0; }
+    const JN = renderRegs.jn || (hub.sections.find(s => s.id === "jud") || {}).count || 0;
     $("#regs").innerHTML = hub.sections.filter(s => s.status === "live").map(s => {
-      const m = MS[s.id], cnt = m ? m.items.filter(x => x.sc !== "old").length : s.count || 0;
+      const m = MS[s.id], cnt = m ? m.items.filter(x => x.sc !== "old").length : s.id === "jud" ? JN : s.count || 0;
       const what = m ? "in force" : s.countLabel || "rulings";
       const name = s.id === "jud" ? "Financial Law Reporter" : s.id === "exchanges" ? "NSE / BSE" : s.id === "laws" ? "Other laws" : s.short;
       return `<a class="lt" href="${s.href}" style="--c:var(--${s.id})" title="${esc(s.full)}"><b>${esc(name)}</b><span>${esc(LINE[s.id] || s.full)}</span>${cnt ? `<i><span class="dt">${cnt}</span> ${esc(what)}</i>` : ""}</a>`;
     }).join("");
     const live = hub.sections.filter(s => s.status === "live").length;
-    const jc = (hub.sections.find(s => s.id === "jud") || {}).count;
+    const jc = JN;
     $("#trust").innerHTML = `<span>Linked to the official text</span><span>${live - 1} regulators and laws</span>${jc ? `<span>${jc} key judgments</span>` : ""}<span>Updated through the day</span>`;
   }
   /* the same library by business topic: each topic searches every regulator at once */
