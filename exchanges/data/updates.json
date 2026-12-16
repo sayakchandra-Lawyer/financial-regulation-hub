@@ -33,6 +33,37 @@
  },
  "updates": [
   {
+   "id": "U-2026-12-02-SMEMIG",
+   "date": "2026-12-02",
+   "kind": "Exchange notice",
+   "title": "BSE revises the criteria for moving from the SME platform to the Main Board",
+   "ref": "BSE Notice No. 20261202-11",
+   "url": "https://www.bseindia.com/markets/MarketInfo/DispNewNoticesCirculars.aspx?page=20261202-11",
+   "effective": "2026-12-02",
+   "instrument": "",
+   "applies": "SME-listed companies applying to BSE to migrate to the Main Board, for applications received on or after 02-12-2026.",
+   "changes": [
+    "The market capitalisation test becomes an average of Rs 100 crore over the preceding three months.",
+    "The liquidity requirements on trading volume, turnover and frequency are removed.",
+    "A new revenue test applies: revenue from operations of at least Rs 100 crore in the immediately preceding financial year.",
+    "The requirements on operating profits, net worth, number of public shareholders and compliance track record are rationalised; the full criteria are in the notice's annexure."
+   ],
+   "impact": {
+    "eq": {
+     "level": "Medium",
+     "text": "SME-listed companies planning a move to the Main Board should test themselves against the new revenue and market capitalisation thresholds."
+    },
+    "arr": {
+     "level": "Low",
+     "text": "Merchant bankers advising on migration should apply the revised criteria to applications from 02-12-2026."
+    }
+   },
+   "actions": [
+    "Check eligibility against the revised criteria before applying to migrate."
+   ],
+   "weight": 1
+  },
+  {
    "id": "U-2026-11-25-ENCUMB",
    "date": "2026-11-25",
    "kind": "Exchange circular",
