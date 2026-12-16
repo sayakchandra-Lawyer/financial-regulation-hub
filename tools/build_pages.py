@@ -410,6 +410,21 @@ def main():
             urls.append((base + t["href"], None))
     for g in sorted(glob.glob(os.path.join(ROOT, "guides", "*", "index.html"))):
         urls.append((base + "guides/" + os.path.basename(os.path.dirname(g)) + "/", None))
+    # Regulation maps, newsletter issues and the footer pages (about, contact, disclaimer...) are real pages too: list them unless noindex,
+    # and give the ones without a canonical tag the same canonical and link-preview tags as the section pages.
+    extra = [h for h, _ in FOOT_LINKS] + sorted(os.path.relpath(os.path.dirname(f), ROOT) + "/" for f in glob.glob(os.path.join(ROOT, "*", "map", "index.html"))) \
+        + sorted("newsletter/" + os.path.basename(os.path.dirname(f)) + "/" for f in glob.glob(os.path.join(ROOT, "newsletter", "*", "index.html")))
+    seen = {u for u, _ in urls}
+    for h in extra:
+        f = os.path.join(ROOT, h, "index.html")
+        if not os.path.exists(f) or noindex(h) or base + h in seen:
+            continue
+        s = open(f, encoding="utf-8").read()
+        if OG_START in s or 'rel="canonical"' not in s:
+            d = re.search(r'<meta name="description" content="([^"]*)"', s)
+            t = page_title(f)
+            set_og(f, t, html.unescape(d.group(1)) if d else t, base + h, base)
+        urls.append((base + h, None)); seen.add(base + h)
     home_static(hub, counts, base)
     dates, changed = git_dates()
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).date().isoformat()

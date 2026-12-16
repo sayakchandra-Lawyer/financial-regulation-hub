@@ -4462,7 +4462,7 @@
     {
       "id": "REG-SEBI-LODR",
       "type": "Regulations (SEBI)",
-      "short_name": "SEBI",
+      "short_name": "SEBI LODR Regulations, 2015",
       "title": "SEBI (Listing Obligations and Disclosure Requirements) Regulations, 2015",
       "issuing_department": "SEBI",
       "theme": "Statutes (parent and allied laws)",
@@ -4498,7 +4498,7 @@
     {
       "id": "REG-SEBI-NCS",
       "type": "Regulations (SEBI)",
-      "short_name": "SEBI",
+      "short_name": "SEBI NCS Regulations, 2021",
       "title": "SEBI (Issue and Listing of Non-Convertible Securities) Regulations, 2021",
       "issuing_department": "SEBI",
       "theme": "Statutes (parent and allied laws)",
