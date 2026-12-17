@@ -49,7 +49,7 @@
 <script>
 (async function(){
   const hub = await getJSON("../hub.json");
-  renderChrome(hub, { root: "../", active: "calendar", sub: "Effective dates, comment deadlines and recurring filings", crumb: `<a href="../">Home</a> / <b>Regulatory Clock</b>` });
+  renderChrome(hub, { root: "../", active: "calendar", sub: "Dates, deadlines and recurring filings", crumb: `<a href="../">Home</a> / <b>Regulatory Clock</b>` });
   const secs = hub.sections.filter(s => s.status === "live" && s.data && s.data.updates);
   const NAME = Object.fromEntries(hub.sections.map(s => [s.id, s.short || s.name]));
   const HREF = Object.fromEntries(hub.sections.map(s => [s.id, s.href]));

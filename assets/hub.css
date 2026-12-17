@@ -484,3 +484,4 @@ main{min-height:calc(100vh - 360px)}
 .stage.gflash{outline:2px solid var(--brand);outline-offset:6px;border-radius:12px;transition:outline-color .6s}
 @media print{.gbar .btn,.gbar .lnk,.gbar .tag{display:none!important}html.gprint .gtick{display:inline-flex!important}.card{break-inside:avoid}}
 @media (max-width:1440px){.mnav .mi{padding:8px 8px}}
+.top .brand small{max-width:210px}
