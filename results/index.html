@@ -35,6 +35,8 @@
     <div class="rbar">
       <div class="seg" role="group" aria-label="How to match" id="rmode"><button type="button" data-m="all">All words</button><button type="button" data-m="exact">Exact phrase</button></div>
       <label><input type="checkbox" id="rold"> Include superseded</label>
+      <label>Status <select id="rstatus" aria-label="Status filter"><option value="">Any status</option><option value="live">In force</option><option value="draft">Draft / proposed</option><option value="old">Superseded</option></select></label>
+      <label>Sort <select id="rsort" aria-label="Sort results"><option value="rel">Most relevant</option><option value="new">Newest first</option><option value="old">Oldest first</option></select></label>
     </div>
     <p class="active" id="ractive" aria-live="polite"></p>
     <div id="rout"></div>
@@ -54,15 +56,15 @@
   const ready = Promise.all(Object.entries(secs).map(async ([k, s]) => { try { MS[k] = await loadSection(s, "../"); } catch (e) { console.warn(e); } }));
   /* state lives in the address, so a search can be shared or bookmarked */
   const U = new URLSearchParams(location.search);
-  const S = { q: U.get("q") || "", s: U.get("s") || "", m: U.get("m") === "exact" ? "exact" : "all", old: U.get("old") === "1" };
+  const S = { q: U.get("q") || "", s: U.get("s") || "", m: U.get("m") === "exact" ? "exact" : "all", old: U.get("old") === "1", st: U.get("st") || "", sort: U.get("sort") || "rel" };
   if (!NAME[S.s]) S.s = "";
   const scopes = [["", "All regulators"], ...live.map(s => [s.id, s.short || s.name])];
-  const syncUrl = () => { const p = new URLSearchParams(); if (S.q) p.set("q", S.q); if (S.s) p.set("s", S.s); if (S.m === "exact") p.set("m", "exact"); if (S.old) p.set("old", "1"); history.replaceState(null, "", "?" + p.toString()); };
+  const syncUrl = () => { const p = new URLSearchParams(); if (S.q) p.set("q", S.q); if (S.s) p.set("s", S.s); if (S.m === "exact") p.set("m", "exact"); if (S.old) p.set("old", "1"); if (S.st) p.set("st", S.st); if (S.sort !== "rel") p.set("sort", S.sort); history.replaceState(null, "", "?" + p.toString()); };
   const drawControls = () => {
     $("#rq").value = S.q;
     $("#rscope").innerHTML = scopes.map(([k, t]) => `<button type="button" class="chip ${S.s === k ? "on" : ""}" data-s="${k}" aria-pressed="${S.s === k}">${esc(t)}</button>`).join("");
     $$("#rmode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === S.m));
-    $("#rold").checked = S.old;
+    $("#rold").checked = S.old; $("#rstatus").value = S.st; $("#rsort").value = S.sort;
   };
   const href = (k, tail) => `../${secs[k] ? secs[k].href : NAME[k] ? live.find(s => s.id === k).href : ""}${tail || ""}`;
   let run = 0;
@@ -72,24 +74,39 @@
     $("#rh1").textContent = raw ? `Results for “${raw}”` : "Search every regulator";
     document.title = (raw ? `${raw} · ` : "") + "Search results · The Geeky Lawyer";
     if (raw.length < 2) { $("#ractive").textContent = ""; const rh = Recent.html(); $("#rout").innerHTML = `<p class="tag" style="margin-top:18px">Type a keyword, a form or a section number. Put words in quotes, or pick <b>Exact phrase</b>, to find them side by side.</p>${rh ? `<div class="sugg rrec"><span class="tag">Your recent searches</span>${rh}</div>` : ""}`; return; }
-    $("#ractive").innerHTML = `Searching <b>${S.s ? esc(NAME[S.s]) : "all regulators and subjects"}</b> · ${S.m === "exact" ? "<b>exact phrase</b>" : "<b>all words</b>"} · superseded ${S.old ? "<b>included</b>" : "<b>left out</b>"}${S.s || S.m === "exact" || S.old ? ` · <button type="button" class="lnk" id="rclear">Clear filters</button>` : ""}`;
-    $("#rout").innerHTML = `<p class="tag" style="margin-top:18px">Searching…</p>`;
+    const PFXS = { s: "sebi", i: "irdai", f: "fema", d: "dpdp", b: "ibc", g: "ifsc", h: "nhb", x: "exchanges", c: "companies", o: "laws" };
+    const savedLens = store.get("layer", "-1");
+    const personaSec = savedLens === "-1" || savedLens.startsWith("p:") ? "" : PFXS[savedLens[0]] || "rbi";
+    $("#ractive").innerHTML = `Searching <b>${S.s ? esc(NAME[S.s]) : "all regulators and subjects"}</b> · ${S.m === "exact" ? "<b>exact phrase</b>" : "<b>all words</b>"} · superseded ${S.old || S.st === "old" ? "<b>included</b>" : "<b>left out</b>"}${S.st ? ` · status <b>${esc(S.st)}</b>` : ""}${S.sort !== "rel" ? ` · sorted <b>${S.sort === "new" ? "newest" : "oldest"} first</b>` : ""}${personaSec && !S.s ? ` · <b>${esc(NAME[personaSec])}</b> boosted for your “I am” choice` : ""}${S.s || S.m === "exact" || S.old || S.st || S.sort !== "rel" ? ` · <button type="button" class="lnk" id="rclear">Clear filters</button>` : ""}`;
+    $("#rout").innerHTML = `<p class="tag" style="margin-top:18px">Searching instruments, defined terms and full texts…</p><div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div>`;
     await ready; if (my !== run) return;
     const keys = (S.s ? [S.s] : Object.keys(MS)).filter(k => MS[k]);
     const exact = S.m === "exact" && tok(raw).length > 1;
-    const keepOld = it => S.old || it.sc !== "old";
+    const keepOld = it => (S.st ? it.sc === S.st : S.old || it.sc !== "old");
+    const qtoks = tok(raw).filter(t => !STOP.has(t));
     /* instruments: every section's ranked list, merged; those holding all the words first, the rest in a separate band */
     let docs = [];
-    keys.forEach(k => { const m = MS[k], P = parseQuery(m, raw); rankDocs(m, P).forEach(d => { if (keepOld(d.it) && (!exact || d.exact)) docs.push({ ...d, k, P }); }); });
+    keys.forEach(k => { const m = MS[k], P = parseQuery(m, raw); rankDocs(m, P).forEach(d => { if (keepOld(d.it) && (!exact || d.exact)) { let sc = d.sc; if (personaSec && k === personaSec) sc *= 1.8; const lab = d.it.label.toLowerCase(); if (qtoks.length && qtoks.every(t => lab.includes(t))) sc *= 1.5; docs.push({ ...d, sc, k, P, also: [] }); } }); });
     docs.sort((a, b) => (b.exact - a.exact) || (b.full - a.full) || b.sc - a.sc);
+    { const seenLab = new Map(), ded = [];
+      for (const d of docs) { const key = d.it.label.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+        if (seenLab.has(key)) { const kept = seenLab.get(key); if (kept.k !== d.k && !kept.also.includes(d.k)) kept.also.push(d.k); }
+        else { seenLab.set(key, d); ded.push(d); } }
+      docs = ded; }
+    if (S.sort !== "rel") { const dt = d => String(d.it.updated || d.it.issue || ""); docs.sort((a, b) => S.sort === "new" ? dt(b).localeCompare(dt(a)) || b.sc - a.sc : dt(a).localeCompare(dt(b)) || b.sc - a.sc); }
     const strong = docs.filter(d => d.full || d.exact), weak = strong.length ? [] : docs;
     const inst = d => { const l = d.hits.find(x => x.lab !== "Name") || d.hits[0], m = MS[d.k];
-      return `<a class="res" href="${href(d.k, "#d/" + encodeURIComponent(d.it.id))}"><div class="t"><span class="sec">${esc(NAME[d.k])}</span>${hl(d.it.label, d.P)} ${d.it.sc === "old" ? '<span class="pill p-old">Superseded</span>' : ""}</div><div class="m">${esc(d.it.type)} · ${esc(m.themeOf.get(d.it.id)?.nice || "")}${d.exact ? '<span class="sep"></span>Exact phrase' : ""}</div>${l ? `<div class="s"><b style="font-weight:600">${esc(l.lab)}:</b> ${hl(trunc(l.txt, 240), d.P)}</div>` : ""}</a>`; };
+      return `<a class="res" href="${href(d.k, "#d/" + encodeURIComponent(d.it.id))}"><div class="t"><span class="sec">${esc(NAME[d.k])}</span>${hl(d.it.label, d.P)} ${d.it.sc === "old" ? '<span class="pill p-old">Superseded</span>' : d.it.sc === "draft" ? '<span class="pill p-soon">Draft / proposed</span>' : ""}${d.also && d.also.length ? ` <span class="pill p-grey">also in ${d.also.map(k => esc(NAME[k])).join(", ")}</span>` : ""}</div><div class="m">${esc(d.it.type)} · ${esc(m.themeOf.get(d.it.id)?.nice || "")}${d.exact ? '<span class="sep"></span>Exact phrase' : ""}</div>${l ? `<div class="s"><b style="font-weight:600">${esc(l.lab)}:</b> ${hl(trunc(l.txt, 240), d.P)}</div>` : ""}</a>`; };
     const list = (arr, n, id) => `<div class="card" id="${id}">${arr.slice(0, n).map(inst).join("")}</div>${arr.length > n ? `<button type="button" class="lnk more" data-more="${id}">Show all ${arr.length}</button>` : ""}`;
     const perSec = {}; (strong.length ? strong : weak).forEach(d => perSec[d.k] = (perSec[d.k] || 0) + 1);
     let h = `<section class="rblock"><h2>Instruments</h2><p class="tag">${strong.length ? `${strong.length} hold ${exact ? "the exact phrase" : "every word"}` : weak.length ? "None holds every word; closest matches below" : "No instrument summary matches"}${Object.keys(perSec).length > 1 ? " · " + Object.entries(perSec).sort((a, b) => b[1] - a[1]).map(([k, n]) => `<button type="button" class="lnk" data-s="${k}">${esc(NAME[k])} ${n}</button>`).join(" · ") : ""}</p>`;
     if (strong.length) h += list(strong, 12, "ri");
     if (weak.length) h += `<div class="weak"><p class="tag">Contains some of your words</p>${list(weak, 8, "rw")}</div>`;
+    if (!strong.length && !weak.length) { const vocab = new Set(); Object.values(MS).forEach(m => m.items.forEach(it => tok(it.label + " " + it.type).forEach(w => { if (w.length >= 4) vocab.add(w); })));
+      const dist = (a, b) => { const dp = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+        for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) dp[i][j] = Math.min(dp[i-1][j] + 1, dp[i][j-1] + 1, dp[i-1][j-1] + (a[i-1] === b[j-1] ? 0 : 1)); return dp[a.length][b.length]; };
+      const fixed = qtoks.map(w => vocab.has(w) ? w : [...vocab].map(v => [dist(w, v), v]).filter(([d]) => d <= 2).sort((a, b) => a[0] - b[0])[0]?.[1] || w).join(" ");
+      if (fixed && fixed !== qtoks.join(" ")) h += `<p class="tag">Did you mean <button type="button" class="lnk" data-fix="${esc(fixed)}">${esc(fixed)}</button>?</p>`; }
     h += `</section>`;
     /* defined terms */
     const defs = []; keys.forEach(k => { const m = MS[k], P = parseQuery(m, raw); matchDefs(m, P).forEach(x => { if (!x.it || keepOld(x.it)) defs.push({ ...x, k, P }); }); });
@@ -116,9 +133,12 @@
     const m = e.target.closest("[data-m]"); if (m) { S.m = m.dataset.m; go(); return; }
     const rq = e.target.closest(".rrec [data-q]"); if (rq) { S.q = rq.dataset.q; Recent.add(S.q); go(); return; }
     if (e.target.closest(".rrec [data-rclear]")) { Recent.clear(); go(); return; }
-    if (e.target.closest("#rclear")) { S.s = ""; S.m = "all"; S.old = false; go(); }
+    if (e.target.closest("#rclear")) { S.s = ""; S.m = "all"; S.old = false; S.st = ""; S.sort = "rel"; go(); }
+    const fx = e.target.closest("[data-fix]"); if (fx) { S.q = fx.dataset.fix; go(); }
   });
   $("#rold").addEventListener("change", () => { S.old = $("#rold").checked; go(); });
+  $("#rstatus").addEventListener("change", () => { S.st = $("#rstatus").value; go(); });
+  $("#rsort").addEventListener("change", () => { S.sort = $("#rsort").value; go(); });
   if (S.q.trim().length >= 2) Recent.add(S.q);
   go();
 })();
