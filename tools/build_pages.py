@@ -176,7 +176,7 @@ def instrument_body(sec, it, sec_title):
     cites = law_names.cited(it, sid)
     rows = [("Type", E(it.get("type"))), ("Status", E(strip_checked(it.get("status")))), ("Reference", law(it.get("reference_no"))),
             ("Issued", E(fmt_date(it.get("issue_date")))), ("Effective", E(fmt_date(it.get("effective_date")))),
-            ("Updated as on", E(fmt_date(it.get("updated_as_on")))), ("Issued by", E(it.get("issuing_department"))),
+            ("Summary checked", E("against the official text as updated " + fmt_date(it.get("updated_as_on")) if it.get("updated_as_on") else "against the official text")), ("Source", E(sec.get("full") or sec.get("short"))), ("Updated as on", E(fmt_date(it.get("updated_as_on")))), ("Issued by", E(it.get("issuing_department"))),
             ("Issued under", law("; ".join(law_names.clean_powers(it.get("statutory_powers"))))),
             ("Laws referred to", "<br>".join(f'<a href="{E(L["url"])}" target="_blank" rel="noopener">{E(L["name"])}</a>' for L in cites)),
             ("Applies to", E("; ".join(strip_checked(x) for x in it.get("applies_to") or []))),
@@ -270,7 +270,7 @@ def section_links(sdir, label, links):
             f'Browse all {len(links)} {E(label)} pages</summary><ul style="columns:2 280px;padding-left:20px">{lis}</ul></details>')
 
 
-def home_static(hub, counts, base):
+def home_static(hub, counts, base, totals=None):
     p = os.path.join(ROOT, "index.html")
     s = open(p, encoding="utf-8").read()
     tiles = []
@@ -282,7 +282,7 @@ def home_static(hub, counts, base):
         cnt = counts.get(sid, sec.get("count") or 0)
         what = sec.get("countLabel") or "rulings" if sid == "jud" else "in force" if sid in counts else sec.get("countLabel") or "rulings"
         tiles.append(f'<a class="lt" href="{E(sec["href"])}" style="--c:var(--{sid})" title="{E(sec.get("full"))}"><b>{E(name)}</b>'
-                     f'<span>{E(TILE_LINE.get(sid) or sec.get("full"))}</span>{f"<i><span class=dt>{cnt}</span> {E(what)}</i>" if cnt else ""}</a>')
+                     f'<span>{E(TILE_LINE.get(sid) or sec.get("full"))}</span>{f"<i><span class=dt>{cnt}</span> {E(what)}{f' · {(totals or {}).get(sid)} pages incl. superseded/drafts' if (totals or {}).get(sid) and (totals or {}).get(sid)!=cnt else ''}</i>" if cnt else ""}</a>')
     s = put_block(s, STATIC_START, STATIC_END, "".join(tiles), r'<div class="lib" id="regs">')
     extra = [(t["href"], t.get("name") or t.get("title") or t["href"].strip("/").split("/")[-1].replace("-", " ").title()) for t in hub.get("tools", [])
              if not noindex(t["href"])]
@@ -349,7 +349,7 @@ def main():
     apply_seo(os.path.join(ROOT, "index.html"), hs.get("title"), hs.get("description"))
     home_desc = re.search(r'<meta name="description" content="([^"]*)"', open(os.path.join(ROOT, "index.html"), encoding="utf-8").read())
     set_og(os.path.join(ROOT, "index.html"), hub.get("title", "The Geeky Lawyer"), html.unescape(home_desc.group(1)) if home_desc else hub.get("tagline", ""), base, base)
-    n, counts = 0, {}
+    n, counts, totals = 0, {}, {}
     for sec in hub["sections"]:
         d = sec.get("data") or {}
         if sec.get("status") != "live" or not sec.get("href"):
@@ -369,7 +369,8 @@ def main():
             except (OSError, ValueError): pass
         if "register" in d:
             reg = json.load(open(os.path.join(ROOT, d["register"]), encoding="utf-8"))
-            counts[sec["id"]] = sum(1 for it in reg.get("instruments", []) if not is_old(it))
+            counts[sec["id"]] = (reg.get("meta") or {}).get("in_force") or sum(1 for it in reg.get("instruments", []) if not is_old(it))
+            totals[sec["id"]] = len(reg.get("instruments", []))
             links += [(f'i/{it["id"]}/', clean_name(it.get("short_name") or it.get("title"))) for it in reg.get("instruments", [])]
             out = os.path.join(ROOT, sdir, "i")
             shutil.rmtree(out, ignore_errors=True)
@@ -425,7 +426,7 @@ def main():
             t = page_title(f)
             set_og(f, t, html.unescape(d.group(1)) if d else t, base + h, base)
         urls.append((base + h, None)); seen.add(base + h)
-    home_static(hub, counts, base)
+    home_static(hub, counts, base, totals)
     dates, changed = git_dates()
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=5, minutes=30))).date().isoformat()
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
