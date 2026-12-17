@@ -123,12 +123,14 @@ function renderChrome(hub, opts) {
   /* five destinations; every section and tool has a home in one of them */
   const live = hub.sections.filter(s => s.status === "live"), byId = Object.fromEntries([...live, ...(hub.tools || [])].map(x => [x.id, x]));
   const L = (id, label) => byId[id] ? [root + byId[id].href, label || byId[id].short, id] : null;
+  const G = (slug, t) => [root + "guides/" + slug + "/", t, "guide-" + slug];
   const MENU = [
     ["research", "Research", [["By regulator or law", live.filter(s => s.id !== "jud").map(s => L(s.id, s.id === "exchanges" ? "Stock exchanges" : s.id === "laws" ? "Other relevant laws" : s.short))],
-      ["Research tools", [[root + "results/", "Search everything", "results"], [root + "#defs", "Defined terms across regulators", "defs"], L("jud", "Financial Law Reporter"), L("guides", "Task guides"), L("topic-ads", "Advertising and marketing rules")]]]],
-    ["entity", "My Entity", [["Your business", [L("entity", "My Regulatory Universe"), L("dashboard", "My dashboard")]], ["Your workspace", [[root + "watchlist/", "Watchlist", "watchlist"], L("collections", "Collections")]]]],
-    ["monitor", "Monitor", [["What is changing", [[root + "latest/", "Latest changes", "latest"], [root + "latest/?p=month", "What changed this month", "month"], L("calendar", "Regulatory Clock"), [root + "diff/", "Regulatory Diff", "diff"]]], ["Stay informed", [[root + "follow/", "Follow updates (RSS)", "follow"]]]]],
-    ["intel", "Intelligence", [["Analysis", [hub.ai_endpoint ? [root + "#clerk", "Counsel’s Clerk", "clerk"] : null, L("newsletter", "Monthly newsletter"), L("faq", "Common questions")]]]]
+      ["Research tools", [[root + "results/", "Search everything", "results"], [root + "#defs", "Defined terms across regulators", "defs"], L("jud", "Financial Law Reporter"), hub.ai_endpoint ? [root + "#clerk", "Counsel’s Clerk", "clerk"] : null]]]],
+    ["monitor", "Changes and deadlines", [["What is changing", [[root + "latest/", "Latest changes", "latest"], [root + "latest/?p=month", "What changed this month", "month"], L("calendar", "Regulatory Clock"), [root + "diff/", "Regulatory Diff", "diff"]]], ["Stay informed", [[root + "follow/", "Follow updates (RSS)", "follow"], L("newsletter", "Monthly newsletter")]]]],
+    ["guides", "Practice guides", [["Transaction guides", [L("guides", "All task guides"), G("change-in-control", "Change in control of an NBFC"), G("ecb", "Raising an ECB"), G("ncd-issue", "Issuing listed NCDs"), G("sarfaesi", "Enforcing under SARFAESI"), G("loan-closure", "Closing a loan")]], ["Cross-regulator topics", [L("topic-ads", "Advertising and marketing rules")]]]],
+    ["entity", "My workspace", [["Your business", [L("entity", "My Regulatory Universe"), L("dashboard", "My dashboard")]], ["Saved", [[root + "watchlist/", "Watchlist", "watchlist"], L("collections", "Collections")]]]],
+    ["intel", "More", [["About this site", [L("faq", "Common questions"), [root + "about/", "About", "about"], [root + "feedback/", "Feedback", "feedback"]]]]]
   ];
   const grpOf = id => !id ? "overview" : (MENU.find(([, , gs]) => gs.some(([, items]) => items.some(x => x && x[2] === id))) || [""])[0];
   const act = grpOf(opts.active);

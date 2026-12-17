@@ -35,11 +35,11 @@
   <div class="pg" style="max-width:920px;margin:0 auto;padding:30px 0 60px">
     <div class="eyebrow">Calendar</div>
     <h1 style="font-size:clamp(28px,4vw,40px);margin-top:8px" id="main">Regulatory Clock</h1>
-    <p style="color:var(--ink-2);max-width:740px">The dates on which new and amended rules take effect, and the last dates for comments on drafts, across every regulator on this site. Add one date, or everything shown, to Outlook or Google Calendar. Recurring filing deadlines are on each regulator's Compliance calendar tab.</p>
+    <p style="color:var(--ink-2);max-width:740px">The dates on which new and amended rules take effect, and the last dates for comments on drafts, across every regulator on this site. Add one date, or everything shown, to Outlook or Google Calendar. Recurring filings and time limits are here too: choose “Recurring filings and time limits”.</p>
     <div class="cbar" id="ckind" role="group" aria-label="Show"></div>
     <div class="cbar" id="creg" role="group" aria-label="Regulator"></div>
     <div class="cbar" id="cview" role="group" aria-label="View and personal filters"></div>
-    <p class="tag" style="max-width:760px">Coverage: a date appears only where an update on this site records an effective date or a comment deadline. “No dates tracked” for a regulator means none is recorded here — not that nothing is due. Recurring filings live on each regulator’s Compliance calendar tab.</p>
+    <p class="tag" style="max-width:760px">Coverage: a date appears only where an update on this site records an effective date or a comment deadline. “No dates tracked” for a regulator means none is recorded here — not that nothing is due. Recurring filings and time limits come from the instruments themselves and have no single date.</p>
     <div class="cbar"><span class="tag" id="ccount" aria-live="polite"></span><span class="sep"></span><button type="button" class="btn g sm" id="cics">Add all shown to my calendar (.ics)</button><button type="button" class="lnk" id="cclear">Clear filters</button></div>
     <div id="clist"><p class="tag" style="margin-top:20px">Loading Regulatory Clock dates across regulators…</p><div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div></div><section id="crecent" aria-labelledby="crecenth"></section>
   </div>
@@ -49,7 +49,7 @@
 <script>
 (async function(){
   const hub = await getJSON("../hub.json");
-  renderChrome(hub, { root: "../", active: "calendar", sub: "Effective dates and comment deadlines", crumb: `<a href="../">Home</a> / <b>Regulatory Clock</b>` });
+  renderChrome(hub, { root: "../", active: "calendar", sub: "Effective dates, comment deadlines and recurring filings", crumb: `<a href="../">Home</a> / <b>Regulatory Clock</b>` });
   const secs = hub.sections.filter(s => s.status === "live" && s.data && s.data.updates);
   const NAME = Object.fromEntries(hub.sections.map(s => [s.id, s.short || s.name]));
   const HREF = Object.fromEntries(hub.sections.map(s => [s.id, s.href]));
@@ -74,7 +74,7 @@
     });
   }));
   ev.sort((a, b) => a.date.localeCompare(b.date) || a.k.localeCompare(b.k));
-  const KINDS = [["", "Everything"], ["eff", "Takes effect"], ["com", "Comments due"]];
+  const KINDS = [["", "Everything"], ["eff", "Takes effect"], ["com", "Comments due"], ["rec", "Recurring filings and time limits"]];
   let FK = "", FR = "", VIEW = "list", PERS = "";
   const PFXS = { s: "sebi", i: "irdai", f: "fema", d: "dpdp", b: "ibc", g: "ifsc", h: "nhb", x: "exchanges", c: "companies", o: "laws" };
   const savedLens = store.get("layer", "-1");
@@ -85,6 +85,30 @@
   const days = d => Math.round((Date.parse(d) - Date.parse(today)) / 864e5);
   const MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  /* recurring filings and time limits, read from each regulator's register only when asked for */
+  let REC = null, RQ = "";
+  const isOld = st => /supersed|repeal|withdrawn|replaced|removed from|draft|proposed|bill pending/i.test(String(st || ""));
+  async function loadRec(){
+    if (REC) return REC;
+    const all = hub.sections.filter(x => x.status === "live" && x.data && x.data.register);
+    REC = (await Promise.all(all.map(async x => { let r; try { r = await getJSON("../" + x.data.register); } catch (e) { return []; }
+      return (r.instruments || []).filter(it => !isOld(it.status) && (it.timelines || []).length).map(it => ({ k: x.id, id: it.id, name: it.short_name || it.title, lines: it.timelines, href: `../${x.href}#d/${encodeURIComponent(it.id)}/deadlines` })); }))).flat();
+    return REC;
+  }
+  async function drawRec(){
+    $("#clist").innerHTML = `<p class="tag" style="margin-top:20px">Loading the time limits named in each regulator's instruments…</p>`;
+    const rec = (await loadRec()).filter(x => !FR || x.k === FR);
+    const q = RQ.toLowerCase(), hit = x => !q || (x.name + " " + x.lines.join(" ")).toLowerCase().includes(q);
+    const list = rec.filter(hit), n = list.reduce((a, x) => a + x.lines.length, 0);
+    $("#ccount").textContent = `${n} time limit${n === 1 ? "" : "s"} in ${list.length} instrument${list.length === 1 ? "" : "s"}`;
+    $("#cics").disabled = true; $("#cics").title = "Recurring time limits have no fixed date to add";
+    const by = new Map(); list.forEach(x => { if (!by.has(x.k)) by.set(x.k, []); by.get(x.k).push(x); });
+    $("#clist").innerHTML = `<p class="tag" style="max-width:760px;margin-top:16px">Every filing cycle, return and time limit named in the instruments in force, as their text states it. These have no single calendar date, so check the paragraph before relying on one.</p>
+      <div class="cbar"><input class="finput" id="recq" type="search" placeholder="Filter, e.g. “quarter”, “return”, “board”" value="${esc(RQ)}" aria-label="Filter time limits" style="max-width:360px"></div>` +
+      ([...by].map(([k, xs]) => `<section class="cmon"><h2>${esc(NAME[k])}</h2>${xs.map(x => `<div style="padding:10px 0;border-top:1px solid var(--line)"><a class="lnk" style="font-weight:600" href="${x.href}">${esc(x.name)}</a><ul style="margin:6px 0 0;padding-left:18px;font-size:14px">${x.lines.map(l => `<li style="margin:3px 0">${esc(l)}</li>`).join("")}</ul></div>`).join("")}</section>`).join("") || `<p class="empty">No time limit matches.</p>`);
+    $("#crecent").innerHTML = "";
+    const qi = $("#recq"); if (qi) { qi.addEventListener("input", () => { RQ = qi.value; clearTimeout(drawRec.t); drawRec.t = setTimeout(() => { drawRec().then(() => { const a = $("#recq"); if (a) { a.focus(); a.setSelectionRange(a.value.length, a.value.length); } }); }, 250); }); }
+  }
   function draw(){
     $("#ckind").innerHTML = KINDS.map(([v, t]) => `<button type="button" class="chip${FK === v ? " on" : ""}" data-k="${v}" aria-pressed="${FK === v}">${t}</button>`).join("");
     const allSecs = hub.sections.filter(x => x.status === "live").map(x => x.id);
@@ -93,6 +117,7 @@
     $("#cview").innerHTML = [["list", "List"], ["month", "Month view"]].map(([v, t]) => `<button type="button" class="chip${VIEW === v ? " on" : ""}" data-v="${v}" aria-pressed="${VIEW === v}">${t}</button>`).join("")
       + (personaSec ? `<button type="button" class="chip${PERS === "persona" ? " on" : ""}" data-p="persona" aria-pressed="${PERS === "persona"}">For my “I am” choice (${esc(NAME[personaSec])})</button>` : "")
       + `<button type="button" class="chip${PERS === "watch" ? " on" : ""}" data-p="watch" aria-pressed="${PERS === "watch"}">My watchlist${watchTitles.length ? ` (${watchTitles.length})` : ""}</button>`;
+    if (FK === "rec") { drawRec(); return; }
     const list = shown();
     $("#ccount").textContent = `${list.length} date${list.length === 1 ? "" : "s"} from today`;
     $("#cics").disabled = !list.length;
