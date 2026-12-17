@@ -81,6 +81,8 @@ ABOUT = '''      <div class="eyebrow">About</div>
       <p>The Geeky Lawyer is a personal, non-commercial project and is free to use. Sayak builds and runs it himself with the help of AI tools, and pays for it himself. The short notes under news headlines are drafted by AI from the regulator's own notice, so read the notice before relying on them.</p>
       <h2>Independent and unofficial</h2>
       <p>This site is not run by, linked to or endorsed by any regulator, court or government body. It summarises public documents for general information. It is not legal advice, and it may be incomplete or out of date. Always check the official text, and take professional advice for a specific situation. See the <a class="lnk" href="../disclaimer/">disclaimer</a>.</p>
+      <h2>Licence</h2>
+      <p>The site's own notes, summaries and guides are © Sayak Chandra and licensed under <a class="lnk" href="https://creativecommons.org/licenses/by-nc/4.0/" rel="license noopener">CC BY-NC 4.0</a>: you may share and adapt them for non-commercial use with credit. The site's code is under the MIT licence. Official texts of regulators, courts and government bodies belong to their sources and are not covered by either licence.</p>
       <h2>Help us improve it</h2>
       <p>If a summary is wrong, a rule is missing or something is hard to find, please <a class="lnk" href="../feedback/">send feedback</a>.</p>'''
 ABOUT_JS = '''  $("#secs").innerHTML = hub.sections.map(s => s.status === "live"
