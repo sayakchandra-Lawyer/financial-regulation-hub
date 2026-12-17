@@ -130,16 +130,16 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     <div class="eyebrow">All regulators</div>
     <div class="whead"><h1>My Regulatory Universe</h1><button type="button" class="lnk" id="wizgo">Guided setup in 5 steps&nbsp;→</button></div>
     <p>Pick what your company is, what it holds and what it does. See every Act, rule and direction that binds it, across regulators, and why.</p>
-    <div class="presets" id="presets"></div>
+    <div class="presets" id="presets"><span class="tag">Loading entity types, licences and activities…</span></div>
   </section>
   <section class="wiz" id="wiz" hidden aria-label="Guided setup"></section>
   <div class="eb">
-    <aside class="card bld" id="bld" aria-label="Build your entity"></aside>
+    <aside class="card bld" id="bld" aria-label="Build your entity"><p class="tag">Loading the entity builder…</p><div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div></aside>
     <section class="card res" aria-label="What applies">
       <div class="psv" id="psv" hidden></div>
       <div class="rhead" id="rhead"></div>
       <div class="ebar" id="ebar"></div>
-      <div id="out"></div>
+      <div id="out"><p class="tag" style="margin-top:14px">Loading what applies…</p><div class="skel" aria-hidden="true"></div></div>
     </section>
   </div>
 </main>
@@ -178,7 +178,6 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     const lay = [...sel].find(x => A.get(x).group === "layer");
     if (!t || !t.layers.length) { if (lay) sel.delete(lay); }
     else if (lay && !t.layers.includes(lay)) sel.delete(lay);
-    if (t && t.layers.length && ![...sel].some(x => A.get(x).group === "layer")) sel.add(t.layers[0]);
     if (t) [...sel].forEach(x => { if (!fits(A.get(x), t)) sel.delete(x); });
   }
   /* a choice shows only for the families it can apply to (no type picked: show everything) */
@@ -202,19 +201,22 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   function tipFor(g, hover){ const a = hover ? A.get(hover) : D.attrs.find(x => x.group === g && sel.has(x.id)); return (a && a.tip) || TIPDEF[g]; }
   function showTip(b){ const a = b && A.get(b.dataset.a); if (!a || !TIPDEF[a.group]) return; const p = $(`#bld .tip[data-g="${a.group}"]`); if (p) p.textContent = tipFor(a.group, a.id); }
   function resetTip(b){ const a = b && A.get(b.dataset.a); if (!a || !TIPDEF[a.group]) return; const p = $(`#bld .tip[data-g="${a.group}"]`); if (p) p.textContent = tipFor(a.group); }
+  const countFor = set => computeFor(set).items.filter(i => i.sec !== "lender").length;
+  function marginal(a){ if (sel.has(a.id) || !["act", "lic", "role", "listed"].includes(a.group) || !typeOf()) return "";
+    try { const n = countFor(new Set([...sel, a.id])) - countFor(sel); return ` <span class="tag">${n > 0 ? "+" + n + " rules" : "+0 — already included"}</span>`; } catch (e) { return ""; } }
   function renderBuilder(){
     const t = typeOf();
     $("#bld").innerHTML = D.groups.map(g => {
       const opts = D.attrs.filter(a => a.group === g.id && fits(a, t));
       if (!opts.length) return "";
       if (g.id === "layer" && t && !t.layers.length) return "";
-      const chip = a => { const dis = g.id === "layer" && !t.layers.includes(a.id);
-        return `<button type="button" class="chip ${g.id === "role" ? "role" : ""} ${sel.has(a.id) ? "on" : ""}" data-a="${a.id}" aria-pressed="${sel.has(a.id)}" ${dis ? 'aria-disabled="true"' : ""}${a.tip ? ` title="${esc(a.tip)}"` : ""}>${esc(a.label)}</button>`; };
+      const chip = a => { const dis = g.id === "layer" && t && !t.layers.includes(a.id);
+        return `<button type="button" class="chip ${g.id === "role" ? "role" : ""} ${sel.has(a.id) ? "on" : ""}" data-a="${a.id}" aria-pressed="${sel.has(a.id)}" ${dis ? 'aria-disabled="true"' : ""}${a.tip ? ` title="${esc(a.tip)}"` : ""}>${esc(a.label)}${marginal(a)}</button>`; };
       if (g.id === "type" && FAM.length) return `<div class="grp" role="group" aria-label="${esc(g.label)}"><h3>${esc(g.label)}${g.hint ? `<i>${esc(g.hint)}</i>` : ""}</h3>${FAM.map(f => `<div class="fam"><b>${esc(f.label)}</b><div class="chips">${opts.filter(a => a.fam === f.id).map(chip).join("")}</div></div>`).join("")}<p class="help tip" data-g="type" aria-live="polite">${esc(tipFor("type"))}</p></div>`;
       if (g.id === "layer" && !(t && t.layers.length)) return `<div class="grp"><h3>${esc(g.label)}<i>${esc(g.hint)}</i></h3><p class="help" style="margin:0">${t ? "Not used for this type." : "Pick an NBFC or HFC type first."}</p></div>`;
       return `<div class="grp" role="group" aria-label="${esc(g.label)}"><h3>${esc(g.label)}${g.hint ? `<i>${esc(g.hint)}</i>` : ""}</h3><div class="chips">${opts.map(a => {
         const dis = g.id === "layer" && !t.layers.includes(a.id);
-        return `<button type="button" class="chip ${g.id === "role" ? "role" : ""} ${sel.has(a.id) ? "on" : ""}" data-a="${a.id}" aria-pressed="${sel.has(a.id)}" ${dis ? 'aria-disabled="true"' : ""}${a.tip ? ` title="${esc(a.tip)}"` : ""}>${esc(a.label)}</button>`; }).join("")}</div>${TIPDEF[g.id] ? `<p class="help tip" data-g="${g.id}" aria-live="polite">${esc(tipFor(g.id))}</p>` : ""}${g.help ? `<p class="help">${esc(g.help)}</p>` : ""}</div>`;
+        return `<button type="button" class="chip ${g.id === "role" ? "role" : ""} ${sel.has(a.id) ? "on" : ""}" data-a="${a.id}" aria-pressed="${sel.has(a.id)}" ${dis ? 'aria-disabled="true"' : ""}${a.tip ? ` title="${esc(a.tip)}"` : ""}>${esc(a.label)}${marginal(a)}</button>`; }).join("")}</div>${TIPDEF[g.id] ? `<p class="help tip" data-g="${g.id}" aria-live="polite">${esc(tipFor(g.id))}</p>` : ""}${g.help ? `<p class="help">${esc(g.help)}</p>` : ""}</div>`;
     }).join("") + `<div class="bfoot">${sel.size ? `<button type="button" class="btn g" id="xcsv" style="font-size:13px">Download checklist</button><button type="button" class="btn g" id="xprint" style="font-size:13px">Print checklist</button>` : ""}<button type="button" class="btn g" id="copy" style="font-size:13px">Copy link to this entity</button><button type="button" class="lnk" id="clear" style="font-size:13px">Clear</button><span class="tag" id="copied" aria-live="polite"></span></div>`;
     renderPresets();
   }
@@ -227,7 +229,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     if (b) {
       if (b.getAttribute("aria-disabled") === "true") return;
       const a = A.get(b.dataset.a), g = D.groups.find(x => x.id === a.group);
-      if (sel.has(a.id)) { if (a.group !== "layer") sel.delete(a.id); }
+      if (sel.has(a.id)) sel.delete(a.id);
       else { if (g.single) [...sel].filter(x => A.get(x).group === g.id).forEach(x => sel.delete(x)); sel.add(a.id); }
       tidy(); panel = null; update(); return;
     }
@@ -296,7 +298,8 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     const nT = t => direct.filter(i => i.tier === t).length;
     $("#rhead").innerHTML = `<div class="stat" title="Bind an entity like yours without any further condition"><b>${nT("direct")}</b><span>apply directly</span></div>${nT("part") ? `<div class="stat" title="Only the paragraphs named apply, or only if a stated condition is met"><b>${nT("part")}</b><span>apply in part</span></div>` : ""}${nT("cond") ? `<div class="stat" title="Apply only if you take up an activity or licence you have not picked"><b>${nT("cond")}</b><span>if you take up an activity</span></div>` : ""}${nT("event") ? `<div class="stat" title="Contract, stamp, security, recovery and insolvency laws: they apply when you sign, take or enforce security, recover dues, or when a borrower or your company enters insolvency"><b>${nT("event")}</b><span>on a transaction or event</span></div>` : ""}<div class="stat"><b>${regs.size}</b><span>regulators</span></div><div class="stat"><b>${R.combos.length}</b><span>extra rules from your combination</span></div>${R.items.some(i => i.via) ? `<div class="stat"><b>${R.items.filter(i => i.via).length}</b><span>via your lender</span></div>` : ""}<div class="sp"></div>
       <div class="seg" role="group" aria-label="View">${[["map", "Mind map"], ["list", "List"], ["dl", "Deadlines"]].map(([k, l]) => `<button type="button" data-v="${k}" aria-pressed="${view === k}">${l}</button>`).join("")}</div>`;
-    $("#ebar").innerHTML = `<b style="font-size:13px">Your entity</b>${sel.size ? [...sel].map(x => `<span class="chip on">${esc(A.get(x).short || A.get(x).label)}</span>`).join("") : '<span class="tag">nothing picked yet</span>'}<button type="button" class="lnk" id="editent" style="font-size:13px;margin-left:auto">Edit entity</button>`;
+    const tt = typeOf(), needLayer = tt && tt.layers.length && ![...sel].some(x => A.get(x).group === "layer");
+    $("#ebar").innerHTML = (needLayer ? `<span class="pill p-soon" style="width:100%">Pick your RBI layer — until you do, only Base Layer rules are counted.</span>` : "") + `<b style="font-size:13px">Your entity</b>${sel.size ? [...sel].map(x => `<span class="chip on">${esc(A.get(x).short || A.get(x).label)}</span>`).join("") : '<span class="tag">nothing picked yet</span>'}<button type="button" class="lnk" id="editent" style="font-size:13px;margin-left:auto">Edit entity</button>`;
   }
   document.addEventListener("click", e => { if (e.target.closest("#allsec")) { onlySec = ""; update(); } });
   $("#rhead").addEventListener("click", e => { const b = e.target.closest("[data-v]"); if (b) { onlySec = ""; view = b.dataset.v; store.set("entity.view", view); panel = null; update(); } });
@@ -307,18 +310,25 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
     const sec = b => `<div class="lsec"><h3><span class="dot" style="background:${COL(b.id)}"></span>${esc(b.name)} <span class="tag">${b.count || b.themes.length}</span></h3>
       ${b.id === "combo" ? b.themes.map(t => `<div class="lrow"><div><span class="pill combo-pill">Combination</span> <b>${esc(t.name)}</b></div><div class="bec">Because: ${esc(t.combo._why.join(" + "))}</div><div class="t">${t.combo.adds.map(a => esc(D.inst[a.sec][a.id][0]) + (a.scope ? " · " + esc(a.scope) : "")).join("<br>")}</div></div>`).join("")
       : `<div class="lrow lhead"><div>${b.id === "rulings" ? "Ruling" : "Instrument"}</div><div>${b.id === "rulings" ? "Court and date" : "Applies because"}</div><div class="t">${b.id === "rulings" ? "Topic" : "Subject"}</div></div>` + b.themes.flatMap(t => t.items.map(i => i.ruling
-        ? `<div class="lrow"><div><a href="${hrefOf(i)}">${esc(i.name)}</a></div><div class="bec">${esc(i.ruling.court)} · ${fmtDate(i.ruling.date)}</div><div class="t">${esc(i.ruling.topic)}</div></div>`
-        : `<div class="lrow"><div><a href="${hrefOf(i)}">${esc(i.name)}</a> ${tierPill(i)}${i.cond.length ? `<span class="sc">Only if you: ${esc(i.cond.join(" or "))}</span>` : ""}${i.scope.length ? `<span class="sc">Applies in part: ${esc(i.scope.join("; "))}</span>` : ""}${i.focus.length ? `<span class="sc">For your activity: ${esc(i.focus.join("; "))}</span>` : ""}</div><div class="bec">${i.via ? "Binds your lender; reaches you by contract" : esc(whyText(i))}${i.also.length ? ` · also in ${esc(i.also.join(", "))}` : ""}</div><div class="t">${esc(t.name)}</div></div>`)).join("")}</div>`;
+        ? `<div class="lrow" data-tier="rulings"><div><a href="${hrefOf(i)}">${esc(i.name)}</a></div><div class="bec">${esc(i.ruling.court)} · ${fmtDate(i.ruling.date)}</div><div class="t">${esc(i.ruling.topic)}</div></div>`
+        : `<div class="lrow" data-tier="${["direct", "part"].includes(i.tier) ? "core" : "ref"}"><div><a href="${hrefOf(i)}">${esc(i.name)}</a> ${tierPill(i)}${i.cond.length ? `<span class="sc">Only if you: ${esc(i.cond.join(" or "))}</span>` : ""}${i.scope.length ? `<span class="sc">Applies in part: ${esc(i.scope.join("; "))}</span>` : ""}${i.focus.length ? `<span class="sc">For your activity: ${esc(i.focus.join("; "))}</span>` : ""}</div><div class="bec">${i.via ? "Binds your lender; reaches you by contract" : esc(whyText(i))}${i.also.length ? ` · also in ${esc(i.also.join(", "))}` : ""}</div><div class="t">${esc(t.name)}</div></div>`)).join("")}</div>`;
     const one = onlySec && B.find(b => b.id === onlySec);
-    if (one) return `<div class="list"><p class="tag" style="margin-top:14px">Showing ${esc(one.name)} only. <button type="button" class="lnk" id="allsec">Show every regulator</button></p>${sec(one)}</div>`;
-    return `<div class="list">${B.map(sec).join("")}${hiddenNote(R, B, true)}</div>`;
+    const bar = `<div class="facetbar"><label>Search these results <input type="search" id="lq" placeholder="Instrument, subject or reason" aria-label="Search these results"></label>
+      <label>Show <select id="ltier" aria-label="Filter by tier"><option value="">Core, reference and rulings</option><option value="core">Core obligations (apply directly / in part)</option><option value="ref">Reference (event, conditional, proposed, via lender)</option><option value="rulings">Rulings only</option></select></label>
+      <span class="tag" id="lcount" aria-live="polite"></span></div>`;
+    if (one) return `<div class="list">${bar}<p class="tag" style="margin-top:14px">Showing ${esc(one.name)} only. <button type="button" class="lnk" id="allsec">Show every regulator</button></p>${sec(one)}</div>`;
+    return `<div class="list">${bar}${B.map(b => b.id === "rulings" ? `<details class="lsec" data-sec="rulings"><summary><h3 style="display:inline"><span class="dot" style="background:${COL(b.id)}"></span>${esc(b.name)} <span class="tag">${b.count} rulings — expand to read</span></h3></summary>${sec(b).replace(/^<div class="lsec">/, "").replace(/<\/div>$/, "")}</details>` : sec(b)).join("")}${hiddenNote(R, B, true)}</div>`;
   }
   function renderDeadlines(R){
     if (!sel.size) return emptyState(false);
-    const its = R.items.filter(i => !i.via && i.tl && i.tl.length);
+    const allTl = R.items.filter(i => !i.via && i.tl && i.tl.length);
+    const its = allTl.filter(i => i.tier !== "cond");
+    const excluded = allTl.length - its.length;
     const by = new Map(); its.forEach(i => { if (!by.has(i.home)) by.set(i.home, []); by.get(i.home).push(i); });
     const n = its.reduce((a, i) => a + i.tl.length, 0);
-    return `<div class="dl"><p class="tag" style="margin-top:14px">${n} time limits and filing cycles named in the instruments that apply, as the text states them. Check the paragraph before relying on one.</p>${[...by].map(([s, list]) => `<h3 style="font-size:19px;margin-top:18px;display:flex;gap:10px;align-items:center"><span class="dot" style="background:${COL(s)}"></span>${esc(SEC.get(s).short)}</h3>${list.map(i => `<h4><a href="${hrefOf(i)}">${esc(i.name)}</a></h4><ul>${i.tl.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}`).join("")}</div>`;
+    const dated = its.flatMap(i => (i.tl || []).flatMap(x => { const m = String(x).match(/\b(20\d\d)-(\d\d)-(\d\d)\b/); return m ? [{ i, x, date: m[0] }] : []; })).filter(d => { const dd = (Date.parse(d.date) - Date.now()) / 864e5; return dd >= -1 && dd <= 90; }).sort((a, b) => a.date.localeCompare(b.date));
+    return `<div class="dl"><p class="tag" style="margin-top:14px">${n} time limits and filing cycles named in the instruments that apply to your selected activities, as the text states them${excluded ? ` (${excluded} conditional instruments for activities you have not picked are left out)` : ""}. Check the paragraph before relying on one.</p>
+    <h3 style="font-size:19px;margin-top:18px">Dated deadlines in the next 90 days</h3>${dated.length ? `<ul>${dated.map(d => `<li><b>${fmtDate(d.date)}</b> — <a href="${hrefOf(d.i)}">${esc(d.i.name)}</a>: ${esc(d.x)}</li>`).join("")}</ul><button type="button" class="btn g sm" id="dlics">Add these to my calendar (.ics)</button>` : `<p class="tag">No dated deadline in the next 90 days is named in these instruments; the cycles below are stated as periods (for example, “within 30 days”), so they need your own trigger dates. See the <a class="lnk" href="../calendar/">Regulatory Clock</a> for effective dates.</p>`}${[...by].map(([s, list]) => `<h3 style="font-size:19px;margin-top:18px;display:flex;gap:10px;align-items:center"><span class="dot" style="background:${COL(s)}"></span>${esc(SEC.get(s).short)}</h3>${list.map(i => `<h4><a href="${hrefOf(i)}">${esc(i.name)}</a></h4><ul>${i.tl.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`).join("")}`).join("")}</div>`;
   }
   function hiddenNote(R, B, inList){
     const shown = new Set(B.map(b => b.id)), miss = D.sections.map(s => s.id).filter(s => !shown.has(s) && HIDE[s]);
@@ -479,7 +489,17 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
       ${i.tl && i.tl.length && !i.via ? `<h3 style="font:600 13px var(--f-b);margin:14px 0 4px">Time limits named</h3><ul style="padding-left:18px;margin:0;font-size:13px">${i.tl.slice(0, 6).map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       <p style="margin-top:16px"><a class="btn p" style="font-size:13px" href="${hrefOf(i)}">Open in the ${esc(sec.short)} section</a></p></aside>`;
   }
+  $("#out").addEventListener("input", e => { if (e.target.id !== "lq" && e.target.id !== "ltier") return;
+    const q = ($("#lq") || {}).value ? $("#lq").value.toLowerCase() : "", tier = ($("#ltier") || {}).value || ""; let shownN = 0;
+    $$("#out .lrow[data-tier]").forEach(r => { const ok = (!tier || r.dataset.tier === tier) && (!q || r.textContent.toLowerCase().includes(q)); r.hidden = !ok; if (ok) shownN++; });
+    $$("#out .lsec").forEach(secEl => { const rows = [...secEl.querySelectorAll(".lrow[data-tier]")]; if (rows.length) secEl.hidden = !rows.some(r => !r.hidden); });
+    const lc = $("#lcount"); if (lc) lc.textContent = q || tier ? `${shownN} shown` : ""; });
   $("#out").addEventListener("click", e => {
+    if (e.target.closest("#dlics")) { const R = compute(), its = R.items.filter(i => !i.via && i.tier !== "cond" && i.tl);
+      const dated = its.flatMap(i => i.tl.flatMap(x => { const m = String(x).match(/\b(20\d\d)-(\d\d)-(\d\d)\b/); return m ? [{ i, x, date: m[0] }] : []; })).filter(d => { const dd = (Date.parse(d.date) - Date.now()) / 864e5; return dd >= -1 && dd <= 90; });
+      const escI = t => String(t).replace(/\\/g, "\\\\").replace(/[,;]/g, m => "\\" + m).replace(/\n/g, "\\n");
+      const body = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//The Geeky Lawyer//Entity deadlines//EN", ...dated.map((d, ix) => ["BEGIN:VEVENT", `UID:entity-${d.date}-${ix}@financial-regulation-hub`, `DTSTART;VALUE=DATE:${d.date.replace(/-/g, "")}`, `SUMMARY:${escI(d.i.name + ": " + d.x)}`, "END:VEVENT"].join("\r\n")), "END:VCALENDAR"].join("\r\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([body], { type: "text/calendar;charset=utf-8" })); a.download = "entity-deadlines.ics"; document.body.appendChild(a); a.click(); a.remove(); return; }
     if (e.target.closest("[data-close]")) { panel = null; update(); return; }
     if (e.target.closest(".drawer")) return;
     if (panel && e.target.closest(".mapwrap") && !e.target.closest(".nd") && !e.target.closest(".zoom")) { panel = null; update(); }
@@ -504,7 +524,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   let wstep = 0, draft = new Set(), wfam = "";
   const WANT_START = location.hash === "#start";
   const wcount = set => { if (!set.size) return null; const R = computeFor(set), d = R.items.filter(i => i.sec !== "lender"); const by = {}; d.forEach(i => by[i.home] = (by[i.home] || 0) + 1); return { n: d.length, by }; };
-  const wopt = (a, multi) => `<button type="button" class="wopt" data-w="${a.id}" aria-pressed="${draft.has(a.id)}"${multi ? "" : ' role="radio"'}><b>${esc(a.label)}</b>${a.tip ? `<span>${esc(short(a.tip, 110))}</span>` : ""}</button>`;
+  const wopt = (a, multi) => `<button type="button" class="wopt" data-w="${a.id}" aria-pressed="${draft.has(a.id)}"${multi ? "" : ' role="radio"'}><b>${esc(a.label)}</b>${a.tip ? `<span>${esc(a.tip)}</span>` : ""}</button>`;
   const grp = id => { const t = wtype(); return D.attrs.filter(a => a.group === id && fits(a, t)); };
   function wtype(){ return [...draft].map(x => A.get(x)).find(a => a.group === "type"); }
   function renderWiz(){
@@ -522,7 +542,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
       body = `<p class="wq">${c ? `${c.n} rules apply to this entity` : "Pick an entity type first"}</p><p class="wqs">See them as a mind map, a list or a deadline calendar, each with the reason it applies. You can change any answer in the full builder or download a checklist.</p>
       ${c ? `<div class="card wsave"><b>Save this entity</b>${P ? `<p class="tag" id="wsmsg"><span style="color:var(--ok);font-weight:700">✓</span> Saved as <b>${esc(P.name)}</b>. <a class="lnk" href="../dashboard/">Open my dashboard&nbsp;→</a></p>` : `<div class="wsrow"><label class="sr" for="wname">Name for this entity</label><input id="wname" maxlength="60" value="${esc(guessName(draft))}" placeholder="e.g. Housing finance arm"><button type="button" class="btn g" id="wsave">Save this entity</button></div><p class="tag" id="wsmsg">Optional. Kept only in this browser, on this device. My dashboard then shows the changes that touch its rules.</p>`}</div>` : ""}
       <div class="wnav" style="justify-content:flex-start"><button type="button" class="btn p" id="wdone"${c ? "" : " disabled"}>See your rules&nbsp;→</button></div>`; }
-    const who = [...draft].map(x => A.get(x)).sort((a, b) => D.groups.findIndex(g => g.id === a.group) - D.groups.findIndex(g => g.id === b.group)).map(a => a.short || a.label).join(" · ");
+    const who = (wfam && !wtype() ? (FAM.find(f => f.id === wfam) || {}).label : "") || [...draft].map(x => A.get(x)).sort((a, b) => D.groups.findIndex(g => g.id === a.group) - D.groups.findIndex(g => g.id === b.group)).map(a => a.short || a.label).join(" · ");
     const NM = Object.fromEntries(hub.sections.map(x => [x.id, x.short]));
     $("#wiz").innerHTML = `<ol class="wsteps">${WSTEPS.map((x, i) => `<li class="${i < wstep ? "d" : i === wstep ? "on" : ""}"><span>${x}</span></li>`).join("")}</ol>
       <div class="wgrid"><div>${body}${wstep < WLAST ? `<div class="wnav"><button type="button" class="lnk" id="wback">${wstep ? "← Back" : "Skip to the full builder"}</button><button type="button" class="btn p" id="wnext"${(wstep === 0 && !wfam) || (wstep === 1 && !(t && t.fam === wfam)) ? " disabled" : ""}>Next: ${WSTEPS[wstep + 1].toLowerCase()}&nbsp;→</button></div>` : `<div class="wnav"><button type="button" class="lnk" id="wback">← Back</button></div>`}</div>
@@ -536,7 +556,7 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
       const a = A.get(o.dataset.w), g = D.groups.find(x => x.id === a.group);
       if (draft.has(a.id) && !g.single) draft.delete(a.id);
       else { if (g.single) [...draft].filter(x => A.get(x).group === g.id).forEach(x => draft.delete(x)); draft.add(a.id); }
-      if (a.group === "type") { [...draft].filter(x => A.get(x).group === "layer").forEach(x => draft.delete(x)); if (a.layers.length) draft.add(a.layers[0]); [...draft].forEach(x => { if (!fits(A.get(x), a)) draft.delete(x); }); }
+      if (a.group === "type") { [...draft].filter(x => A.get(x).group === "layer").forEach(x => draft.delete(x)); [...draft].forEach(x => { if (!fits(A.get(x), a)) draft.delete(x); }); }
       renderWiz(); return;
     }
     const fb = e.target.closest("[data-wf]");
@@ -563,8 +583,8 @@ svg.mm{display:block;width:100%;height:100%;user-select:none}
   const rs = hub.sections.find(s => s.id === "rbi");
   if (hub.ai_endpoint && rs) loadSection(rs, "../").then(M => initJudge({ M, endpoint: hub.ai_endpoint, section: "rbi", fulltext: rs.data.fulltext ? "../" + rs.data.fulltext : "", link: id => "../rbi/#d/" + id,
     judUrl: "../judgments/data/judgments.json", judLink: id => "../judgments/#j/" + id,
-    scope: "Answers from the RBI texts on this site",
-    intro: "Put your question on what an NBFC or HFC must do, and I shall answer from the RBI texts on this site, citing the paragraph. Check what I say.",
+    scope: "Answers from the RBI texts and key judgments on this site — for SEBI, IRDAI and other regulators, ask Counsel’s Clerk on that section page",
+    intro: "Put your question on what an NBFC or HFC must do, and I shall answer from the RBI texts and key judgments on this site, citing the paragraph. For other regulators, use Counsel’s Clerk on that section page. Check what I say.",
     placeholder: "Ask a question, e.g. Must an NBFC that sells insurance get RBI approval?" })).catch(() => {});
 })();
 </script>
