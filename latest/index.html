@@ -229,7 +229,8 @@
       const asOf = (reg.meta || {}).as_of || "";
       const lastChg = Object.entries(changes.items || {}).filter(([k]) => k.startsWith(sec.id + "/")).map(([, v]) => v).sort().pop() || "";
       const stale = checked && asOf && (Date.parse(checked) - Date.parse(asOf)) / 864e5 > 21;
-      rows.push(`<tr><td><a href="../${esc(sec.href)}">${esc(sec.short || sec.name)}</a></td><td>${asOf ? fmtDate(asOf) : "not stated"}</td><td>${(reg.meta || {}).in_force ?? "—"}</td><td>${lastChg ? fmtDate(lastChg) : "—"}</td><td>${stale ? '<span class="pill p-soon">Re-check due</span>' : '<span class="pill p-live">Current</span>'}</td></tr>`);
+      const inForce = (reg.meta || {}).in_force ?? (reg.instruments || reg.items || []).filter(x => x.sc === "live" || /^in force/i.test(x.status || "")).length;
+      rows.push(`<tr><td><a href="../${esc(sec.href)}">${esc(sec.short || sec.name)}</a></td><td>${asOf ? fmtDate(asOf) : "not stated"}</td><td>${inForce || "—"}</td><td>${lastChg ? fmtDate(lastChg) : "—"}</td><td>${stale ? '<span class="pill p-soon">Re-check due</span>' : '<span class="pill p-live">Current</span>'}</td></tr>`);
     }
     const vcount = Object.values(versions || {}).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0);
     $("#fresh").innerHTML = `<p class="tag">Headlines last checked: <b>${checked ? fmtDate(checked) : "not stated"}</b>${latest ? ` · Latest newsletter: <b>${esc(latest.issue)}</b> (to ${fmtDate(latest.period_end)})` : ""} · Version snapshots kept: <b>${vcount}</b> (see <a class="lnk" href="../diff/">Regulatory Diff</a>)</p>
