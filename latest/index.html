@@ -72,8 +72,11 @@
   </section>
   <section class="card lfeed" id="lfeed" aria-label="Latest changes">
     <div class="lbar" id="lbar"></div>
-    <div class="lwin" id="lwin"><div class="lst" id="lst" role="region" aria-label="Changes, newest first" tabindex="0"><div class="roll" id="roll"><p class="lempty">Loading…</p></div></div></div>
+    <div class="lwin" id="lwin"><div class="lst" id="lst" role="region" aria-label="Changes, newest first" tabindex="0"><div class="roll" id="roll"><p class="lempty">Loading latest changes across regulators…</p><div class="skel" aria-hidden="true"></div></div></div></div>
   </section>
+  <section aria-labelledby="freshh" style="margin:26px 0 8px"><h2 id="freshh" style="font-size:22px">Freshness and changelog</h2>
+  <p class="tag" style="max-width:780px">How current each part of the library is, from the dates in the data itself. A register is flagged when its “as on” date is more than 21 days before the last headline check — a prompt to re-check that section, not a statement that a summary is wrong.</p>
+  <div id="fresh"><p class="tag">Loading register dates…</p><div class="skel" aria-hidden="true"></div></div></section>
   <p class="lnote">Click a title to open a short note on what the change is about, its impact and what may need to be done. The <b>Official headline</b> link, and <b>Official source</b> inside each note, open the regulator's own page. See also the <a class="lnk" href="../calendar/">Regulatory Clock</a> for dates ahead and <a class="lnk" href="../follow/">Follow updates (RSS)</a> to get these in a feed reader.</p>
 </main>
 <footer id="foot"></footer>
@@ -210,6 +213,28 @@
   }));
   const newest = ALL.filter(x => x.date <= today).map(x => x.date).sort().pop();
   $("#asof").textContent = newest ? `Latest change recorded ${fmtDate(newest)}` : "";
+})();
+</script>
+<script>
+(async function(){
+  try {
+    const hub = await getJSON("../hub.json");
+    const [news, latest, changes, versions] = await Promise.all([
+      getJSON("../news.json").catch(() => ({})), getJSON("../newsletter/latest.json").catch(() => null),
+      getJSON("../changes.json").catch(() => ({ items: {} })), getJSON("../versions/index.json").catch(() => ({}))]);
+    const checked = String(news.updated || "").slice(0, 10);
+    const rows = [];
+    for (const sec of hub.sections.filter(x => x.status === "live" && x.data && x.data.register)) {
+      const reg = await getJSON("../" + sec.data.register).catch(() => null); if (!reg) continue;
+      const asOf = (reg.meta || {}).as_of || "";
+      const lastChg = Object.entries(changes.items || {}).filter(([k]) => k.startsWith(sec.id + "/")).map(([, v]) => v).sort().pop() || "";
+      const stale = checked && asOf && (Date.parse(checked) - Date.parse(asOf)) / 864e5 > 21;
+      rows.push(`<tr><td><a href="../${esc(sec.href)}">${esc(sec.short || sec.name)}</a></td><td>${asOf ? fmtDate(asOf) : "not stated"}</td><td>${(reg.meta || {}).in_force ?? "—"}</td><td>${lastChg ? fmtDate(lastChg) : "—"}</td><td>${stale ? '<span class="pill p-soon">Re-check due</span>' : '<span class="pill p-live">Current</span>'}</td></tr>`);
+    }
+    const vcount = Object.values(versions || {}).reduce((a, v) => a + (Array.isArray(v) ? v.length : 0), 0);
+    $("#fresh").innerHTML = `<p class="tag">Headlines last checked: <b>${checked ? fmtDate(checked) : "not stated"}</b>${latest ? ` · Latest newsletter: <b>${esc(latest.issue)}</b> (to ${fmtDate(latest.period_end)})` : ""} · Version snapshots kept: <b>${vcount}</b> (see <a class="lnk" href="../diff/">Regulatory Diff</a>)</p>
+    <div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr><th style="text-align:left;padding:8px">Section</th><th style="text-align:left;padding:8px">Register as on</th><th style="text-align:left;padding:8px">In force</th><th style="text-align:left;padding:8px">Latest instrument date recorded</th><th style="text-align:left;padding:8px">Freshness</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
+  } catch (e) { const f = $("#fresh"); if (f) f.innerHTML = `<p class="tag">Freshness dates could not be loaded.</p>`; }
 })();
 </script>
 </body>
