@@ -166,7 +166,7 @@ const ev = [
   ["Q+15", "Director statement", "Within 15 days after the quarter ends", "gap"]
 ];
 document.getElementById("rail").innerHTML = ev.map(([d, h, s, c]) =>
-  `<div class="tick ${c === "t0" ? "t0" : c === "gap" ? "gap" : ""}"><span class="day">${d}</span><div class="ev"><b>${h}</b><span>${s}</span></div></div>`).join("");
+  `<div class="tick ${c === "t0" ? "t0" : c === "gap" ? "gap" : ""}" data-s="${(String(c).match(/^s(\d)$/) || [])[1] || ""}"><span class="day">${d}</span><div class="ev"><b>${h}</b><span>${s}</span></div></div>`).join("");
 
 const stages = [
   { c: "--s1", t: "Does the deal need RBI's approval?", s: "Before signing", steps: [

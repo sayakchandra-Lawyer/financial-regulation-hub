@@ -168,7 +168,7 @@ const ev = [
   ["Then", "Balance and certificate", "Balance by day 15 of confirmation, then sale certificate", "gap"]
 ];
 document.getElementById("rail").innerHTML = ev.map(([d, h, s, c]) =>
-  `<div class="tick ${c === "t0" ? "t0" : c === "gap" ? "gap" : ""}"><span class="day">${d}</span><div class="ev"><b>${h}</b><span>${s}</span></div></div>`).join("");
+  `<div class="tick ${c === "t0" ? "t0" : c === "gap" ? "gap" : ""}" data-s="${(String(c).match(/^s(\d)$/) || [])[1] || ""}"><span class="day">${d}</span><div class="ev"><b>${h}</b><span>${s}</span></div></div>`).join("");
 
 const stages = [
   { c: "--s1", t: "Can you use SARFAESI on this account?", s: "Check before any notice goes out", steps: [
