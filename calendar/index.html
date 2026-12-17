@@ -38,8 +38,10 @@
     <p style="color:var(--ink-2);max-width:740px">The dates on which new and amended rules take effect, and the last dates for comments on drafts, across every regulator on this site. Add one date, or everything shown, to Outlook or Google Calendar. Recurring filing deadlines are on each regulator's Compliance calendar tab.</p>
     <div class="cbar" id="ckind" role="group" aria-label="Show"></div>
     <div class="cbar" id="creg" role="group" aria-label="Regulator"></div>
-    <div class="cbar"><span class="tag" id="ccount"></span><span class="sep"></span><button type="button" class="btn g sm" id="cics">Add all shown to my calendar (.ics)</button></div>
-    <div id="clist"><p class="tag" style="margin-top:20px">Loading…</p></div>
+    <div class="cbar" id="cview" role="group" aria-label="View and personal filters"></div>
+    <p class="tag" style="max-width:760px">Coverage: a date appears only where an update on this site records an effective date or a comment deadline. “No dates tracked” for a regulator means none is recorded here — not that nothing is due. Recurring filings live on each regulator’s Compliance calendar tab.</p>
+    <div class="cbar"><span class="tag" id="ccount" aria-live="polite"></span><span class="sep"></span><button type="button" class="btn g sm" id="cics">Add all shown to my calendar (.ics)</button><button type="button" class="lnk" id="cclear">Clear filters</button></div>
+    <div id="clist"><p class="tag" style="margin-top:20px">Loading Regulatory Clock dates across regulators…</p><div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div></div><section id="crecent" aria-labelledby="crecenth"></section>
   </div>
 </main>
 <footer id="foot"></footer>
@@ -67,29 +69,43 @@
     let j; try { j = await getJSON("../" + s.data.updates); } catch (e) { return; }
     (j.updates || []).forEach(u => {
       const link = `../${s.href}#changes/${encodeURIComponent(u.id)}`;
-      if (u.effective && !isProp(u) && !/enforce|penalt/i.test(u.kind) && u.effective >= today) ev.push({ k: s.id, kind: "eff", date: u.effective, title: u.title, sub: u.kind, link, url: u.url, id: u.id });
+      if (u.effective && !isProp(u) && !/enforce|penalt/i.test(u.kind)) ev.push({ k: s.id, kind: "eff", date: u.effective, title: u.title, sub: u.kind, link, url: u.url, id: u.id });
       const c = isProp(u) ? comDate(u) : ""; if (c && c >= today) ev.push({ k: s.id, kind: "com", date: c, title: u.title, sub: u.kind, link, url: u.url, id: u.id + "-c" });
     });
   }));
   ev.sort((a, b) => a.date.localeCompare(b.date) || a.k.localeCompare(b.k));
   const KINDS = [["", "Everything"], ["eff", "Takes effect"], ["com", "Comments due"]];
-  let FK = "", FR = "";
-  const shown = () => ev.filter(e => (!FK || e.kind === FK) && (!FR || e.k === FR));
+  let FK = "", FR = "", VIEW = "list", PERS = "";
+  const PFXS = { s: "sebi", i: "irdai", f: "fema", d: "dpdp", b: "ibc", g: "ifsc", h: "nhb", x: "exchanges", c: "companies", o: "laws" };
+  const savedLens = store.get("layer", "-1");
+  const personaSec = savedLens === "-1" || savedLens.startsWith("p:") ? "" : PFXS[savedLens[0]] || "rbi";
+  const watchTitles = Object.values(Watch.all()).map(w => String(w.t || "").toLowerCase()).filter(Boolean);
+  const persOk = e => !PERS || (PERS === "persona" ? e.k === personaSec : watchTitles.some(t => e.title.toLowerCase().includes(t) || t.split(/[^a-z0-9]+/).filter(w => w.length > 4).some(w => e.title.toLowerCase().includes(w))));
+  const shown = () => ev.filter(e => e.date >= today && (!FK || e.kind === FK) && (!FR || e.k === FR) && persOk(e));
   const days = d => Math.round((Date.parse(d) - Date.parse(today)) / 864e5);
   const MN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const WD = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
   function draw(){
     $("#ckind").innerHTML = KINDS.map(([v, t]) => `<button type="button" class="chip${FK === v ? " on" : ""}" data-k="${v}" aria-pressed="${FK === v}">${t}</button>`).join("");
-    const regs = [...new Set(ev.map(e => e.k))];
-    $("#creg").innerHTML = [["", "All regulators"], ...regs.map(k => [k, NAME[k]])].map(([v, t]) => `<button type="button" class="chip${FR === v ? " on" : ""}" data-r="${v}" aria-pressed="${FR === v}">${esc(t)}</button>`).join("");
+    const allSecs = hub.sections.filter(x => x.status === "live").map(x => x.id);
+    const cnt = k => ev.filter(e => e.date >= today && e.k === k).length;
+    $("#creg").innerHTML = [["", `All regulators (${ev.filter(e => e.date >= today).length})`], ...allSecs.map(k => [k, `${NAME[k]} (${cnt(k)})`])].map(([v, t]) => `<button type="button" class="chip${FR === v ? " on" : ""}" data-r="${v}" aria-pressed="${FR === v}">${esc(t)}</button>`).join("");
+    $("#cview").innerHTML = [["list", "List"], ["month", "Month view"]].map(([v, t]) => `<button type="button" class="chip${VIEW === v ? " on" : ""}" data-v="${v}" aria-pressed="${VIEW === v}">${t}</button>`).join("")
+      + (personaSec ? `<button type="button" class="chip${PERS === "persona" ? " on" : ""}" data-p="persona" aria-pressed="${PERS === "persona"}">For my “I am” choice (${esc(NAME[personaSec])})</button>` : "")
+      + `<button type="button" class="chip${PERS === "watch" ? " on" : ""}" data-p="watch" aria-pressed="${PERS === "watch"}">My watchlist${watchTitles.length ? ` (${watchTitles.length})` : ""}</button>`;
     const list = shown();
     $("#ccount").textContent = `${list.length} date${list.length === 1 ? "" : "s"} from today`;
-    $("#cics").hidden = !list.length;
-    if (!list.length) { $("#clist").innerHTML = `<p class="tag" style="margin-top:20px">No upcoming dates for this choice.</p>`; return; }
+    $("#cics").disabled = !list.length;
+    $("#cics").title = list.length ? "" : "No dates shown to add";
+    const recent = ev.filter(e => e.kind === "eff" && e.date < today && days(e.date) >= -90 && (!FR || e.k === FR)).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8);
+    $("#crecent").innerHTML = recent.length ? `<section class="cmon"><h2 id="crecenth">Recently effective (last 90 days)</h2>${recent.map(e => `<div class="crow"><div class="cd"><b>${+e.date.slice(8)}</b><span>${MN[+e.date.slice(5, 7) - 1].slice(0, 3)} ${e.date.slice(0, 4)}</span></div><div class="ct"><div class="cm"><span class="pill reg" style="--c:var(--${e.k})">${esc(NAME[e.k])}</span><span>${esc(e.sub)}</span>${/commercial banks/i.test(e.title) ? '<span class="pill p-soon">Banks not covered yet — shown for context</span>' : ""}</div><a class="t" href="${esc(e.link)}">${esc(e.title)}</a></div><div class="ca"></div></div>`).join("")}</section>` : "";
+    if (!list.length) { $("#clist").innerHTML = `<p class="tag" style="margin-top:20px">${FR ? `No dates tracked for ${esc(NAME[FR])} yet — that means none is recorded on this site, not that nothing is due.` : PERS === "watch" ? "No upcoming dates mention your watched instruments. Watch an instrument from its page to use this filter." : "No upcoming dates for this choice."} <button type="button" class="lnk" id="cclear2">Clear filters</button></p>`; return; }
+    if (VIEW === "month") { const by = new Map(); list.forEach(e => { const m = e.date.slice(0, 7); if (!by.has(m)) by.set(m, []); by.get(m).push(e); });
+      $("#clist").innerHTML = [...by].map(([m, es]) => `<section class="cmon"><h2>${MN[+m.slice(5) - 1]} ${m.slice(0, 4)}</h2><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">${es.map(e => `<div class="card" style="padding:10px 12px"><b>${+e.date.slice(8)} ${MN[+m.slice(5) - 1].slice(0, 3)}</b><div class="tag">${esc(NAME[e.k])} · ${e.kind === "eff" ? "Takes effect" : "Comments due"}</div><a href="${esc(e.link)}">${esc(trunc(e.title, 90))}</a></div>`).join("")}</div></section>`).join(""); return; }
     const by = new Map(); list.forEach(e => { const m = e.date.slice(0, 7); if (!by.has(m)) by.set(m, []); by.get(m).push(e); });
     $("#clist").innerHTML = [...by].map(([m, es]) => `<section class="cmon"><h2>${MN[+m.slice(5) - 1]} ${m.slice(0, 4)}</h2>${es.map(e => { const n = days(e.date), dt = new Date(e.date + "T00:00:00Z");
       return `<div class="crow"><div class="cd"><b>${+e.date.slice(8)}</b><span>${WD[dt.getUTCDay()]}${n <= 30 ? ` · <span class="soon">${n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`}</span>` : ""}</span></div>
-        <div class="ct"><div class="cm"><span class="pill reg" style="--c:var(--${e.k})">${esc(NAME[e.k])}</span><span class="pill ${e.kind === "eff" ? "k-eff" : "k-com"}">${e.kind === "eff" ? "Takes effect" : "Comments due"}</span><span>${esc(e.sub)}</span></div><a class="t" href="${esc(e.link)}">${esc(e.title)}</a></div>
+        <div class="ct"><div class="cm"><span class="pill reg" style="--c:var(--${e.k})">${esc(NAME[e.k])}</span><span class="pill ${e.kind === "eff" ? "k-eff" : "k-com"}">${e.kind === "eff" ? "Takes effect" : "Comments due"}</span><span>${esc(e.sub)}</span>${/commercial banks/i.test(e.title) ? '<span class="pill p-soon">Banks not covered yet — shown for context</span>' : ""}</div><a class="t" href="${esc(e.link)}">${esc(e.title)}</a></div>
         <div class="ca"><button type="button" class="lnk" data-ics="${esc(e.id)}">Add to calendar</button>${e.url ? `<a class="lnk" href="${esc(e.url)}" target="_blank" rel="noopener">Source ${I.ext || ""}</a>` : ""}</div></div>`; }).join("")}</section>`).join("");
   }
   /* .ics: all-day events, no tracking, generated in the browser */
@@ -110,7 +126,10 @@
     const k = e.target.closest("[data-k]"); if (k && k.closest("#ckind")) { FK = k.dataset.k; draw(); return; }
     const r = e.target.closest("[data-r]"); if (r) { FR = r.dataset.r; draw(); return; }
     const i = e.target.closest("[data-ics]"); if (i) { const x = ev.find(v => v.id === i.dataset.ics); if (x) save([x], `${x.date}-${x.k}.ics`); return; }
-    if (e.target.closest("#cics")) save(shown(), `regulation-dates-${today}.ics`);
+    const v = e.target.closest("[data-v]"); if (v) { VIEW = v.dataset.v; draw(); return; }
+    const pp = e.target.closest("[data-p]"); if (pp) { PERS = PERS === pp.dataset.p ? "" : pp.dataset.p; draw(); return; }
+    if (e.target.closest("#cclear, #cclear2")) { FK = ""; FR = ""; PERS = ""; draw(); return; }
+    if (e.target.closest("#cics") && shown().length) save(shown(), `regulation-dates-${today}.ics`);
   });
   draw();
 })();

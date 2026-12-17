@@ -20,6 +20,8 @@ function fmtDate(iso, withYear = true) {
   const m = String(iso || "").match(/^(\d{4})-(\d{2})-(\d{2})/); if (!m) return iso || "";
   return `${+m[3]} ${MONTHS[+m[2] - 1]}${withYear ? " " + m[1] : ""}`;
 }
+function cleanMeta(s){return String(s||"").replace(/\bupdated\s+updated\b/gi,"updated").replace(/\bupdated\s+as amended\b/gi,"as amended").replace(/\s+/g," ").trim();}
+function checkedLine(it,reg){const d=it&&(it.updated||it.issue);return d?`Summary checked against the ${reg||"official"} text as updated ${fmtDate(d)} · Source: ${reg||"official text"}`:"";}
 async function getJSON(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
 
 /* ---------- icons ---------- */
@@ -184,7 +186,8 @@ function renderChrome(hub, opts) {
 const LAYERS = [["CAT-BL", "Base Layer", "bl"], ["CAT-ML", "Middle Layer", "ml"], ["CAT-UL", "Upper Layer", "ul"], ["CAT-TL", "Top Layer", "tl"]];
 const cleanName = s => String(s || "").replace(/^Master Directions? [–-] /, "").replace(/^Reserve Bank of India \(([^)]*)\) /, "");
 const stripChecked = s => String(s || "").replace(/\s*\((?:re)?checked[^)]*\)/gi, "").replace(/\s*\[(?:re)?checked[^\]]*\]/gi, "");
-function statusClass(st) { st = String(st || "").toLowerCase(); return /supersed|repeal|withdrawn/.test(st) ? "old" : /draft/.test(st) ? "draft" : "live"; }
+function statusClass(st) { st = String(st || "").toLowerCase(); return /supersed|repeal|withdrawn|replaced|removed from/.test(st) ? "old" : /draft|proposed|bill pending|notified;|enacted: comes into force/.test(st) ? "draft" : "live"; }
+function sectionCounts(M){const total=M.items.length;const inForce=(M.meta&&M.meta.in_force)||M.items.filter(x=>x.sc==="live").length;return{total,inForce,other:total-inForce,asOf:(M.meta&&M.meta.as_of)||""};}
 function splitPara(line) {
   const m = String(line).match(/^((?:paras?|sections?|ss?\.|chapter|annex|rule|regulation|reg\.)\s*[^:]{1,40}):\s*(.+)$/i);
   return m ? [m[1].replace(/^paras?\s*/i, "para ").replace(/^sections?\s*/i, "s. "), m[2]] : ["", String(line)];
@@ -565,11 +568,14 @@ async function sxMount(el, raw, opts = {}) {
   const R = await sxSearch(raw); if (el._sx !== tokn) return;
   if (!R) { el.innerHTML = ""; return; }
   const Q = R.Q, here = opts.here || "", seen = new Set(R.docs.filter(g => g.doc[0] === here).map(g => g.doc[1]));
-  const docs = R.docs.filter(g => g.doc[0] === here || (!seen.has(g.doc[1]) && seen.add(g.doc[1])));
+  /* a text cross-listed under RBI and its home section (DPDP Act, FEMA Act, NHB Act...) is tagged with its home section */
+  const CANON = { "ACT-DPDP": "dpdp", "ACT-FEMA": "fema", "ACT-NHB": "nhb", "ACT-BUDS": "laws", "ACT-CICRA": "laws", "ACT-FRA": "laws", "ACT-IT": "laws", "ACT-PMLA": "laws", "ACT-PSS": "laws", "ACT-SARFAESI": "laws", "MD-DEP": "fema", "REG-FACTORS": "ifsc" };
+  const ranked = [...R.docs].sort((a, b) => ((b.doc[0] === here) - (a.doc[0] === here)) || ((CANON[b.doc[1]] === b.doc[0]) - (CANON[a.doc[1]] === a.doc[0])));
+  const docs = ranked.filter(g => g.doc[0] === here || (!seen.has(g.doc[1]) && seen.add(g.doc[1])));
   const mine = docs.filter(g => g.doc[0] === here), rest = docs.filter(g => g.doc[0] !== here);
   const lim = opts.compact ? 6 : 12, show = opts.compact ? docs.slice(0, lim) : [...mine.slice(0, lim), ...rest.slice(0, here ? 6 : lim)];
   if (opts.skipHere && !rest.length) { el.innerHTML = ""; return; }
-  if (!R.docs.length) { el.innerHTML = `<div class="rhead"><b>Found in the full text</b><span>No passage contains these words.</span></div>`; return; }
+  if (!R.docs.length) { el.innerHTML = `<div class="rhead"><b>Found in the full text</b> <span>No passage contains these words.</span></div>`; return; }
   const secCount = {}; R.docs.forEach(g => secCount[g.doc[0]] = (secCount[g.doc[0]] || 0) + g.ps.length);
   await Promise.all(show.map(g => sxPassage(g.ps[0].i))); if (el._sx !== tokn) return;
   { // the same text kept under two sections (e.g. the FDI direction under RBI and FEMA) shows once
@@ -766,7 +772,9 @@ async function askJudge() {
   if (Judge.pick) Object.assign(Judge, Judge.pick(raw));
   const M = Judge.M;
   t.value = ""; const asked = judgeMsg("me", esc(raw));
-  const wait = judgeMsg("bot thinking", `<span class="dots"><i></i><i></i><i></i></span> ${FT.state === "ready" ? `Reading ${Judge.docs}…` : `Opening the full text of ${Judge.docs} (first question only)…`}`);
+  const wait = judgeMsg("bot thinking", `<span class="dots"><i></i><i></i><i></i></span> <span class="jprog">Step 1 of 3: finding the relevant texts…</span>`);
+  const prog = t => { const e = wait.querySelector(".jprog"); if (e) e.textContent = t; };
+  const progT = setTimeout(() => prog("Step 3 of 3: Counsel’s Clerk is drafting the answer. This can take 15–20 seconds…"), 6000);
   btn.disabled = true;
   try {
     let ext = [], docs = [];
@@ -774,24 +782,27 @@ async function askJudge() {
       const P = parseQuery(M, raw); docs = rankDocs(M, P);
       await loadFull(Judge.fulltext);
       const boost = new Set(docs.slice(0, 5).map(d => d.it.id)); matchDefs(M, P).forEach(x => boost.add(x.d.id));
+      prog(`Step 2 of 3: reading ${Judge.docs}…`);
       ext = [...ftExtracts(M, P, boost), ...aiExtracts(M, P, docs)];
     }
     if (Judge.judUrl) { await loadJud(Judge.judUrl); const js = judExtracts(raw, Judge.section === "jud"); if (js.length) ext = Judge.section === "jud" ? [...js, ...ext] : [...ext.slice(0, 12), ...js, ...ext.slice(12, 40)]; }
     const post = x => fetch(Judge.endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: raw.slice(0, 500), extracts: x, section: Judge.section }) });
+    prog("Step 3 of 3: Counsel’s Clerk is drafting the answer. This can take 15–20 seconds…");
     let r = await post(ext);
     if (r.status === 413) { const small = []; let room = 14000; for (const x of ext) { const y = x.slice(0, 1800); if (y.length > room) break; small.push(y); room -= y.length; } r = await post(small.slice(0, 8)); }
     const j = await r.json().catch(() => ({}));
-    wait.classList.remove("thinking");
+    clearTimeout(progT); wait.classList.remove("thinking");
     const used = j.answer ? aiUsed(j.answer) : [], usedIds = new Set(used.map(u => u.id));
     /* further reading only where it shares a subject with the rules the answer used (or, with none cited, where it matches the question closely) */
     const themes = new Set(used.map(u => M && M.byId.get(u.id)).filter(Boolean).map(it => it.theme));
     const more = docs.filter(d => !usedIds.has(d.it.id) && (themes.size ? themes.has(d.it.theme) : d.rel >= 0.6)).slice(0, 3).map(d => `<a class="lnk" href="${Judge.link(d.it.id)}">${esc(trunc(d.it.label, 40))}</a>`).join(" · ");
     const usedHtml = used.length ? `<div class="jused"><p class="jsrc"><b>Rules used in this answer</b></p><ul>${used.map(u => `<li><a class="lnk" href="${u.href}">${esc(u.label)}</a></li>`).join("")}</ul></div>` : "";
     if (j.answer) wait._ans = `Question: ${raw}\n\n${String(j.answer).replace(/\*\*/g, "").replace(AI_TAG, (m, id, unit, para) => { const it = M && M.byId.get(id); return it ? `${it.title || it.label}${para ? `, ${unit} ${para.trim()}` : ""}` : m; })}\n\nFrom Counsel’s Clerk, the AI assistant on The Geeky Lawyer. AI-generated answers can be wrong: check the official text. ${location.origin + location.pathname}`;
-    const acts = `<p class="jsrc jact"><button class="lnk" type="button" data-jcopy>Copy answer</button> · <a class="lnk" href="${HUB_ROOT}feedback/?type=error&amp;from=${encodeURIComponent(location.pathname + location.hash)}">Report a wrong answer</a></p>`;
-    wait.innerHTML = j.answer ? aiFormat(j.answer) + usedHtml + (more ? `<p class="jsrc">Read further: ${more}</p>` : "") + acts : `<p>${esc(j.error || "Counsel’s Clerk is not available right now. Please try again later, or use the search box.")}</p>`;
+    const acts = `<p class="jsrc jact"><button class="lnk" type="button" data-jcopy>Copy answer with citations</button> · <a class="lnk" href="${HUB_ROOT}feedback/?type=error&amp;from=${encodeURIComponent(location.pathname + location.hash)}">Report a wrong answer</a></p>`;
+    const follow = j.answer ? `<p class="jsrc">Follow up: ${["What are the timelines or deadlines?", "Who exactly does this apply to?", "What happens if we do not comply?"].map(q => `<button class="lnk" type="button" data-try="${esc(q + " (about: " + raw.slice(0, 120) + ")")}">${esc(q)}</button>`).join(" · ")}</p>` : "";
+    wait.innerHTML = j.answer ? aiFormat(j.answer) + usedHtml + (more ? `<p class="jsrc">Read further: ${more}</p>` : "") + follow + acts : `<p>${esc(j.error || "Counsel’s Clerk is not available right now. Please try again later, or use the search box.")}</p>`;
   } catch (e) {
-    wait.classList.remove("thinking");
+    clearTimeout(progT); wait.classList.remove("thinking");
     wait.innerHTML = `<p>Counsel’s Clerk could not be reached. Please check your connection, or use the search box.</p>`;
   }
   btn.disabled = false; judgeShowStart(asked);
@@ -808,7 +819,7 @@ function initJudge(opts) {
   if (opts.wide) { fab.classList.add("wide"); const narrow = () => { if (scrollY > 120) { fab.classList.remove("wide"); removeEventListener("scroll", narrow); } }; addEventListener("scroll", narrow, { passive: true }); }
   const w = document.createElement("section");
   w.id = "judge"; w.hidden = true; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Counsel’s Clerk");
-  w.innerHTML = `<header>${JUDGE_SVG}<div><b>Counsel’s Clerk</b><span id="jscope">${esc(Judge.scope || "Answers from the RBI texts on this site")}</span></div><button class="iconbtn" id="jmax" type="button" aria-label="Enlarge chat window" title="Enlarge">${I.grow}</button><button class="iconbtn" id="jclose" type="button" aria-label="Close">✕</button></header>
+  w.innerHTML = `<header>${JUDGE_SVG}<div><b>Counsel’s Clerk</b><span id="jscope">${esc(Judge.scope || "Answers from the texts on this site, across regulators")}</span></div><button class="iconbtn" id="jmax" type="button" aria-label="Enlarge chat window" title="Enlarge">${I.grow}</button><button class="iconbtn" id="jclose" type="button" aria-label="Close">✕</button></header>
   <div id="jlog" aria-live="polite"><div class="jmsg bot"><p><b>Order, order!</b> I am Counsel’s Clerk. ${esc(Judge.intro)}</p><p class="jtry">Try: ${Judge.tries.map(([q, t]) => `<button class="lnk" data-try="${esc(q)}">${esc(t)}</button>`).join(" · ")}</p></div></div>
   <form id="jform"><label class="sr" for="jq">Your question</label><textarea id="jq" rows="2" maxlength="500" placeholder="${esc(Judge.placeholder)}"></textarea><button id="jsend" type="submit" aria-label="Ask">${I.gavel}</button></form>
   <p class="jdisc">AI-generated answers can be wrong. Not legal advice: read the official text. Each question is answered on its own.</p>`;
