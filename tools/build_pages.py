@@ -244,7 +244,7 @@ def set_og(path, title, desc, url, base):
 
 STATIC_START, STATIC_END = "<!-- static:start -->", "<!-- static:end -->"
 LD_START, LD_END = "<!-- ld:start -->", "<!-- ld:end -->"
-TILE_LINE = {"rbi": "Banking and NBFC lending", "sebi": "Securities markets", "irdai": "Insurance", "fema": "Cross-border lending",
+TILE_LINE = {"rbi": "NBFC and HFC regulation", "sebi": "Securities markets", "irdai": "Insurance", "fema": "Cross-border lending",
              "dpdp": "Data protection", "ibc": "Insolvency", "ifsc": "GIFT City finance", "exchanges": "NSE and BSE",
              "companies": "Corporate law for lenders", "nhb": "Housing finance", "laws": "Contract, security, recovery", "jud": "Key judgments"}
 FOOT_LINKS = [("about/", "About"), ("faq/", "Common questions"), ("follow/", "Follow updates"), ("watchlist/", "Watchlist"),
@@ -369,7 +369,7 @@ def main():
             except (OSError, ValueError): pass
         if "register" in d:
             reg = json.load(open(os.path.join(ROOT, d["register"]), encoding="utf-8"))
-            counts[sec["id"]] = (reg.get("meta") or {}).get("in_force") or sum(1 for it in reg.get("instruments", []) if not is_old(it))
+            counts[sec["id"]] = (reg.get("meta") or {}).get("in_force") or sum(1 for it in reg.get("instruments", []) if not is_old(it) and not re.search(r"draft|proposed|bill pending|notified;|enacted: comes into force", str(it.get("status") or ""), re.I))
             totals[sec["id"]] = len(reg.get("instruments", []))
             links += [(f'i/{it["id"]}/', clean_name(it.get("short_name") or it.get("title"))) for it in reg.get("instruments", [])]
             out = os.path.join(ROOT, sdir, "i")

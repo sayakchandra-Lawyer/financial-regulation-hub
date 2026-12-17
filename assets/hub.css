@@ -467,3 +467,8 @@ main{min-height:calc(100vh - 360px)}
  #judge{height:min(78dvh,620px)}#jfab{bottom:max(12px,env(safe-area-inset-bottom))}
  input,select,textarea{font-size:16px}
 }
+/* Dec 2026 review: keep space for the header before the script draws it, so the page does not jump */
+#top:empty{display:block;height:65px;background:var(--brand);position:sticky;top:0;z-index:50}
+/* figures line up in columns: dates, counts, countdowns */
+.dd,.dt,.n,.kpis b,.k b,.lt i,.crow .dd,.crow2 .dd,time{font-variant-numeric:tabular-nums}
+.jconf{background:var(--surface);margin:0;padding:2px 12px 8px;font-size:11.5px;line-height:1.4;color:var(--muted)}

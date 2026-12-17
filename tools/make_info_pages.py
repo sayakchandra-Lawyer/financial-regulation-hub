@@ -65,7 +65,7 @@ ABOUT = '''      <div class="eyebrow">About</div>
       <div class="secgrid" id="secs"></div>
       <h2>Who it is for</h2>
       <ul>
-        <li>Compliance, legal and risk teams at NBFCs, housing finance companies, insurers, brokers, asset managers and other regulated entities. Banks are not covered yet.</li>
+        <li>Compliance, legal and risk teams at NBFCs, housing finance companies, insurers, brokers, asset managers and other regulated entities. Bank-specific RBI directions are not covered yet; laws that reach banks and others alike, such as FEMA, DPDP and IBC, are.</li>
         <li>Company secretaries, auditors and consultants who advise them.</li>
         <li>Students and anyone who wants a plain-English starting point before reading the official text.</li>
       </ul>

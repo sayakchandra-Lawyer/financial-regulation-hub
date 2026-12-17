@@ -3,7 +3,7 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const trunc = (s, n) => (s = String(s || "")).length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
+const trunc = (s, n) => { s = String(s || ""); if (s.length <= n) return s; let c = s.slice(0, n - 1); const sp = c.lastIndexOf(" "); if (sp > n * 0.6) c = c.slice(0, sp); return c.replace(/[\s,;:–—-]+$/, "") + "…"; };
 const store = {
   get(k, d) { try { const v = localStorage.getItem("hub." + k); return v === null ? d : v; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem("hub." + k, v); } catch (e) {} }
@@ -22,7 +22,10 @@ function fmtDate(iso, withYear = true) {
 }
 function cleanMeta(s){return String(s||"").replace(/\bupdated\s+updated\b/gi,"updated").replace(/\bupdated\s+as amended\b/gi,"as amended").replace(/\s+/g," ").trim();}
 function checkedLine(it,reg){const d=it&&(it.updated||it.issue);return d?`Summary checked against the ${reg||"official"} text as updated ${fmtDate(d)} · Source: ${reg||"official text"}`:"";}
-async function getJSON(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
+/* dates typed inside change summaries ("01-01-2027") shown the same way as the site's own dates ("1 Jan 2027") */
+const dmy = s => String(s).replace(/\b([0-3]?\d)[-./]([01]?\d)[-./]((?:19|20)\d\d)\b/g, (m, d, mo, y) => (+mo >= 1 && +mo <= 12 && +d >= 1 && +d <= 31) ? `${+d} ${MONTHS[+mo - 1]} ${y}` : m);
+const dmyDeep = o => typeof o === "string" ? dmy(o) : Array.isArray(o) ? o.map(dmyDeep) : o && typeof o === "object" ? Object.fromEntries(Object.entries(o).map(([k, v]) => [k, /^(date|effective|issue|updated|url|id|ref)$/.test(k) ? v : dmyDeep(v)])) : o;
+async function getJSON(url) { const r = await fetch(url, { cache: "no-cache" }); if (!r.ok) throw new Error(url + " " + r.status); const j = await r.json(); return /(updates|changes|news|summaries)\.json(\?|$)/.test(url) ? dmyDeep(j) : j; }
 
 /* ---------- icons ---------- */
 const I = {
@@ -133,7 +136,7 @@ function renderChrome(hub, opts) {
   const panel = gs => gs.map(([h, items]) => `<div class="mgrp"><b>${esc(h)}</b>${items.filter(Boolean).map(link).join("")}</div>`).join("");
   const top5 = `<a class="mi${act === "overview" ? " on" : ""}" href="${root || "./"}">Overview</a>` + MENU.map(([id, t, gs]) =>
     `<div class="mwrap"><button type="button" class="mi${act === id ? " on" : ""}" aria-expanded="false" aria-controls="mdd-${id}">${t}<svg class="car" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mdd" id="mdd-${id}" hidden>${panel(gs)}</div></div>`).join("");
-  const srch = `<form class="hsrch" action="${root}results/" role="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="hq">Search everything</label><input id="hq" name="q" type="search" placeholder="Search everything" autocomplete="off"><kbd>/</kbd></form>`;
+  const srch = `<form class="hsrch" action="${root}results/" role="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="hq">Search everything</label><input id="hq" name="q" type="search" placeholder="Search everything" autocomplete="off"><kbd title="Press / or Ctrl+K">/</kbd></form>`;
   /* the menu behind the Menu button: its own search box first, then one folding group per destination (the group you are in starts open) */
   const dsrch = `<form class="dsrch" action="${root}results/" role="search"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><label class="sr" for="mq">Search everything</label><input id="mq" name="q" type="search" placeholder="Search everything" autocomplete="off" enterkeyhint="search"></form>`;
   const drawer = `${dsrch}<a href="${root || "./"}" class="dhome">Overview</a>${MENU.map(([id, t, gs]) => `<details class="dgrp"${act === id ? " open" : ""}><summary class="dh">${t}</summary>${panel(gs)}</details>`).join("")}`;
@@ -176,9 +179,18 @@ function renderChrome(hub, opts) {
     /* the Feedback link carries the page the reader was on, so the form can prefill it */
     const fb = f.querySelector(`a[href="${root}feedback/"]`);
     if (fb && opts.active !== "feedback") fb.addEventListener("click", () => { fb.href = `${root}feedback/?from=${encodeURIComponent(location.pathname + location.hash)}`; });
+    /* one freshness line on every page; the home page writes a fuller one of its own */
+    if (opts.root && !opts.noAsof) Promise.all([getJSON(root + "news.json").catch(() => ({})), getJSON(root + "changes.json").catch(() => ({}))]).then(([n, c]) => {
+      const a = $("#asof"); if (!a || a.textContent) return;
+      const chk = String(n.updated || "").slice(0, 10), last = Object.values(c.items || {}).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d) && d <= new Date(Date.now() + 330 * 6e4).toISOString().slice(0, 10)).sort().pop();
+      const parts = [/^\d{4}-\d{2}-\d{2}$/.test(chk) ? `Headlines checked three times a day (last: ${fmtDate(chk)})` : "", last ? `Latest rule change recorded: ${fmtDate(last)}` : ""].filter(Boolean);
+      a.textContent = parts.length ? parts.join(". ") + "." : "";
+    });
   }
   document.addEventListener("keydown", e => {
     if (e.key === "/" && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) { const q = $("main .search input") || $("#hq"); if (q) { e.preventDefault(); q.focus(); } }
+    /* Ctrl+K or Cmd+K opens search from anywhere, as in most research tools */
+    if ((e.ctrlKey || e.metaKey) && !e.altKey && String(e.key).toLowerCase() === "k") { const q = $("main .search input:not([hidden])") || $("#hq") || $("#mq"); e.preventDefault(); if (q && q.offsetParent) { q.focus(); q.select && q.select(); } else location.href = root + "results/"; }
   });
 }
 
@@ -564,7 +576,7 @@ function sxFirst(raw, docs) {
 async function sxMount(el, raw, opts = {}) {
   if (!el) return;
   SX.root = opts.root || ""; const tokn = (el._sx = (el._sx || 0) + 1);
-  el.innerHTML = `<div class="rhead"><b>Found in the full text</b><span>Searching every Act, rule, direction and judgment…</span></div>`;
+  el.innerHTML = `<div class="rhead"><b>Found in the full text</b><span>Searching the full text of the rules and judgments on this site…</span></div>`;
   const R = await sxSearch(raw); if (el._sx !== tokn) return;
   if (!R) { el.innerHTML = ""; return; }
   const Q = R.Q, here = opts.here || "", seen = new Set(R.docs.filter(g => g.doc[0] === here).map(g => g.doc[1]));
@@ -821,7 +833,7 @@ function initJudge(opts) {
   w.id = "judge"; w.hidden = true; w.setAttribute("role", "dialog"); w.setAttribute("aria-label", "Counsel’s Clerk");
   w.innerHTML = `<header>${JUDGE_SVG}<div><b>Counsel’s Clerk</b><span id="jscope">${esc(Judge.scope || "Answers from the texts on this site, across regulators")}</span></div><button class="iconbtn" id="jmax" type="button" aria-label="Enlarge chat window" title="Enlarge">${I.grow}</button><button class="iconbtn" id="jclose" type="button" aria-label="Close">✕</button></header>
   <div id="jlog" aria-live="polite"><div class="jmsg bot"><p><b>Order, order!</b> I am Counsel’s Clerk. ${esc(Judge.intro)}</p><p class="jtry">Try: ${Judge.tries.map(([q, t]) => `<button class="lnk" data-try="${esc(q)}">${esc(t)}</button>`).join(" · ")}</p></div></div>
-  <form id="jform"><label class="sr" for="jq">Your question</label><textarea id="jq" rows="2" maxlength="500" placeholder="${esc(Judge.placeholder)}"></textarea><button id="jsend" type="submit" aria-label="Ask">${I.gavel}</button></form>
+  <form id="jform"><label class="sr" for="jq">Your question</label><textarea id="jq" rows="2" maxlength="500" placeholder="${esc(Judge.placeholder)}"></textarea><button id="jsend" type="submit" aria-label="Ask">${I.gavel}</button></form><p class="jconf">Please do not type client names or confidential details. Questions are sent to an AI service to be answered.</p>
   <p class="jdisc">AI-generated answers can be wrong. Not legal advice: read the official text. Each question is answered on its own.</p>`;
   document.body.appendChild(w); document.body.appendChild(fab);
   fab.addEventListener("click", () => w.hidden ? openJudge() : closeJudge());

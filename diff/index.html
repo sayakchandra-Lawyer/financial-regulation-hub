@@ -47,8 +47,9 @@
   const V = await getJSON("../versions/index.json").catch(() => ({}));
   const keys = Object.keys(V), need = [...new Set(keys.map(k => k.split("/")[0]))].map(d => DIR[d]).filter(Boolean);
   const Ms = Object.fromEntries(await Promise.all(need.map(async s => [s.href.replace(/\/$/, ""), await loadSection(s, "../", { lazyDefs: true }).catch(() => null)])));
-  $("#vers").innerHTML = keys.length ? keys.map(k => { const [d, id] = k.split("/"), s = DIR[d]; if (!s) return ""; const it = Ms[d] && Ms[d].byId.get(id), last = V[k][V[k].length - 1];
-    return row(s, last.date, it ? it.label : id, `../${s.href}#d/${encodeURIComponent(id)}/history`, "Compare"); }).join("") : `<p class="empty">No earlier versions kept yet.</p>`;
+  const cov = `<p class="tag" style="margin:-4px 0 8px">${keys.length ? `${keys.length} ${keys.length === 1 ? "rule has" : "rules have"} an earlier version kept so far.` : "No rule has an earlier version kept yet."} A new one is kept automatically whenever a rule’s text on this site changes, so this list grows with each amendment.</p>`;
+  $("#vers").innerHTML = cov + (keys.length ? keys.map(k => { const [d, id] = k.split("/"), s = DIR[d]; if (!s) return ""; const it = Ms[d] && Ms[d].byId.get(id), last = V[k][V[k].length - 1];
+    return row(s, last.date, it ? it.label : id, `../${s.href}#d/${encodeURIComponent(id)}/history`, "Compare"); }).join("") : "");
   /* recent amendments, newest first */
   const ups = (await Promise.all(live.filter(s => s.data.updates).map(s => getJSON("../" + s.data.updates).then(u => (Array.isArray(u) ? u : u.updates || []).map(x => ({ s, u: x }))).catch(() => [])))).flat();
   const amd = ups.filter(({ u }) => u.instrument && String(u.date) >= from && String(u.date) <= today && /\bamend|\brevis|\breplac|\bsubstitut/i.test(u.title + " " + u.kind) && !/draft|consult|propos/i.test(u.kind))

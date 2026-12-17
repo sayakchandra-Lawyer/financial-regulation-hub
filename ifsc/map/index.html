@@ -677,7 +677,7 @@ function shortLabel(r, gLabel){
   s = s.replace(/^Master Directions?\s*(–|-|on)\s*/i, "").replace(/^Reserve Bank of India\s*/i,"RBI ");
   return s;
 }
-const trunc = (s,n) => s.length > n ? s.slice(0,n-1).trimEnd()+"…" : s;
+const trunc = (s, n) => { s = String(s || ""); if (s.length <= n) return s; let c = s.slice(0, n - 1); const sp = c.lastIndexOf(" "); if (sp > n * 0.6) c = c.slice(0, sp); return c.replace(/[\s,;:–—-]+$/, "") + "…"; };
 function themeShort(t){ return t.replace(/\s*\(.*\)\s*$/,""); }
 
 /* ---------------- data load ---------------- */

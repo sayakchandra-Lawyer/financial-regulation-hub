@@ -144,7 +144,8 @@
       <article class="dossier"><a class="lnk tag" href="#s/${j.sectors[0]}">← ${esc(SI[j.sectors[0]].name)}</a>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px">${statusPill(j)}${AI[j.area] ? `<a class="pill p-grey" href="#a/${j.area}">${esc(AI[j.area].name)}</a>` : ""}${secPills(j)}</div>
         <h1 style="font-size:clamp(26px,3.6vw,36px);margin-top:12px">${esc(j.title)}</h1>
-        <p class="tag" style="margin:6px 0 0">${esc(j.court)} · decided ${fmtDate(j.date)}${cite(j) ? ` · ${esc(cite(j))}` : ""}</p>
+        <p class="tag" style="margin:6px 0 0">${esc(j.court)} · decided ${fmtDate(j.date)}${cite(j) ? ` · ${esc(cite(j))}` : ""} <button type="button" class="lnk" data-cite="${esc(`${j.title}, ${cite(j) ? cite(j) + ", " : ""}${j.court}, decided ${fmtDate(j.date)}`)}" style="margin-left:6px;font-size:13px">Copy citation</button></p>
+        ${j.status !== "Current" ? `<div class="callout" style="margin-top:12px;border-left-color:var(--warn,#B86240)"><b>${esc(j.status)}.</b> ${esc(j.status_note || "Check the later position before relying on this ruling.")}</div>` : ""}
         <div id="hubtools"></div>
         ${j.facts ? `<h2 id="facts">The facts</h2><p>${esc(j.facts)}</p>` : ""}
         <h2 id="issue">The question</h2><div class="callout">${esc(j.issue)}</div>
@@ -163,6 +164,9 @@
       </aside></div>`;
   }
 
+  document.addEventListener("click", e => { const b = e.target.closest("[data-cite]"); if (!b) return;
+    const done = () => { b.textContent = "Copied"; setTimeout(() => (b.textContent = "Copy citation"), 1800); };
+    (navigator.clipboard ? navigator.clipboard.writeText(b.dataset.cite) : Promise.reject()).then(done).catch(() => { window.prompt("Copy the citation:", b.dataset.cite); }); });
   function route(){
     const h = decodeURIComponent(location.hash.slice(1));
     const [a, ...r] = h.split("/"), rest = r.join("/");
