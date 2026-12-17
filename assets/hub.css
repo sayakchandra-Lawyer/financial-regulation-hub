@@ -472,3 +472,14 @@ main{min-height:calc(100vh - 360px)}
 /* figures line up in columns: dates, counts, countdowns */
 .dd,.dt,.n,.kpis b,.k b,.lt i,.crow .dd,.crow2 .dd,time{font-variant-numeric:tabular-nums}
 .jconf{background:var(--surface);margin:0;padding:2px 12px 8px;font-size:11.5px;line-height:1.4;color:var(--muted)}
+/* task guide checklist */
+.gbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 14px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.gbar .sp{flex:1}
+.gtick{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;color:var(--muted);cursor:pointer}
+.gtick input{width:16px;height:16px;accent-color:var(--brand)}
+.card.gdone{opacity:.62}
+.card.gdone h3{text-decoration:line-through;text-decoration-thickness:1px}
+#rail .tick[role=button]{cursor:pointer}
+#rail .tick[role=button]:hover .ev b,#rail .tick[role=button]:focus-visible .ev b{text-decoration:underline}
+.stage.gflash{outline:2px solid var(--brand);outline-offset:6px;border-radius:12px;transition:outline-color .6s}
+@media print{.gbar .btn,.gbar .lnk,.gbar .tag{display:none!important}html.gprint .gtick{display:inline-flex!important}.card{break-inside:avoid}}

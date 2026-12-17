@@ -242,6 +242,7 @@ const cal = [
 document.getElementById("cal").innerHTML = cal.map(c => `
   <div class="col" style="--c:var(${c.c})"><h3><i></i>${c.t}</h3>${c.d.map(([b, w, s]) =>
     `<div class="duty"><b>${b}</b><span class="when">${w}</span> ${s}</div>`).join("")}</div>`).join("");
+if (window.guideKit) guideKit();
 }
 </script>
 </body>

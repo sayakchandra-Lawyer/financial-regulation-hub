@@ -1311,3 +1311,36 @@ function faqAnswerHTML(x) {
   };
   if (!add()) new MutationObserver((m, o) => { if (add()) o.disconnect(); }).observe(document.documentElement, { childList: true, subtree: true });
 })();
+
+/* Task guides: tick off each step (kept in this browser), print a checklist, and jump from the timeline to its stage */
+function guideKit(){
+  const route = document.getElementById("route"); if (!route) return;
+  const key = "guide." + location.pathname.replace(/\/index\.html$/, "/").split("/").filter(Boolean).pop();
+  const cards = [...route.querySelectorAll(".stage .card")];
+  if (!cards.length) return;
+  const done = new Set(store.get(key, "").split(",").filter(Boolean));
+  cards.forEach((c, i) => {
+    const h = c.querySelector("h3"); if (!h) return;
+    const id = String(i + 1);
+    const lab = document.createElement("label"); lab.className = "gtick";
+    lab.innerHTML = `<input type="checkbox" data-g="${id}"${done.has(id) ? " checked" : ""}><span>Done</span>`;
+    c.appendChild(lab); c.classList.toggle("gdone", done.has(id));
+  });
+  const bar = document.createElement("div"); bar.className = "gbar";
+  const paint = () => { bar.innerHTML = `<b>${done.size} of ${cards.length} steps ticked</b><span class="tag">Ticks are kept in this browser only.</span><span class="sp"></span><button type="button" class="btn g sm" data-gp>Print checklist</button><button type="button" class="lnk" data-gc${done.size ? "" : " hidden"}>Clear ticks</button>`; };
+  paint(); route.parentNode.insertBefore(bar, route);
+  route.addEventListener("change", e => { const b = e.target.closest("[data-g]"); if (!b) return; b.checked ? done.add(b.dataset.g) : done.delete(b.dataset.g); b.closest(".card").classList.toggle("gdone", b.checked); store.set(key, [...done].join(",")); paint(); });
+  bar.addEventListener("click", e => {
+    if (e.target.closest("[data-gp]")) { document.documentElement.classList.add("gprint"); window.print(); setTimeout(() => document.documentElement.classList.remove("gprint"), 500); }
+    if (e.target.closest("[data-gc]")) { done.clear(); store.set(key, ""); route.querySelectorAll("[data-g]").forEach(b => { b.checked = false; b.closest(".card").classList.remove("gdone"); }); paint(); }
+  });
+  /* timeline: a station coloured for a stage takes you to that stage */
+  const stages = [...route.querySelectorAll(".stage")];
+  document.querySelectorAll("#rail .tick").forEach(t => {
+    const m = String(t.getAttribute("class") || "").match(/\bs([1-9])\b/) || (t.dataset.s ? [0, t.dataset.s] : null);
+    const st = m && stages[+m[1] - 1]; if (!st) return;
+    t.tabIndex = 0; t.setAttribute("role", "button"); t.title = "Go to this stage";
+    const go = () => { st.scrollIntoView({ behavior: "smooth", block: "start" }); st.classList.add("gflash"); setTimeout(() => st.classList.remove("gflash"), 1600); };
+    t.addEventListener("click", go); t.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+  });
+}

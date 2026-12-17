@@ -69,6 +69,7 @@
     <p>Every new and amended rule, consultation, enforcement update and ruling across the regulators and laws on this site, newest first. Prefer a rolling ticker? Choose <b>Scroll in a box</b> above the list.</p>
     <div class="lf" id="lper" role="group" aria-label="Period"></div>
     <div class="lf" id="lreg" role="group" aria-label="Regulator or law"></div>
+    <div class="lf" id="lsort" role="group" aria-label="Order"></div>
   </section>
   <section class="card lfeed" id="lfeed" aria-label="Latest changes">
     <div class="lbar" id="lbar"></div>
@@ -117,7 +118,7 @@
   const back = n => new Date(Date.parse(today) - n * DAY).toISOString().slice(0, 10);
   const work2 = (() => { let d = new Date(today + "T00:00:00Z"), n = 0; while (n < 2) { d = new Date(d.getTime() - DAY); const w = d.getUTCDay(); if (w && w !== 6) n++; } return d.toISOString().slice(0, 10); })();
   const PER = [["2d", "Last 2 working days", work2], ["7d", "Last 7 days", back(7)], ["month", "This month", today.slice(0, 8) + "01"], ["30d", "Last 30 days", back(30)], ["90d", "Last 90 days", back(90)]];
-  let per = PER.some(p => p[0] === params.get("p")) ? params.get("p") : "30d", reg = params.get("r") || "", full = store.get("latest.full", "1") !== "0";
+  let per = PER.some(p => p[0] === params.get("p")) ? params.get("p") : "30d", reg = params.get("r") || "", srt = params.get("s") === "imp" ? "imp" : "new", full = store.get("latest.full", "1") !== "0";
   const yday = back(1), rel = s => s === today ? "Today" : s === yday ? "Yesterday" : fmtDate(s, s.slice(0, 4) !== today.slice(0, 4));
   const ext = `<svg class="x" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 2H2v8h8V7M7 2h3v3M10 2 5.5 6.5"/></svg>`;
   const pills = x => [x.ext ? `<a class="pill p-grey" href="${esc(x.href)}" target="_blank" rel="noopener" title="Opens on the ${esc(NAME(x.k))} website">Official headline${ext}</a>` : "", x.w >= 3 ? `<span class="pill p-new">High impact</span>` : "", x.prop ? `<span class="pill p-grey">Proposal, not in force</span>` : x.enf ? `<span class="pill p-grey">Enforcement</span>` : x.eff ? `<span class="pill p-grey">Effective ${fmtDate(x.eff)}</span>` : ""].join("");
@@ -157,13 +158,16 @@
     const inWin = ALL.filter(x => x.date && x.date >= from && x.date <= today);
     const counts = {}; inWin.forEach(x => counts[x.k] = (counts[x.k] || 0) + 1);
     if (reg && !counts[reg]) reg = "";
-    const list = inWin.filter(x => !reg || x.k === reg).sort((a, b) => (b.date + (b.time || "")).localeCompare(a.date + (a.time || "")));
+    const byNew = (a, b) => (b.date + (b.time || "")).localeCompare(a.date + (a.time || ""));
+    const rank = x => (x.w || 1) * 2 + (x.prop ? -1 : 0) + (x.ext ? -1 : 0);
+    const list = inWin.filter(x => !reg || x.k === reg).sort(srt === "imp" ? (a, b) => rank(b) - rank(a) || byNew(a, b) : byNew);
+    $("#lsort").innerHTML = `<span class="lbl">Order</span>` + [["new", "Most recent first"], ["imp", "Most important first"]].map(([id, t]) => `<button type="button" class="chip ${srt === id ? "on" : ""}" aria-pressed="${srt === id}" data-s="${id}">${t}</button>`).join("") + ` <a class="lnk" href="../dashboard/" style="font-size:13px;margin-left:6px">Relevant to my entity →</a>`;
     $("#lper").innerHTML = `<span class="lbl">Period</span>` + PER.map(([id, t]) => `<button type="button" class="chip ${per === id ? "on" : ""}" aria-pressed="${per === id}" data-p="${id}">${t}</button>`).join("");
     const order = [...live.map(s => s.id)].filter(k => counts[k]);
     $("#lreg").innerHTML = `<span class="lbl">Show</span><button type="button" class="chip ${reg ? "" : "on"}" aria-pressed="${!reg}" data-r="">All<i>${inWin.length}</i></button>` + order.map(k => `<button type="button" class="chip ${reg === k ? "on" : ""}" aria-pressed="${reg === k}" data-r="${k}">${esc(NAME(k))}<i>${counts[k]}</i></button>`).join("");
     const pname = PER.find(p => p[0] === per)[1].toLowerCase();
-    $("#lbar").innerHTML = `<span class="live" aria-hidden="true"></span><b>${list.length} ${list.length === 1 ? "change" : "changes"}</b><span class="tag">${reg ? esc(NAME(reg)) + ", " : ""}${pname}, newest first</span><span class="sp"></span><button class="iconbtn" id="lpause" type="button" aria-label="Pause scrolling" title="Pause scrolling" hidden>${I_PAUSE}</button><button type="button" class="lnk" id="lfull" style="font-size:13px">${full ? "Scroll in a box" : "Show as a full list"}</button>`;
-    const q = new URLSearchParams(); if (per !== "30d") q.set("p", per); if (reg) q.set("r", reg);
+    $("#lbar").innerHTML = `<span class="live" aria-hidden="true"></span><b>${list.length} ${list.length === 1 ? "change" : "changes"}</b><span class="tag">${reg ? esc(NAME(reg)) + ", " : ""}${pname}, ${srt === "imp" ? "most important first" : "newest first"}</span><span class="sp"></span><button class="iconbtn" id="lpause" type="button" aria-label="Pause scrolling" title="Pause scrolling" hidden>${I_PAUSE}</button><button type="button" class="lnk" id="lfull" style="font-size:13px">${full ? "Scroll in a box" : "Show as a full list"}</button>`;
+    const q = new URLSearchParams(); if (per !== "30d") q.set("p", per); if (reg) q.set("r", reg); if (srt === "imp") q.set("s", "imp");
     history.replaceState(null, "", location.pathname + (q.toString() ? "?" + q : ""));
     const lst = $("#lst"), roll = $("#roll"), fe = $("#lfeed");
     lst.classList.remove("auto"); fe.classList.remove("paused"); roll.style.removeProperty("--rh");
@@ -187,6 +191,7 @@
   document.addEventListener("click", e => {
     const p = e.target.closest("[data-p]"); if (p) { per = p.dataset.p; draw(); return; }
     const r = e.target.closest("[data-r]"); if (r) { reg = r.dataset.r; draw(); return; }
+    const so = e.target.closest("[data-s]"); if (so) { srt = so.dataset.s; draw(); return; }
     if (e.target.closest("#lfull")) { full = !full; store.set("latest.full", full ? "1" : "0"); draw(); return; }
     const t = e.target.closest(".lit .lt");
     if (t) {
