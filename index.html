@@ -202,9 +202,9 @@
 <main>
   <section class="hero"><div class="in">
     <div class="kick rise">Indian financial regulation, in one place</div>
-    <h1 class="rise" style="animation-delay:.05s">What do you need to know today?</h1>
-    <p class="lede rise" style="animation-delay:.1s">Search the rules that bind NBFCs, HFCs, listed companies, market intermediaries, insurers and their distributors, see what applies to your business, and keep up with what changed. Every summary links to the official text.</p>
-    <div class="ubox rise" style="animation-delay:.15s">
+    <h1>What changed, what applies, what’s due — for your entity</h1>
+    <p class="lede">For compliance, legal and risk teams at NBFCs, HFCs, listed companies, market intermediaries, insurers and their distributors. Banks are not covered yet. Every summary links to the official text.</p>
+    <div class="ubox">
       <div class="modes" role="tablist" aria-label="What to search">
         <button type="button" role="tab" id="mt-q" data-mode="q" aria-selected="true" aria-controls="qform">Search rules</button>
         <button type="button" role="tab" id="mt-c" data-mode="c" aria-selected="false" aria-controls="cform" hidden>Ask Counsel’s Clerk</button>
@@ -240,25 +240,33 @@
         <button class="go" type="submit">Look up</button>
       </form>
     </div>
-    <p class="qtry rise" style="animation-delay:.17s" id="qtry"><span class="tag">Try:</span>
+    <p class="qtry" id="qtry"><span class="tag">Try:</span>
       <button type="button" class="tchip" data-q="co-lending">Co-lending</button><button type="button" class="tchip" data-q="related party transaction">Related party transaction</button><button type="button" class="tchip" data-q="free look period">Free look period</button><button type="button" class="tchip" data-q="Form ECB 2">Form ECB 2</button><button type="button" class="tchip" data-q="section 186">Section 186</button></p>
     <p class="qtry qrec" id="qrec" hidden></p>
     <div class="results dres" id="dres" hidden></div>
     <div class="ctx" id="ctx" aria-live="polite"></div>
     <div class="results" id="results" hidden></div>
-    <div class="trust rise" style="animation-delay:.2s" id="trust"></div>
+    <div class="trust" id="trust"><span>Linked to the official text</span></div>
   </div></section>
 
   <div class="wrap">
+    <nav class="taskgrid" aria-label="Start with a task">
+      <a class="taskcard" href="entity/#start"><b>My entity</b><span>Build your regulatory universe: every rule that applies, and why.</span></a>
+      <a class="taskcard" href="follow/"><b>Track changes</b><span>Watch instruments, follow updates and read what changed.</span></a>
+      <a class="taskcard" href="calendar/"><b>Deadlines</b><span>The Regulatory Clock: effective dates and comment deadlines.</span></a>
+    </nav>
+    <section aria-labelledby="todayh"><div class="sec-h"><h2 id="todayh">Today</h2><span class="tag">Headline changes and the next dates due</span></div>
+    <div class="todaygrid"><div class="todaypan"><h3>Headline changes</h3><div id="todayh-l"><p class="tag">Loading headline changes…</p><div class="skel" aria-hidden="true"></div></div><a class="lnk" href="latest/">Latest changes&nbsp;→</a></div>
+    <div class="todaypan"><h3>Next on the Regulatory Clock</h3><div id="todayc"><p class="tag">Loading dates…</p><div class="skel" aria-hidden="true"></div></div><a class="lnk" href="calendar/">All dates&nbsp;→</a></div></div></section>
     <div class="sec-h"><h2 id="libh">Explore the library</h2><span class="tgl" role="tablist" aria-label="Browse by"><button type="button" role="tab" aria-selected="true" data-lib="reg">By regulator or law</button><button type="button" role="tab" aria-selected="false" data-lib="top">By business topic</button></span></div>
     <p class="libnote">Free to use. Built for compliance, legal and risk teams at NBFCs, housing finance companies, insurers and market intermediaries. Banks are not covered yet.</p>
-    <div class="lib" id="regs"><!-- static:start --><a class="lt" href="rbi/" style="--c:var(--rbi)" title="Reserve Bank of India"><b>RBI</b><span>Banking and NBFC lending</span><i><span class=dt>78</span> in force</i></a><a class="lt" href="sebi/" style="--c:var(--sebi)" title="Securities and Exchange Board of India"><b>SEBI</b><span>Securities markets</span><i><span class=dt>37</span> in force</i></a><a class="lt" href="irdai/" style="--c:var(--irdai)" title="Insurance Regulatory and Development Authority of India"><b>IRDAI</b><span>Insurance</span><i><span class=dt>43</span> in force</i></a><a class="lt" href="fema/" style="--c:var(--fema)" title="Foreign Exchange Management Act, 1999"><b>FEMA</b><span>Cross-border lending</span><i><span class=dt>34</span> in force</i></a><a class="lt" href="dpdp/" style="--c:var(--dpdp)" title="Digital Personal Data Protection Act, 2023"><b>DPDP</b><span>Data protection</span><i><span class=dt>24</span> in force</i></a><a class="lt" href="ibc/" style="--c:var(--ibc)" title="Insolvency and Bankruptcy Code, 2016"><b>IBC</b><span>Insolvency</span><i><span class=dt>44</span> in force</i></a><a class="lt" href="ifsc/" style="--c:var(--ifsc)" title="International Financial Services Centres Authority (GIFT City)"><b>IFSC</b><span>GIFT City finance</span><i><span class=dt>53</span> in force</i></a><a class="lt" href="exchanges/" style="--c:var(--exchanges)" title="National Stock Exchange and BSE"><b>Stock exchanges</b><span>NSE and BSE</span><i><span class=dt>48</span> in force</i></a><a class="lt" href="companies/" style="--c:var(--companies)" title="Companies Act, 2013 · MCA and ROC"><b>Companies Act</b><span>Corporate law for lenders</span><i><span class=dt>37</span> in force</i></a><a class="lt" href="nhb/" style="--c:var(--nhb)" title="National Housing Bank"><b>NHB</b><span>Housing finance</span><i><span class=dt>56</span> in force</i></a><a class="lt" href="other-laws/" style="--c:var(--laws)" title="Contract, property, security, recovery and conduct laws"><b>Other laws</b><span>Contract, security, recovery</span><i><span class=dt>59</span> in force</i></a><a class="lt" href="judgments/" style="--c:var(--jud)" title="Supreme Court, High Court and NCLAT rulings, Insurance Ombudsman awards and earlier landmark cases"><b>Financial Law Reporter</b><span>Key judgments</span><i><span class=dt>181</span> Judgments</i></a><!-- static:end --></div>
+    <div class="lib" id="regs"><!-- static:start --><a class="lt" href="rbi/" style="--c:var(--rbi)" title="Reserve Bank of India"><b>RBI</b><span>Banking and NBFC lending</span><i><span class=dt>78</span> in force · 91 pages incl. superseded/drafts</i></a><a class="lt" href="sebi/" style="--c:var(--sebi)" title="Securities and Exchange Board of India"><b>SEBI</b><span>Securities markets</span><i><span class=dt>37</span> in force · 40 pages incl. superseded/drafts</i></a><a class="lt" href="irdai/" style="--c:var(--irdai)" title="Insurance Regulatory and Development Authority of India"><b>IRDAI</b><span>Insurance</span><i><span class=dt>43</span> in force · 51 pages incl. superseded/drafts</i></a><a class="lt" href="fema/" style="--c:var(--fema)" title="Foreign Exchange Management Act, 1999"><b>FEMA</b><span>Cross-border lending</span><i><span class=dt>33</span> in force · 36 pages incl. superseded/drafts</i></a><a class="lt" href="dpdp/" style="--c:var(--dpdp)" title="Digital Personal Data Protection Act, 2023"><b>DPDP</b><span>Data protection</span><i><span class=dt>24</span> in force</i></a><a class="lt" href="ibc/" style="--c:var(--ibc)" title="Insolvency and Bankruptcy Code, 2016"><b>IBC</b><span>Insolvency</span><i><span class=dt>41</span> in force · 44 pages incl. superseded/drafts</i></a><a class="lt" href="ifsc/" style="--c:var(--ifsc)" title="International Financial Services Centres Authority (GIFT City)"><b>IFSC</b><span>GIFT City finance</span><i><span class=dt>52</span> in force · 57 pages incl. superseded/drafts</i></a><a class="lt" href="exchanges/" style="--c:var(--exchanges)" title="National Stock Exchange and BSE"><b>Stock exchanges</b><span>NSE and BSE</span><i><span class=dt>48</span> in force · 51 pages incl. superseded/drafts</i></a><a class="lt" href="companies/" style="--c:var(--companies)" title="Companies Act, 2013 · MCA and ROC"><b>Companies Act</b><span>Corporate law for lenders</span><i><span class=dt>35</span> in force · 40 pages incl. superseded/drafts</i></a><a class="lt" href="nhb/" style="--c:var(--nhb)" title="National Housing Bank"><b>NHB</b><span>Housing finance</span><i><span class=dt>56</span> in force · 67 pages incl. superseded/drafts</i></a><a class="lt" href="other-laws/" style="--c:var(--laws)" title="Contract, property, security, recovery and conduct laws"><b>Other laws</b><span>Contract, security, recovery</span><i><span class=dt>55</span> in force · 60 pages incl. superseded/drafts</i></a><a class="lt" href="judgments/" style="--c:var(--jud)" title="Supreme Court, High Court and NCLAT rulings, Insurance Ombudsman awards and earlier landmark cases"><b>Financial Law Reporter</b><span>Key judgments</span><i><span class=dt>181</span> Judgments</i></a><!-- static:end --></div>
     <div class="lib" id="tops" hidden></div>
 
     <div class="sec-h"><h2 id="briefh">Your briefing</h2><span class="tag" id="briefd"></span></div>
     <div class="brief">
       <section class="card nb" id="nb" aria-label="Latest updates" hidden></section>
-      <section class="card pan" id="clock" aria-labelledby="clockh"><div class="panh"><h3 id="clockh">Regulatory Clock</h3><span class="tag">Rules taking effect next</span></div><div id="clockl"><p class="tag">Loading…</p></div><a class="lnk pmore" href="calendar/">All dates and comment deadlines&nbsp;→</a></section>
+      <section class="card pan" id="clock" aria-labelledby="clockh"><div class="panh"><h3 id="clockh">Regulatory Clock</h3><span class="tag">Rules taking effect next</span></div><div id="clockl"><p class="tag">Loading Regulatory Clock dates…</p><div class="skel" aria-hidden="true"></div></div><a class="lnk pmore" href="calendar/">All dates and comment deadlines&nbsp;→</a></section>
       <a class="card pan uni" href="entity/#start"><span class="kick">My Regulatory Universe</span><b>See every rule that applies to your business</b><span class="us">Five quick steps. Nothing leaves your browser.</span>
         <ol><li>Primary registration</li><li>Entity type</li><li>Size, listing and other licences</li><li>Activities and roles</li><li>Your rules, deadlines and why</li></ol><span class="btn p">Start&nbsp;→</span></a>
     </div>
@@ -268,6 +276,7 @@
     <div class="sec-h"><h2 id="updh">What changed this month</h2><a class="lnk elink" href="calendar/">Regulatory Clock<span class="wk">: dates ahead</span>&nbsp;→</a></div>
     <div class="ufilt" id="ufilt" role="group" aria-label="Show changes by status"></div>
     <div class="ucol" id="upds"></div>
+    <section class="trustband" aria-label="About this library"><h2>How to use this library</h2><p>Summaries are a finding aid, not legal advice: always read the official text linked from each page. Counts show instruments in force; register pages also include superseded and draft pages, labelled as such. See <a href="about/">about and method</a>, <a href="disclaimer/">disclaimer &amp; privacy</a>, <a href="latest/">freshness and latest changes</a> and <a href="contact/">contact</a>.</p></section>
 
   </div>
 </main>
@@ -300,7 +309,7 @@
     const m = M(), c = $("#ctx"); if (!m) return;
     if (L() < 0) { c.innerHTML = `<span>Pick who you are to narrow this month's changes and search.</span>`; return; }
     const n = m.items.filter(it => appliesAt(m, it, L())).length, who = lay.options[lay.selectedIndex].text;
-    c.innerHTML = `<span>Showing: <b>${esc(who)}</b></span><span class="sep"></span><span>${n} ${NAME[K()]} instruments apply</span><span class="sep"></span><button class="lnk" type="button" id="lreset">Reset</button><span style="width:100%;font-size:13px;color:var(--muted)">Tasks, search and weekly changes follow this choice. A guide, not an applicability opinion.</span>`;
+    c.innerHTML = `<span>Showing: <b>${esc(who)}</b></span><span class="sep"></span><span>${n} ${NAME[K()]} instruments apply</span><span class="sep"></span><button class="lnk" type="button" id="lreset">Reset</button><span style="width:100%;font-size:13px;color:var(--muted)">This choice narrows home search and orders this month’s changes; the Clock and headlines stay all-regulator. Count = ${NAME[K()]} instruments not superseded that apply at this ${unit()}, before your activities and licences — <a href="entity/#start">the entity builder</a> gives the entity-specific list. A guide, not an applicability opinion.</span>`;
     $("#lreset").addEventListener("click", () => resetTo(K()));
   }
   const JS = hub.sections.find(x => x.id === "jud" && x.status === "live" && x.data && x.data.judgments);
@@ -493,14 +502,17 @@
     if (renderRegs.jn === undefined) { const e = $('#regs a[href="judgments/"] .dt'); renderRegs.jn = e ? +e.textContent || 0 : 0; }
     const JN = renderRegs.jn || (hub.sections.find(s => s.id === "jud") || {}).count || 0;
     $("#regs").innerHTML = hub.sections.filter(s => s.status === "live").map(s => {
-      const m = MS[s.id], cnt = m ? m.items.filter(x => x.sc !== "old").length : s.id === "jud" ? JN : s.count || 0;
+      const m = MS[s.id], cc = m ? sectionCounts(m) : null, cnt = cc ? cc.inForce : s.id === "jud" ? JN : s.count || 0;
       const what = m ? "in force" : s.countLabel || "rulings";
       const name = s.id === "jud" ? "Financial Law Reporter" : s.id === "exchanges" ? "NSE / BSE" : s.id === "laws" ? "Other laws" : s.short;
-      return `<a class="lt" href="${s.href}" style="--c:var(--${s.id})" title="${esc(s.full)}"><b>${esc(name)}</b><span>${esc(LINE[s.id] || s.full)}</span>${cnt ? `<i><span class="dt">${cnt}</span> ${esc(what)}</i>` : ""}</a>`;
+      return `<a class="lt" href="${s.href}" style="--c:var(--${s.id})" title="${esc(s.full)}"><b>${esc(name)}</b><span>${esc(LINE[s.id] || s.full)}</span>${cnt ? `<i><span class="dt">${cnt}</span> ${esc(what)}${cc && cc.total !== cc.inForce ? ` · ${cc.total} pages incl. superseded/drafts` : ""}</i>` : ""}${cc && cc.asOf ? `<small style="display:block;color:var(--muted);font-size:12.5px">Register as on ${esc(fmtDate(cc.asOf))}</small>` : ""}</a>`;
     }).join("");
     const live = hub.sections.filter(s => s.status === "live").length;
     const jc = JN;
-    $("#trust").innerHTML = `<span>Linked to the official text</span><span>${live - 1} regulators and laws</span>${jc ? `<span>${jc} key judgments</span>` : ""}<span>Updated through the day</span>`;
+    const tot = Object.values(MS).reduce((a, m) => a + sectionCounts(m).inForce, 0);
+    const dates = Object.values(MS).map(m => sectionCounts(m).asOf).filter(Boolean).sort();
+    const range = dates.length ? (dates[0] === dates[dates.length - 1] ? fmtDate(dates[0]) : fmtDate(dates[0]) + "–" + fmtDate(dates[dates.length - 1])) : "";
+    $("#trust").innerHTML = `<span>${tot} instruments in force</span>${jc ? `<span>${jc} key judgments</span>` : ""}<span>${live - 1} regulators and laws</span>${range ? `<span>Registers as on ${esc(range)}</span>` : ""}<span>Every summary links to the official text</span>`;
   }
   /* the same library by business topic: each topic searches every regulator at once */
   const TOPICS = [["Outsourcing", "outsourcing"], ["KYC and anti-money laundering", "KYC"], ["Digital lending", "digital lending"], ["Related party transactions", "related party transaction"],
@@ -529,6 +541,7 @@
     }));
     rows.sort((a, b) => a.e.localeCompare(b.e) || (b.u.weight || 1) - (a.u.weight || 1));
     const lab = e => { const n = Math.round((Date.parse(e) - Date.parse(today)) / 864e5); return n === 0 ? "takes effect today" : n === 1 ? "takes effect tomorrow" : `takes effect in ${n} days`; };
+    const tc = $("#todayc"); if (tc) tc.innerHTML = rows.length ? rows.slice(0, 3).map(({ k, u, e }) => `<div class="crow2"><span class="dd">${esc(fmtDate(e, false))}</span><span><a href="${secs[k].href}#changes/${encodeURIComponent(u.id)}">${esc(trunc(u.title, 90))}</a><small>${esc(NAME[k])} · ${lab(e)}</small></span></div>`).join("") : `<p class="empty">No dates ahead are recorded yet.</p>`;
     $("#clockl").innerHTML = rows.length ? rows.slice(0, 4).map(({ k, u, e }) => `<div class="crow2"><span class="dd">${esc(fmtDate(e, false))}</span><span><a href="${secs[k].href}#changes/${encodeURIComponent(u.id)}">${esc(trunc(u.title, 90))}</a><small>${esc(NAME[k])} · ${lab(e)}${e.slice(0, 4) !== today.slice(0, 4) ? " (" + e.slice(0, 4) + ")" : ""}</small></span></div>`).join("")
       : `<p class="empty">No dates ahead are recorded yet.</p>`;
   }
@@ -542,7 +555,7 @@
     let s = `<div class="rhead"><b>${NAME[k]}</b><span>${docs.length ? (few ? "Summaries that mention these words" : `Top ${docs.length} instruments`) : "No instrument matches"}${lens !== undefined ? ` for your ${unit()}` : ""}</span><a class="lnk" style="margin-left:auto" href="${h}#search/${encodeURIComponent(raw)}">All results →</a></div>`;
     if (P.gl.length) s += `<div class="meaning"><b>${esc(P.gl[0].term)}</b>${P.gl[0].full && P.gl[0].full.toLowerCase() !== P.gl[0].term.toLowerCase() ? ` (${esc(P.gl[0].full)})` : ""}: ${esc(P.gl[0].def)}</div>`;
     s += docs.map(d => { const l = d.hits.find(x => x.lab !== "Name") || d.hits[0];
-      return `<a class="res" href="${h}#d/${d.it.id}"><div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><div class="t">${hl(d.it.label, P)} ${d.it.sc==="old"?'<span class="pill p-old">Superseded</span>':""}</div><div class="m">${esc(d.it.type)} · ${esc(m.themeOf.get(d.it.id)?.nice||"")}</div></div><span class="bar" title="Relevance"><i style="width:${Math.round(d.rel*100)}%"></i></span></div>${l?`<div class="s"><b style="font-weight:600">${esc(l.lab)}:</b> ${hl(trunc(l.txt, 220), P)}</div>`:""}</a>`; }).join("");
+      return `<a class="res" href="${h}#d/${d.it.id}"><div style="display:flex;align-items:center;gap:12px"><div style="flex:1;min-width:0"><div class="t">${hl(d.it.label, P)} ${d.it.sc==="old"?'<span class="pill p-old">Superseded</span>':""}</div><div class="m">${esc(d.it.type)} · ${esc(m.themeOf.get(d.it.id)?.nice||"")}</div></div><span class="bar" title="Relevance compared with the top result in this section"><i style="width:${Math.round(d.rel*100)}%"></i></span></div>${l?`<div class="s"><b style="font-weight:600">${esc(l.lab)}:</b> ${hl(trunc(l.txt, 220), P)}</div>`:""}</a>`; }).join("");
     s += defs.map(x => `<a class="res" href="${h}#d/${x.d.id}/definitions"><div class="t">“${esc(x.d.term)}” <span class="pill p-grey" style="margin-left:6px">Definition</span></div><div class="m">${esc(x.it?x.it.label:x.d.id)} · ${esc(x.d.para)}</div><div class="s">${hl(trunc(x.d.def, 220), P)}</div></a>`).join("");
     return s;
   }
@@ -768,6 +781,7 @@
         <div class="nl-foot"><span class="nl-date">${t.date ? `Key date: <b>${esc(t.date)}</b>` : ""}</span>${t.url ? `<a class="lnk nl-src" href="${esc(t.url)}" target="_blank" rel="noopener">Source ${I.ext}</a>` : ""}</div>
       </article>`).join("")}</div>`;
     $("#headl").hidden = false;
+    const th = $("#todayh-l"); if (th) th.innerHTML = cards.slice(0, 3).map(t => `<div class="crow2"><span class="dd">${esc(t.issued || L.issue)}</span><span><a href="${esc(t.more)}">${esc(trunc(t.title, 110))}</a><small>${esc(t.reg)} · ${esc(t.impact)} impact</small></span></div>`).join("") || `<p class="empty">No headline changes recorded yet.</p>`;
   });
   if (JS) fetch(JS.data.judgments).then(r => r.json()).then(d => { JUDS = d.judgments || []; renderUpdates(); }).catch(() => {});
   /* one short freshness line: when headlines were last checked, how far the change notes run, and the registers' dates */
