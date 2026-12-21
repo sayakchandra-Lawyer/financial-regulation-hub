@@ -125,6 +125,18 @@
    "impact": "The text is a monetary policy decision and does not set out new obligations specific to NBFCs or HFCs. The higher repo rate and related facility rates may affect borrowing costs and lending rates across the financial system, and the stance signals that further changes depend on incoming data.",
    "todo": "No action for NBFCs or HFCs. Review interest rate pricing and liquidity planning as needed, and track the next MPC meeting scheduled for February 3 to 5, 2027.",
    "date": "2026-12-18"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13794&Mode=0": {
+   "about": "The Reserve Bank of India issued the Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026, listed with a date of 21 December 2026. The notice gives no effective date or comment deadline.",
+   "impact": "The available information does not state which entities the Directions apply to or what they require, so it cannot be confirmed whether they cover NBFCs or HFCs. Their applicability and scope need to be confirmed from the full Directions.",
+   "todo": "Obtain the full RBI Directions and confirm their scope, effective date and specific requirements, then assess whether any changes apply to the entity's government securities dealing activities.",
+   "date": "2026-12-21"
+  },
+  "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64230": {
+   "about": "On 21 December 2026, the Reserve Bank of India issued the final Reserve Bank of India (Secondary Market Transactions in Government Securities) Directions, 2026. They consolidate existing instructions for secondary market transactions in Government Securities, following a draft issued on 25 June 2026 for feedback. The release also updates the Master Direction on Repurchase Transactions (Repo) Directions, 2025, to add market timings for repo transactions and a provision for repo of a security sold in an outright transaction.",
+   "impact": "The release does not state whether the directions apply to NBFCs or HFCs; it refers to banks, market participants and investors. Entities that deal in Government Securities or undertake repo transactions should check the final text for their coverage. Some feedback on the draft was outside the consolidation scope and was not taken up.",
+   "todo": "Review the final Secondary Market Transactions in Government Securities Directions, 2026 and the updated Repo Directions to confirm whether they apply to the entity. If they do, update internal policies and trading procedures for market timings and repo of securities sold outright.",
+   "date": "2026-12-21"
   }
  }
 }
