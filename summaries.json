@@ -137,6 +137,30 @@
    "impact": "The release does not state whether the directions apply to NBFCs or HFCs; it refers to banks, market participants and investors. Entities that deal in Government Securities or undertake repo transactions should check the final text for their coverage. Some feedback on the draft was outside the consolidation scope and was not taken up.",
    "todo": "Review the final Secondary Market Transactions in Government Securities Directions, 2026 and the updated Repo Directions to confirm whether they apply to the entity. If they do, update internal policies and trading procedures for market timings and repo of securities sold outright.",
    "date": "2026-12-21"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13805&Mode=0": {
+   "about": "The Reserve Bank of India issued the Reserve Bank of India (Asset Reconstruction Companies) Second Amendment Directions, 2026 on December 22, 2026. It amends the Asset Reconstruction Companies Directions, 2025, and sets out rules for the Compliance and Internal Audit functions of ARCs, with effect from July 1, 2027.",
+   "impact": "These Directions apply to Asset Reconstruction Companies (ARCs) and do not apply to NBFCs or HFCs. They are issued Directions, not a draft.",
+   "todo": "No action for NBFCs or HFCs.",
+   "date": "2026-12-22"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13804&Mode=0": {
+   "about": "The Reserve Bank of India issued the Reserve Bank of India (Credit Information Companies) Amendment Directions, 2026, dated December 22, 2026, amending its Credit Information Companies Directions, 2025. The amendment adds definitions and a new chapter on Compliance and Internal Audit Functions, covering appointment, independence, and risk-based internal audit. The directions come into effect on July 1, 2027.",
+   "impact": "These directions apply to Credit Information Companies (CICs) only, and they do not apply to NBFCs or HFCs. The changes set out governance, compliance and internal audit requirements for CICs.",
+   "todo": "No action for NBFCs or HFCs.",
+   "date": "2026-12-22"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13803&Mode=0": {
+   "about": "The Reserve Bank of India issued the Reserve Bank of India (Non-Banking Financial Companies - Governance) Second Amendment Directions, 2026 on December 22, 2026. They amend the 2025 NBFC Governance Directions and consolidate instructions on risk management, compliance and internal audit, and take effect on April 1, 2027.",
+   "impact": "The changes apply to NBFCs, and the reporting requirements also reference housing finance companies through the National Housing Bank. Entities with total assets of ₹5000 crore or above, and all deposit-accepting NBFCs, must set up a Risk Management Committee of the Board and a Risk Management Function headed by a Chief Risk Officer. The Directions also define compliance risk and control functions and set out detailed requirements for compliance and internal audit.",
+   "todo": "Entities should check their policies for compliance, internal audit and risk management against the new requirements, have the Board approve them, and confirm the CCO and Head of Internal Audit meet the rank, tenure and quarterly Board access rules. Where the asset threshold applies, they should constitute the Risk Management Committee and appoint a CRO, and give the Reserve Bank or National Housing Bank at least five working days' advance intimation of any CRO, CCO or HIA appointment, exit or tenure change for NBFC-ML and above.",
+   "date": "2026-12-22"
+  },
+  "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64236": {
+   "about": "On December 22, 2026, the Reserve Bank of India issued a press release announcing Amendment Directions that harmonise and consolidate instructions on Control Functions. The Reserve Bank had issued draft Directions on June 10, 2026 and invited feedback, and the final Amendment Directions incorporate modifications made after examining that feedback. The text does not state an effective date.",
+   "impact": "The package includes the Reserve Bank of India (Non-Banking Financial Companies – Governance) Second Amendment Directions, 2026, which applies to NBFCs. The press release says the draft was applicable to all regulated entities, but it does not specifically address housing finance companies, so their scope should be confirmed from the full Directions. The other amendments cover banks, co-operative banks, financial institutions, credit information companies and asset reconstruction companies.",
+   "todo": "Obtain and review the NBFC Governance Second Amendment Directions, 2026 and the feedback statement annexed to the press release. Compare the control function requirements with the entity's current governance and internal control arrangements and identify gaps. Confirm the effective date from the full text and plan any required policy or board approval changes. HFCs should confirm whether the Directions apply to them.",
+   "date": "2026-12-22"
   }
  }
 }
