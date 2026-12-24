@@ -161,6 +161,30 @@
    "impact": "The package includes the Reserve Bank of India (Non-Banking Financial Companies – Governance) Second Amendment Directions, 2026, which applies to NBFCs. The press release says the draft was applicable to all regulated entities, but it does not specifically address housing finance companies, so their scope should be confirmed from the full Directions. The other amendments cover banks, co-operative banks, financial institutions, credit information companies and asset reconstruction companies.",
    "todo": "Obtain and review the NBFC Governance Second Amendment Directions, 2026 and the feedback statement annexed to the press release. Compare the control function requirements with the entity's current governance and internal control arrangements and identify gaps. Confirm the effective date from the full text and plan any required policy or board approval changes. HFCs should confirm whether the Directions apply to them.",
    "date": "2026-12-22"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13808&Mode=0": {
+   "about": "The Reserve Bank of India issued the Reserve Bank of India (Payment Systems – Miscellaneous) Directions, 2026 on December 24, 2026, effective immediately from the date of issuance. They consolidate miscellaneous payment system circulars and repeal ten earlier circulars, covering QR codes, geo-tagging, offline payments, accessibility, fraud reporting, AePS operator due diligence, NETC FASTag linking, UPI credit lines, cross-border inward payments and exclusivity clauses.",
+   "impact": "The Directions apply to payment system providers and system participants. For NBFCs, the fraud reporting provisions expressly cover credit card issuing NBFCs, and the rules on offline payments and QR codes may apply where an NBFC is a payment system participant. The AePS operator due diligence, UPI pre-sanctioned credit lines and cross-border inward payment provisions are addressed to banks, so they do not apply to NBFCs or HFCs.",
+   "todo": "Credit card issuing NBFCs should report payment frauds, including attempted ones, to CPFIR through DAKSH within 7 calendar days, after validating the information. NBFCs that are payment system participants should check whether the QR code, offline payment or geo-tagging provisions apply to their operations, and note that the RBI will communicate the CIMS geo-tagging reporting timeline later. No action for NBFCs or HFCs on the AePS, UPI credit line and cross-border inward payment provisions.",
+   "date": "2026-12-24"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13807&Mode=0": {
+   "about": "The Reserve Bank of India issued the Reserve Bank of India (Digital Payments - Customer Protection) Directions, 2026, dated December 24, 2026, under Section 18 read with Section 10(2) of the Payment and Settlement Systems Act, 2007. They take effect immediately from the date of issuance and consolidate customer protection instructions for payment systems, repealing four earlier circulars.",
+   "impact": "The Directions apply to payment system providers and system participants, which the text describes as banks and non-banks. They set turn-around times and auto-compensation for failed transactions across authorised payment systems, require an Online Dispute Resolution system, and set rules on brand names and fraud awareness. Whether a particular entity is covered depends on its role in an authorised payment system.",
+   "todo": "Review the Table 1 turn-around times and daily compensation amounts against current failed-transaction processes, and check that reversals and compensation are credited suo moto without waiting for a customer claim. Confirm access to the PSO's Online Dispute Resolution system, lodging channels, and unique reference tracking. Ensure public product material prominently shows the authorised entity's name and that RBI is kept informed of brand names. Plan multi-lingual digital safety awareness campaigns and update internal references to the four repealed circulars.",
+   "date": "2026-12-24"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13806&Mode=0": {
+   "about": "The Reserve Bank of India has issued the Reserve Bank of India (Payment Systems – Operational Governance) Directions, 2026, dated 24 December 2026. No effective date, comment deadline, or operative provisions are stated in this notice.",
+   "impact": "The scope of these Directions, including whether they apply to NBFCs or HFCs, is not stated in this notice. They are titled as payment systems directions, so applicability to non-bank lenders needs to be confirmed from the full text.",
+   "todo": "Obtain and review the full Directions from the RBI website to confirm applicability, effective date, and obligations before deciding on any action for NBFCs or HFCs.",
+   "date": "2026-12-24"
+  },
+  "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64251": {
+   "about": "The Reserve Bank of India announced the result of its scheme for writing books originally in Hindi on economics, banking and financial subjects for year 2025-26. Entries had been invited through a press release dated August 4, 2026, and one book has been selected for an award under the scheme.",
+   "impact": "This is an award announcement under a book-writing scheme and does not impose any regulatory obligation. It does not apply to NBFCs or HFCs in their regulated activities.",
+   "todo": "No action for NBFCs or HFCs.",
+   "date": "2026-12-24"
   }
  }
 }
