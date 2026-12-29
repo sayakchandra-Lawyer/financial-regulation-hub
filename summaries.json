@@ -185,6 +185,36 @@
    "impact": "This is an award announcement under a book-writing scheme and does not impose any regulatory obligation. It does not apply to NBFCs or HFCs in their regulated activities.",
    "todo": "No action for NBFCs or HFCs.",
    "date": "2026-12-24"
+  },
+  "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64278": {
+   "about": "The Reserve Bank of India published a draft of the Reserve Bank of India (Non-Banking Financial Companies – Branch Authorisation) Second Amendment Directions, 2026 on December 29, 2026, inviting public comments. The draft amends the rules on closure of branches by NBFCs to provide operational flexibility and ease of doing business. Comments are due by January 19, 2027.",
+   "impact": "The draft applies to NBFCs and their branch closures under the Branch Authorisation Directions, 2025. It also states that references in the Acceptance of Public Deposits Directions, 2025 and the Housing Finance Companies Directions, 2025 will be updated suitably. As a draft, it is not yet in force and the final terms may differ.",
+   "todo": "Review the draft amendment on branch closure and assess its effect on current branch closure processes. Consider submitting comments through the Connect 2 Regulate link or by post or email to the Chief General Manager, Registration and Authorisation Group, by January 19, 2027, with the subject line 'Feedback on Second Amendment to NBFC Branch Authorisation Directions'. Monitor for the final notification and any consequential changes to the Public Deposits and HFC Directions.",
+   "date": "2026-12-29"
+  },
+  "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64276": {
+   "about": "The Reserve Bank of India issued Amendment Directions, 2026, to its entity-wise Digital Banking Channels Authorisation Directions, 2025, updating Chapter III, Para 8. The change follows consolidated technological guidelines issued by the Department of Supervision. The press release is dated December 29, 2026, and the text does not state an effective date.",
+   "impact": "The amendments apply to commercial banks, small finance banks, payments banks, local area banks, regional rural banks, urban co-operative banks and rural co-operative banks. They do not apply to NBFCs or HFCs.",
+   "todo": "No action for NBFCs or HFCs.",
+   "date": "2026-12-29"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13811&Mode=0": {
+   "about": "The RBI issued a consolidated circular dated December 29, 2026, titled 'Government Sponsored Schemes - Implementation', covering DAY-NRLM, the Modified Interest Subvention Scheme for KCC short-term agricultural loans, the DRI Scheme, and a reference to the PM Vishwakarma Scheme. It repealed 24 earlier circulars listed in its annex. No effective date beyond the issue date is stated in the text.",
+   "impact": "The circular is addressed to commercial banks, regional rural banks, urban and rural co-operative banks, and NBFCs, excluding HFCs, so it does not apply to housing finance companies. The reporting table names only public sector, private sector and small finance banks for the listed returns, so it does not set a return for NBFCs. The scheme guidelines are issued by the relevant ministries and apply subject to law and the RBI's directions.",
+   "todo": "NBFCs should check whether any of the listed schemes apply to their lending and, if so, review the ministry guidelines in the appendices. NBFCs should also confirm whether any return obligation applies to them, since the table does not list NBFCs. Entities should update internal references to replace the 24 repealed circulars.",
+   "date": "2026-12-29"
+  },
+  "https://www.rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64274": {
+   "about": "The Reserve Bank of India issued a press release dated 29 December 2026 announcing the Reserve Bank of India (Commercial Banks – Undertaking of Financial Services) Fourth Amendment Directions, 2026. The amendment lets nominated banks act as Special Category Clients at an international bullion exchange, in response to a 26 October 2026 IFSCA directive reviewing that framework. The text does not state an effective date.",
+   "impact": "The amendment is addressed to commercial banks, so it does not apply to NBFCs or HFCs. It changes the framework for nominated banks that want to operate as Special Category Clients at the bullion exchange.",
+   "todo": "No action for NBFCs or HFCs.",
+   "date": "2026-12-29"
+  },
+  "https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13809&Mode=0": {
+   "about": "The Reserve Bank of India issued a circular dated December 29, 2026, to all Authorised Persons under FEMA, 1999. It requires them to disclose cross-border transaction information on their websites by January 15, 2027, and to keep it updated. It follows a December 3, 2026 Press Release that asked AD Category I banks to make similar disclosures.",
+   "impact": "The circular applies to all Authorised Persons. It applies to an NBFC or HFC only if it holds Authorised Person status under FEMA, which the text does not address. The December 3, 2026 Press Release was addressed to AD Category I banks.",
+   "todo": "If the entity is an Authorised Person, it may need to publish policies by January 15, 2027 covering documentation, the approval process and approving authority, charges, transaction timelines, and an escalation matrix. It should also bar charges for delays in FEMA-prescribed compliance, provide staff training and a succession plan, set up helpdesks on all working days with public awareness, and add internal or concurrent audit checks. If the entity is not an Authorised Person, no action for NBFCs or HFCs.",
+   "date": "2026-12-29"
   }
  }
 }
